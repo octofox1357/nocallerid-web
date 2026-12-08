@@ -1,224 +1,66 @@
-import { t, lang } from '../i18n/i18n.js';
-import { hm, dateLabel, startStatusClock, createCallTimer } from './clock.js';
-import { playVoice, playQueue, stop as stopVoice, ring, stopRing } from '../audio/audio.js';
-
-const $ = id => document.getElementById(id);
-const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
-const VIEWS = ['home', 'game', 'calls', 'contacts', 'settings', 'vmail', 'stub'];
+// 화면 조립: 모듈을 연결하고, 장면 이동(go)과 다시 시작(restart)을 맡는다.
+import { $ } from './dom.js';
+import { stop as stopVoice, stopRing } from '../audio/audio.js';
+import { hm, startStatusClock } from './clock.js';
+import { createRouter } from './router.js';
+import { createCallScreen } from './call.js';
+import { setupLock, hideLock, hideRing } from './overlays.js';
+import { homeApp } from '../apps/home.js';
+import { callsApp } from '../apps/calls.js';
+import { contactsApp } from '../apps/contacts.js';
+import { settingsApp, stubApp } from '../apps/settings.js';
 
 export function mountUI(game, store) {
-  const log = $('log'), box = $('choices');
-  let view = 'game', openC = null, openCall = null, curNode = null;
-
-  function show(v) {
-    view = v; if (v !== 'game') stopVoice();
-    VIEWS.forEach(x => $(x).classList.toggle('on', x === v));
-    if (v === 'home') renderHome(); if (v === 'calls') renderCalls(); if (v === 'stub') renderStub(); if (v === 'contacts') renderContacts(); if (v === 'settings') renderSettings();
-  }
-
-  // --- 홈 ---
-  const APPS = {
-    doyun: [
-      { id: 'calls', ic: '✆', c: '#188038', label: 'app.calls' },
-      { id: 'contacts', ic: '☻', c: '#1a73e8', label: 'app.contacts' },
-      { id: 'settings', ic: '⚙', c: '#5f6368', label: 'app.settings' },
-    ],
-    temp: [
-      { id: 'calls', ic: '✆', c: '#188038', label: 'app.calls', dock: 1 },
-      { id: 'sms', ic: '✉', c: '#1a73e8', label: 'app.sms', stub: 1, dock: 1 },
-      { id: 'web', ic: '◎', c: '#e37400', label: 'app.web', stub: 1, dock: 1 },
-      { id: 'contacts', ic: '☻', c: '#1a73e8', label: 'app.contacts', dock: 1 },
-      { id: 'photos', ic: '▦', c: '#d93025', label: 'app.photos', stub: 1 },
-      { id: 'maps', ic: '⌖', c: '#188038', label: 'app.maps', stub: 1 },
-      { id: 'vmail', ic: '☎', c: '#8e24aa', label: 'app.vmail', badge: 12 },
-      { id: 'settings', ic: '⚙', c: '#5f6368', label: 'app.settings' },
-    ],
+  const router = createRouter();
+  // 모듈끼리는 ctx 로만 주고받는다. state 는 저장하지 않는 화면 상태.
+  const ctx = {
+    game, store,
+    state: { node: null, openCall: null, openContact: null, stubName: '' },
+    show: router.show,
+    view: router.current,
+    go,
+    restart,
   };
-  let stubName = '';
-  function openApp(a) {
-    const next = game.openApp(a.id);
-    if (next) { show('game'); go(next); return; }
-    if (a.id === 'vmail' && curNode && curNode.app && curNode.app.id === 'vmail') { show('vmail'); return; }
-    if (a.stub || a.id === 'vmail') { stubName = t(a.label); show('stub'); return; }
-    show(a.id);
+  const call = createCallScreen(ctx);
+  const home = homeApp(ctx);
+
+  router.add('home', home);
+  router.add('game');
+  router.add('vmail');                  // 내용은 장면이 그린다 (call.js → apps/vmail.js)
+  router.add('calls', callsApp(ctx));
+  router.add('contacts', contactsApp(ctx));
+  router.add('settings', settingsApp(ctx));
+  router.add('stub', stubApp(ctx));
+
+  function go(n) {
+    $('phone').dataset.phone = game.phoneOf(n);
+    stopVoice();
+    stopRing();
+    if (n.pov || ctx.state.node?.pov) call.clear();
+    hideRing();
+    ctx.state.node = n;
+    store.save(game.s);
+    call.render(n);
   }
-  function renderHome() {
-    $('wt').textContent = hm();
-    $('wd').textContent = `${dateLabel()} · ${t('phone.' + game.phone)}`;
-    const c = $('ongoing'); c.textContent = t('home.ongoing'); c.onclick = () => show(curNode && curNode.app ? 'vmail' : 'game');
-    $('grid').innerHTML = ''; $('dock').innerHTML = '';
-    const mk = a => {
-      const b = el('button', 'app-i'); b.append(Object.assign(el('span', 'ic', a.ic), { style: `background:${a.c}` }), el('span', '', t(a.label)));
-      const n = a.id === 'calls' ? Object.keys(game.recs).length : (a.badge && !game.s.seen.vm ? a.badge : 0);
-      if (n) b.append(el('span', 'badge', n));
-      if (curNode && curNode.await && curNode.await.app === a.id) b.classList.add('hot');
-      b.onclick = () => openApp(a);
-      return b;
-    };
-    const list = APPS[game.phone] || APPS.temp;
-    list.filter(a => !a.dock).forEach(a => $('grid').append(mk(a)));
-    list.filter(a => a.dock).forEach(a => $('dock').append(mk(a)));
-    if (!$('dock').children.length) { list.slice(0, 3).forEach(a => $('dock').append(mk(a))); $('grid').innerHTML = ''; }
-  }
-  function renderStub() { $('stubT').textContent = stubName; $('stubBody').innerHTML = ''; $('stubBody').append(el('p', 'hint', t('stub.body'))); }
-  function renderVmail(n) {
-    const w = $('vmBody'); w.innerHTML = ''; $('vmT').textContent = t('vmail.title');
-    (n.lines || []).forEach(l => w.append(el('p', 'hint', t(l.k))));
-    const cs = game.visibleChoices(n), a = n.app;
-    cs.forEach((c, idx) => {
-      const r = el('div', 'rc vrow'); r.append(el('h4', '', a.rows[c.i] ? t(a.rows[c.i]) : t(c.k)), el('small', '', a.sub[c.i] ? t(a.sub[c.i]) : ''));
-      r.onclick = () => go(game.choose(c.i));
-      w.append(r);
-    });
+  function restart() {
+    game.reset();
+    store.clear();
+    call.clear();
+    router.show('game');
+    go(game.start());
   }
 
-  // --- 통화 중 화면 ---
-  const callStatus = () => t('call.hd', { t: timer.text() });
-  const timer = createCallTimer(() => { if (timer.running() && !$('game').classList.contains('pov')) $('gstat').textContent = callStatus(); });
-  function header(n) {
-    if (n.pov || n.ring) timer.reset();
-    else timer.start();
-    const sp = [...(n.lines || [])].reverse().find(l => l.kind === 'say' && l.who !== 'me');
-    $('game').classList.toggle('pov', !!n.pov);
-    if (n.pov) { $('gstat').textContent = ''; $('gname').textContent = t('pov.label'); $('av').textContent = ''; return; }
-    const name = sp ? t('who.' + sp.who) : t('phone.' + (n.phone || 'temp'));
-    $('gname').textContent = name; $('av').textContent = name.slice(0, 1);
-    $('gstat').textContent = callStatus();
-  }
-  function renderLines(n) {
-    (n.lines || []).forEach(l => {
-      const p = el('p', 'l');
-      if (l.kind === 'sys') { p.classList.add('sys'); p.textContent = t(l.k); }
-      else if (l.kind === 'say') {
-        p.classList.add('say'); if (l.who === 'me') p.classList.add('me');
-        p.append(el('span', 'who', t('who.' + l.who)), document.createTextNode(t(l.k)));
-        p.onclick = () => playVoice(l.v, lang);
-        p.title = t('voice.replay');
-      } else p.textContent = t(l.k);
-      log.append(p);
-    });
-  }
-  const pickBubble = label => { const p = el('p', 'l say me pick'); p.append(el('span', 'who', t('who.me')), document.createTextNode(label)); return p; };
-  function choiceButtons(items, onPick) {
-    box.innerHTML = '';
-    items.forEach(c => {
-      const b = el('button', 'ch', c.label);
-      b.onclick = () => { box.innerHTML = ''; if (!c.cont) log.append(pickBubble(c.label)); onPick(c); };
-      box.append(b);
-    });
-  }
-  function render(n) {
-    box.innerHTML = '';
-    if (n.app) { renderVmail(n); show('vmail'); return; }
-    if (view === 'vmail') show('game');
-    if (n.type === 'fail') {
-      const d = el('div', 'fail l');
-      d.append(el('b', '', t('fail.label')), el('br'),
-        document.createTextNode(`${t('fail.how')}: ${t(n.how)}`), el('br'),
-        document.createTextNode(`${t('fail.why')}: ${t(n.why)}`));
-      log.append(d);
-      choiceButtons([{ label: t('fail.back') }], () => go(game.goBack()));
-    } else if (n.type === 'episodeEnd') {
-      log.append(el('p', 'l sys', t(n.title)), el('p', 'l', t(n.body)));
-      choiceButtons([{ label: t('end.restart') }], restart);
-    } else {
-      renderLines(n);
-      if (n.ring) { showRing(n); log.scrollTop = log.scrollHeight; return; }
-      const vs = game.voiceIds(n);
-      if (vs.length && view === 'game') playQueue(vs, lang);
-      if (n.await) { log.append(el('p', 'l sys', t('hint.vmail'))); choiceButtons([{ label: t('hint.home') }], () => show('home')); return; }
-      if (n.type !== 'end') choiceButtons(game.visibleChoices(n).map(c => ({ label: c.cont ? t('hint.cont') : t(c.k), i: c.i, hg: c.hangup, cont: c.cont })), c => (c.hg ? showHangup(c.hg, () => go(game.choose(c.i))) : go(game.choose(c.i))));
-    }
-    log.scrollTop = log.scrollHeight;
-  }
-  function showHangup(h, next) {
-    const ov = $('hangup'), nm = t(h.name);
-    $('hav').textContent = nm.slice(0, 1); $('hname').textContent = nm; $('hl').textContent = t('hangup.label'); $('hd').textContent = h.dur; $('hh').textContent = t('hangup.hint');
-    stopVoice(); ov.classList.add('on');
-    ov.onclick = () => { ov.classList.remove('on'); next(); };
-  }
-  function showRing(n) {
-    const r = n.ring, ov = $('incoming'), cs = game.visibleChoices(n);
-    const pick = i => { const c = cs.find(x => x.i === i); if (!c) return; ov.classList.remove('on'); stopRing(); go(game.choose(c.i)); };
-    const first = (n.lines || []).find(l => l.kind === 'sys' || l.kind === 'narr');
-    $('rcap').textContent = first ? t(first.k) : '';
-    $('rname').textContent = t(r.name); $('rstat').textContent = t('ring.incoming');
-    $('ral').textContent = t('ring.answer'); $('rdl').textContent = t('ring.decline');
-    $('rans').onclick = () => pick(r.a);
-    const dec = $('rdec').parentElement; dec.style.display = r.d == null ? 'none' : '';
-    $('rdec').onclick = () => pick(r.d);
-    const m = $('rmute'); m.textContent = r.m == null ? '' : t('ring.silence'); m.onclick = () => pick(r.m);
-    ov.classList.add('on'); ring();
-  }
-  function go(n) { $('phone').dataset.phone = game.phoneOf(n); stopVoice(); stopRing(); if (n.pov || (curNode && curNode.pov)) log.innerHTML = ''; $('incoming').classList.remove('on'); curNode = n; store.save(game.s); header(n); render(n); }
-  function restart() { game.reset(); store.clear(); log.innerHTML = ''; show('game'); go(game.start()); }
+  startStatusClock(() => { $('clk').textContent = hm(); if (router.current() === 'home') home.render(); });
 
-  // --- 전화 앱: 통화 기록 ---
-  const contactName = id => t('contact.' + id);
-  function renderCalls() {
-    $('callsT').textContent = t('app.calls');
-    const w = $('callsBody'); w.innerHTML = ''; const ids = Object.keys(game.recs);
-    if (openCall && game.recs[openCall]) return renderCallDetail(w, openCall);
-    openCall = null;
-    w.append(el('p', 'hint', t('calls.hint')));
-    if (!ids.length) { w.append(el('p', 'hint', t('calls.empty'))); return; }
-    [...ids].reverse().forEach(id => {
-      const o = game.recs[id]; const d = el('div', 'rc' + (o.missed ? ' miss' : ''));
-      d.append(el('h4', '', (o.contact ? contactName(o.contact) : t('calls.peer')) + (o.missed ? ' ↙' : '')), el('small', '', o.head ? t(o.head) : ''));
-      d.onclick = () => { openCall = id; renderCalls(); };
-      w.append(d);
-    });
+  // 잠금 화면: 첫 터치로 소리를 허용한 뒤 시작한다. 주소에 #n:<장면> 또는 #<화면> 이 있으면 바로 연다.
+  function begin() {
+    hideLock();
+    go(game.s.node ? game.node() : game.start());
+    const hash = location.hash.slice(1);
+    if (hash.startsWith('n:')) go(game.enter(hash.slice(2)));
+    else if (router.has(hash)) router.show(hash);
   }
-  function renderCallDetail(w, id) {
-    const o = game.recs[id];
-    const back = el('button', 'back', t('calls.back')); back.onclick = () => { openCall = null; renderCalls(); };
-    w.append(back, el('h4', '', (o.contact ? contactName(o.contact) : t('calls.peer'))), el('p', 'hint', o.head ? t(o.head) : ''));
-    o.lines.forEach(({ k, who }) => {
-      const e = el('span', 'rl');
-      if (who) { const mine = who === 'me'; if (mine) e.classList.add('me'); e.append(el('b', '', mine ? t('calls.me') : (o.contact ? contactName(o.contact) : t('calls.peer'))), document.createTextNode(t(k))); }
-      else { e.classList.add('nv'); e.textContent = t(k); }
-      w.append(e);
-    });
-    if (o.contact) { const cb = el('button', 'mb', `${t('calls.memo')} ${contactName(o.contact)}`); cb.onclick = () => { openC = o.contact; show('contacts'); }; w.append(cb); }
-  }
-  // --- 연락처 앱 ---
-  function renderContacts() {
-    $('ctT').textContent = t('app.contacts');
-    const w = $('ctBody'); const ids = Object.keys(game.contacts); w.innerHTML = '';
-    w.append(el('p', 'hint', t('contacts.hint')));
-    if (!ids.length) { w.append(el('p', 'hint', t('contacts.empty'))); return; }
-    ids.forEach(id => {
-      const d = el('div', 'ct'); d.id = 'ct_' + id;
-      const calls = Object.values(game.recs).filter(r => r.contact === id && r.head).map(r => t(r.head)).join(' / ');
-      const h = el('h4'); h.append(document.createTextNode(contactName(id) + (game.s.notes[id] ? ' 📝' : '')), el('br'), el('small', '', calls || t('contacts.nocalls')));
-      const b = el('div'); b.style.display = openC === id ? 'block' : 'none';
-      const ta = el('textarea'); ta.placeholder = t('contacts.placeholder'); ta.value = game.s.notes[id] || '';
-      ta.oninput = () => { game.note(id, ta.value); store.save(game.s); };
-      b.append(ta);
-      h.onclick = () => { openC = openC === id ? null : id; b.style.display = openC === id ? 'block' : 'none'; };
-      d.append(h, b); w.append(d);
-    });
-    $('ct_' + openC)?.scrollIntoView();
-  }
-  // --- 설정 앱 ---
-  function renderSettings() {
-    $('stT').textContent = t('app.settings');
-    const w = $('stBody'); w.innerHTML = '';
-    w.append(el('p', 'hint', t('settings.hint')));
-    const b = el('button', 'btn', t('settings.restart')); b.onclick = restart; w.append(b);
-  }
-
-  // --- 내비게이션 ---
-  $('nh').onclick = () => show('home');
-  $('nb').onclick = () => { if (view === 'calls' && openCall) { openCall = null; renderCalls(); } else if (view === 'home') show('game'); else show('home'); };
-  $('nr').onclick = () => show('game');
-  startStatusClock(() => { $('clk').textContent = hm(); if (view === 'home') renderHome(); });
-
-  // 잠금 화면: 첫 터치로 소리를 허용한 뒤 시작한다
-  $('lt').textContent = hm();
-  $('ld').textContent = dateLabel(); $('lh').textContent = t('lock.hint');
-  show('game');
-  const begin = () => { $('lock').classList.remove('on'); go(game.s.node ? game.node() : game.start()); if (location.hash.startsWith('#n:')) go(game.enter(location.hash.slice(3))); else if (VIEWS.includes(location.hash.slice(1))) show(location.hash.slice(1)); };
-  $('lock').onclick = begin;
-  if (location.hash.length > 1) { begin(); return; }
+  setupLock(begin);
+  router.show('game');
+  if (location.hash.length > 1) begin();
 }
