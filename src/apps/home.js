@@ -15,6 +15,13 @@ const LOOK = {
 
 export function homeApp(ctx) {
   const { game, state } = ctx;
+  let since = '', visits = 0;    // 새로 본 것 없이 홈에 돌아온 횟수. 저장하지 않는다.
+  function lost() {
+    const key = `${game.s.node}:${Object.keys(game.s.opened).length}`;
+    visits = key === since ? visits + 1 : 0;
+    since = key;
+    return visits >= 3 ? game.stuckTarget(state.node) : null;
+  }
 
   function open(a) {
     const next = game.openApp(a.id);
@@ -22,7 +29,7 @@ export function homeApp(ctx) {
     state.thread = state.memo = state.album = state.openCall = null;
     ctx.show(a.id);
   }
-  function appButton(a) {
+  function appButton(a, nudge) {
     const b = el('button', 'app-i');
     const ic = icon(a.id, 'ic');
     ic.style.background = a.c;
@@ -31,7 +38,7 @@ export function homeApp(ctx) {
     const badge = { calls: u.missed, vmail: u.vmail, sms: u.sms }[a.id];
     if (badge) b.append(el('span', 'badge', badge));
     const targets = state.node ? game.openTargets(state.node) : [];
-    if (targets.length === 1 && targets[0] === a.id) b.classList.add('hot');
+    if ((targets.length === 1 && targets[0] === a.id) || nudge === a.id) b.classList.add('hot');
     b.onclick = () => open(a);
     return b;
   }
@@ -47,7 +54,8 @@ export function homeApp(ctx) {
     $('grid').innerHTML = '';
     $('dock').innerHTML = '';
     const list = game.list('apps').map(id => ({ id, ...LOOK[id] })).filter(a => !a.after || game.s.seen[a.after]);
-    list.forEach(a => $(a.dock ? 'dock' : 'grid').append(appButton(a)));
+    const nudge = lost();
+    list.forEach(a => $(a.dock ? 'dock' : 'grid').append(appButton(a, nudge)));
   }
   return { render };
 }

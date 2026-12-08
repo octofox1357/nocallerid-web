@@ -1203,7 +1203,12 @@
    "time": "2026-11-14T17:30",
    "batt": 19,
    "noloc": true,
-   "air": true
+   "air": true,
+   "notify": {
+    "app": "homeeye",
+    "text": "ep1.he.notice",
+    "stay": true
+   }
   },
   "cam": {
    "type": "scene",

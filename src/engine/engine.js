@@ -77,6 +77,16 @@ export class Game {
     const n = this.node(), c = this.visibleChoices(n).find(x => x.watch);
     return c && n.clips.every(x => this.s.watched[x.id]) ? this.choose(c.i) : null;
   }
+  // 폰에서 헤매고 있을 때 눈짓할 앱. 없으면 null.
+  stuckTarget(n) {
+    if (n.until) {
+      const heard = Object.values(this.s.opened).filter(a => a === 'vmail').length;
+      return heard < n.until.vmail ? 'vmail' : 'sms';
+    }
+    const cs = this.visibleChoices(n);
+    if (n.ask || cs.some(c => c.reply)) return 'sms';
+    return cs.some(c => c.code) ? 'homeeye' : null;
+  }
   // 장면이 기다리는 앱들.
   openTargets(n) { return [...new Set(this.visibleChoices(n).filter(c => c.open && c.open !== '*').map(c => c.open))]; }
   // 조사 장면(explore)과 앱만 기다리는 장면은 이야기 화면 없이 폰에서 진행한다.
