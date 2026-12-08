@@ -173,10 +173,10 @@ export function mountUI(game, store) {
     const o = game.recs[id];
     const back = el('button', 'back', t('calls.back')); back.onclick = () => { openCall = null; renderCalls(); };
     w.append(back, el('h4', '', (o.contact ? contactName(o.contact) : t('calls.peer'))), el('p', 'hint', o.head ? t(o.head) : ''));
-    o.lines.forEach(k => {
-      const s = t(k); const m = s.match(/^(상대|나):\s*(.*)$/); const e = el('span', 'rl');
-      if (m) { const mine = m[1] === '나'; if (mine) e.classList.add('me'); e.append(el('b', '', mine ? t('calls.me') : (o.contact ? contactName(o.contact) : t('calls.peer'))), document.createTextNode(m[2])); }
-      else { e.classList.add('nv'); e.textContent = s; }
+    o.lines.forEach(({ k, who }) => {
+      const e = el('span', 'rl');
+      if (who) { const mine = who === 'me'; if (mine) e.classList.add('me'); e.append(el('b', '', mine ? t('calls.me') : (o.contact ? contactName(o.contact) : t('calls.peer'))), document.createTextNode(t(k))); }
+      else { e.classList.add('nv'); e.textContent = t(k); }
       w.append(e);
     });
     if (o.contact) { const cb = el('button', 'mb', `${t('calls.memo')} ${contactName(o.contact)}`); cb.onclick = () => { openC = o.contact; show('contacts'); }; w.append(cb); }

@@ -347,9 +347,18 @@
    "rec": {
     "id": "c1",
     "lines": [
-     "ep1.p1.r0",
-     "ep1.p1.r1",
-     "ep1.p1.r2"
+     {
+      "k": "ep1.p1.r0",
+      "who": "peer"
+     },
+     {
+      "k": "ep1.p1.r1",
+      "who": "me"
+     },
+     {
+      "k": "ep1.p1.r2",
+      "who": "peer"
+     }
     ],
     "contact": "pol",
     "head": "rec.c1.head"
@@ -426,11 +435,25 @@
    "rec": {
     "id": "c1",
     "lines": [
-     "ep1.p2.r0",
-     "ep1.p2.r1",
-     "ep1.p2.r2",
-     "ep1.p2.r3",
-     "ep1.p2.r4"
+     {
+      "k": "ep1.p2.r0",
+      "who": "me"
+     },
+     {
+      "k": "ep1.p2.r1"
+     },
+     {
+      "k": "ep1.p2.r2",
+      "who": "peer"
+     },
+     {
+      "k": "ep1.p2.r3",
+      "who": "me"
+     },
+     {
+      "k": "ep1.p2.r4",
+      "who": "peer"
+     }
     ]
    }
   },
@@ -463,8 +486,14 @@
    "rec": {
     "id": "c1",
     "lines": [
-     "ep1.p2b.r0",
-     "ep1.p2b.r1"
+     {
+      "k": "ep1.p2b.r0",
+      "who": "me"
+     },
+     {
+      "k": "ep1.p2b.r1",
+      "who": "peer"
+     }
     ]
    }
   },
@@ -593,9 +622,16 @@
    "rec": {
     "id": "c2",
     "lines": [
-     "ep1.fv.r0",
-     "ep1.fv.r1",
-     "ep1.fv.r2"
+     {
+      "k": "ep1.fv.r0",
+      "who": "peer"
+     },
+     {
+      "k": "ep1.fv.r1"
+     },
+     {
+      "k": "ep1.fv.r2"
+     }
     ],
     "contact": "unk",
     "head": "rec.c2.head"
@@ -916,7 +952,9 @@
    "rec": {
     "id": "c3",
     "lines": [
-     "ep1.mute.r0"
+     {
+      "k": "ep1.mute.r0"
+     }
     ],
     "head": "rec.c3.head",
     "missed": true

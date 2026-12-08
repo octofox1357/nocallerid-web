@@ -38,7 +38,11 @@ for (const f of eps) {
     (n.choices || []).forEach(c => { if (c.hangup) need(c.hangup.name); });
     (n.contacts || []).forEach(c => need('contact.' + c));
     if (n.rec) {
-      n.rec.lines.forEach(need);
+      n.rec.lines.forEach(l => {
+        need(l.k);
+        if (l.who !== undefined && l.who !== 'me' && l.who !== 'peer') err(`${d.id}.${id} 녹취 화자는 me/peer 또는 생략: ${l.who}`);
+        if (/^(상대|나)\s*[:：]/.test(dict[l.k] || '')) err(`${d.id}.${id} 녹취 문구에 화자 접두어 금지(who 로 지정): ${l.k}`);
+      });
       if (n.rec.head) need(n.rec.head);
       if (n.rec.contact) need('contact.' + n.rec.contact);
     }

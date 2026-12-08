@@ -1,3 +1,4 @@
+// (출력의 rec.lines 는 옛 문자열 형식이다. 지금 형식은 docs/STRUCTURE.md 참고)
 // 일회용 변환기: 기존 textgame(story/textgame/index.html)의 장면 데이터를
 // webproto 형식(data/epN.json + locales/ko/epN.json)으로 옮긴다.
 // 사용: node tools/convert_textgame.mjs <textgame index.html> <출력 webproto 폴더> <ep id> <시작 노드> <끝 노드(포함 안 함)>
