@@ -146,3 +146,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #lock,.rb{touch-action:none;user-select:none}
 #lock{transition:translate .2s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+
+/* 폰 화면에는 스크롤바가 늘 떠 있지 않다 */
+#phone,#phone *{scrollbar-width:none}
+#phone ::-webkit-scrollbar{display:none}

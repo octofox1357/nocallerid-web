@@ -16,4 +16,4 @@
 - 음성: assets/voice/ko/<v>.mp3. 감정 지시 data/voice_direction.json, 화자-보이스 data/voice_cast.json.
 - 시간제한 없음: 코드에 타이머 금지(validate.mjs 검사). setInterval 은 src/phone/clock.js(시계·통화 시간)와 src/audio/audio.js(벨 진동)만 예외.
 - tools: validate.mjs(규칙 검사 + docs/LINES.md 생성), walkthrough.mjs(tools/winning_paths.json 정답 경로 재생), gen_voice.py(Mac에서 실행), convert_textgame.mjs(일회용 변환기; 이후 data/ep1.json 은 직접 수정본이라 다시 돌리지 말 것).
-- 미리보기: file:// 로 열 때 fetch 가 막히므로 로컬 서버(python3 -m http.server) 또는 호스팅 필요.
+- 미리보기: file:// 로 열 때 fetch 가 막히므로 로컬 서버(python3 tools/serve.py) 또는 호스팅 필요.
