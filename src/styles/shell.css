@@ -1,0 +1,72 @@
+/* 폰 틀, 상태바, 홈, 내비게이션, 전체 화면 덮개. 제조사·실제 앱 로고는 쓰지 않는다. */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#dadce0;overflow:hidden}
+body{font:15px/1.6 "Noto Sans KR",Roboto,system-ui,sans-serif;color:var(--fg)}
+button{font:inherit;color:inherit}
+#phone{position:relative;display:flex;flex-direction:column;height:100%;max-width:440px;margin:0 auto;background:var(--bg);box-shadow:0 0 0 1px var(--line)}
+@media(min-width:500px){#phone{height:min(100%,860px);margin:auto;top:50%;transform:translateY(-50%);border-radius:24px;overflow:hidden}}
+#sb{flex:none;display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 22px;font-size:12px;font-weight:500;position:relative;z-index:3}
+#sb span+span{letter-spacing:2px}
+body:has(#game.on) #sb{color:#fff}
+#views{flex:1;position:relative;overflow:hidden;margin-top:-26px;padding-top:26px}
+.view{display:none;position:absolute;inset:0;padding-top:26px;flex-direction:column}
+.view.on{display:flex}
+
+/* 홈 */
+#home{background:linear-gradient(170deg,#9ec5ee 0%,#c9d9f2 40%,#f0d5e0 100%)}
+#phone[data-phone=temp] #home{background:linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18)),url(../../assets/img/harin_selfie.jpg) center/cover no-repeat,#f2c8d8}
+#phone[data-phone=doyun] #home{background:linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.22)),url(../../assets/img/couple_selfie.jpg) center/cover no-repeat,#9ec5ee}
+.chip{align-self:center;margin-top:8px;border:0;border-radius:22px;background:rgba(24,128,56,.95);color:#fff;padding:6px 16px;font-size:13px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+#widget{padding:34px 26px 4px}
+#wt{font-size:60px;font-weight:200;letter-spacing:-1px;line-height:1.1}
+#wd{font-size:15px;color:#3c4043;margin-top:2px}
+#grid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);align-content:start;gap:22px 4px;padding:24px 18px}
+#dock{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 12px 12px;padding:14px 8px;background:rgba(255,255,255,.55);backdrop-filter:blur(12px);border-radius:32px}
+.app-i{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;position:relative;padding:0;color:#202124}
+.app-i .ic{width:58px;height:58px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff}
+.app-i:active .ic{filter:brightness(.9)}
+.app-i.hot .ic{animation:shake 1s infinite}
+.badge{position:absolute;top:-2px;right:calc(50% - 34px);background:var(--red);color:#fff;border-radius:10px;min-width:18px;height:18px;font-size:11px;line-height:18px;text-align:center;padding:0 4px}
+#phone[data-phone=temp] .app-i .ic{background:linear-gradient(135deg,#f06292,#ba68c8)!important}
+#phone[data-phone=temp] #widget,#phone[data-phone=doyun] #widget{text-shadow:0 1px 6px rgba(255,255,255,.8)}
+#phone[data-phone=temp] #wt,#phone[data-phone=temp] #wd{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+#phone[data-phone=temp] .app-i{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+#phone[data-phone=doyun] #wt,#phone[data-phone=doyun] #wd,#phone[data-phone=doyun] .app-i{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.55)}
+
+/* 내비게이션 바: 통화·이야기 화면에서는 어둡게 */
+#nav{flex:none;height:50px;display:flex;justify-content:space-around;align-items:center;background:var(--nav-bg);z-index:6}
+#nav button{background:none;border:0;color:#5f6368;font-size:22px;font-weight:300;width:80px;height:40px;border-radius:20px}
+#nav button:active{background:var(--surf2)}
+body:has(#game.on) #nav{background:#171717}
+body:has(#game.on) #nav button{color:#aaa}
+body:has(#game.on:not(.pov)) #phone[data-phone] #nav{background:var(--call-nav)}
+
+/* 전체 화면 덮개: 잠금, 수신, 통화 종료 */
+.ringov{display:none;position:absolute;inset:0;z-index:20;flex-direction:column;align-items:center;background:#101214;color:#fff;padding:60px 24px 56px;text-align:center}
+.ringov.on{display:flex}
+#rcap{font-size:13px;color:#aecbfa;min-height:40px;max-width:300px}
+#rcap div+div{margin-top:6px}
+#rav{width:96px;height:96px;border-radius:50%;margin:24px 0 14px;background:#2f3541;font-size:44px;line-height:96px;animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(174,203,250,.5)}100%{box-shadow:0 0 0 34px rgba(174,203,250,0)}}
+#rname{font-size:30px;font-weight:400}
+#rstat{color:#aecbfa;margin-top:4px}
+.rmute{margin-top:18px;border:1px solid #5f7aa3;background:none;color:#cfe0fb;border-radius:20px;padding:6px 16px;font-size:13px}
+.rmute:empty{display:none}
+.rbtns{margin-top:auto;display:flex;justify-content:space-between;width:100%;max-width:300px}
+.rbtns>div{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;flex:1}
+.rbtns>div:only-child{flex:none;margin:auto}
+.rb{width:68px;height:68px;border-radius:50%;border:0;color:#fff;font-size:30px}
+.rb.red{background:#d93025;transform:rotate(135deg)}
+.rb.grn{background:#188038;animation:shake 1s infinite}
+@keyframes shake{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+#lock{z-index:30;justify-content:center;background:linear-gradient(170deg,#1f3a5f,#0d1b2e);cursor:pointer;padding:0}
+#lt{font-size:72px;font-weight:200}
+#ld{color:#cfe0fb;margin-top:4px}
+#lh{position:absolute;bottom:70px;color:#aecbfa;font-size:14px;animation:pulse2 2s infinite}
+@keyframes pulse2{50%{opacity:.35}}
+#hangup{z-index:25;justify-content:center;background:linear-gradient(180deg,#1a1a1c,#0b0b0c);cursor:pointer;padding:0}
+#hav{width:84px;height:84px;border-radius:50%;background:#3c4043;font-size:38px;line-height:84px}
+#hname{font-size:28px;margin-top:14px}
+#hl{color:#f28b82;margin-top:6px;font-size:16px}
+#hd{color:#9aa0a6;margin-top:2px}
+#hh{position:absolute;bottom:70px;color:#80868b;font-size:13px}

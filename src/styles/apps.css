@@ -1,0 +1,39 @@
+/* 앱 화면: 큰 제목 + 둥근 카드 */
+.app{background:var(--app-bg)}
+.bar{flex:none;height:120px;display:flex;align-items:flex-end;padding:0 26px 14px;font-size:34px;font-weight:500;background:var(--app-bg)}
+.body{flex:1;overflow-y:auto;padding:4px 16px 18px}
+.hint{color:var(--mut);font-size:.88em;margin:4px 8px 12px}
+.rc,.ct{background:#fff;border-radius:24px;padding:14px 20px;margin:8px 0;cursor:pointer}
+button.rc{display:flex;width:100%;border:0;font:inherit;text-align:left}
+.rc h4,.ct h4{margin:0;font-size:1em}
+.rc small,.ct small{color:var(--mut)}
+.rc.miss h4{color:var(--red)}
+.vrow{flex-direction:column;gap:2px;padding:16px 20px}
+.vrow h4{font-size:1.05em}
+.rl{display:block;width:fit-content;max-width:86%;padding:7px 12px;margin:5px 0;border-radius:4px 16px 16px 16px;background:var(--bubble);font-size:.95em}
+.rl.me{margin-left:auto;background:var(--bubble-me);border-radius:16px 4px 16px 16px}
+.rl b{display:block;color:var(--ac);font-size:.75em;font-weight:500}
+.rl.nv{background:none;color:var(--mut);font-style:italic;max-width:100%}
+#phone[data-phone=temp] .rl.nv{background:var(--bubble)}
+.back{border:0;background:none;color:var(--ac);padding:4px 0;font-size:.95em}
+.ct textarea{width:100%;min-height:90px;margin-top:8px;background:#fff;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
+.mb{background:none;color:var(--ac);border:1px solid var(--line);border-radius:14px;padding:3px 10px;font-size:.8em;margin-top:6px}
+.btn{display:block;width:100%;border:0;border-radius:24px;background:#fff;padding:16px;margin:10px 0;color:var(--red)}
+
+/* 장면 속 조작 */
+.note{margin:8px 0;padding:10px 16px;border-radius:18px;background:var(--surf2);font-size:.9em}
+.go{display:block;width:100%;margin:12px 0;padding:13px;border:1px solid var(--line);border-radius:24px;background:none;color:var(--ac)}
+.sw{align-items:center;gap:10px}
+.sw span{flex:1}
+.sw:disabled{color:var(--fg);cursor:default}
+.sw i{flex:none;width:40px;height:22px;border-radius:11px;background:#c4c7cc;position:relative}
+.sw i::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff}
+.sw.on i{background:var(--ac)}
+.sw.on i::after{left:20px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+.tile{aspect-ratio:1;display:flex;align-items:flex-end;padding:12px;border:0;border-radius:18px;background:linear-gradient(150deg,#d9c2d0,#8f7088);color:#fff;text-align:left;font-size:.88em}
+.pin{text-align:center;font-size:26px;letter-spacing:14px;margin:14px 0 4px}
+.pinmsg{text-align:center;color:var(--red);min-height:1.6em;margin:0}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:270px;margin:6px auto 12px}
+.key{height:56px;border:0;border-radius:28px;background:#fff;font-size:22px}
+.key:disabled{background:none}

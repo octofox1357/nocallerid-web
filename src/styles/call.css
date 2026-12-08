@@ -1,0 +1,53 @@
+/* #game 하나가 두 모습이다: 통화 화면(.pov 없음)과 이야기 화면(.pov). 규칙을 서로 덮어쓰지 않는다. */
+#game{color:#fff;color-scheme:dark}
+#ghead{flex:none;text-align:center}
+#av{display:none}
+#gname{font-weight:400}
+#log{flex:1;overflow-y:auto}
+.l{margin:0 0 .7em}
+@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.who{display:block;font-size:.72em;font-weight:500}
+#choices{flex:none;overflow-y:auto}
+#choices:empty{display:none}
+.ch{display:block;width:100%;text-align:center;border:0;border-radius:26px;padding:14px 18px;margin:7px 0}
+
+/* 통화 화면 */
+#game:not(.pov){background:var(--call-bg)}
+#game:not(.pov) #ghead{padding:12px 16px 6px}
+#game:not(.pov) #gstat{font-size:15px;font-weight:500;margin-bottom:10px}
+#game:not(.pov) #gname{font-size:30px;font-weight:300}
+#game:not(.pov) #log{padding:6px 14px 14px}
+#game:not(.pov) .l{animation:in .35s;color:#e6f1f5}
+#game:not(.pov) p.l:not(.say):not(.sys){padding:0 4px}
+#game:not(.pov) .l.sys{background:rgba(0,0,0,.22);border-radius:12px;padding:10px 14px;font-size:.88em}
+#game:not(.pov) .l.say{width:fit-content;max-width:86%;background:rgba(255,255,255,.2);color:#fff;backdrop-filter:blur(6px);border-radius:20px 20px 20px 4px;padding:8px 14px}
+#game:not(.pov) .l.say .who{color:#cfe8f2}
+#game:not(.pov) .l.me{background:rgba(255,255,255,.34);margin-left:auto;border-radius:20px 20px 4px 20px}
+#game:not(.pov) .l.me .who{text-align:right}
+#game:not(.pov) .l.pick{padding:9px 15px}
+#game:not(.pov) #choices{padding:6px 14px 8px;max-height:34%}
+#game:not(.pov) .ch{background:rgba(255,255,255,.92);color:var(--call-ink);font-weight:500}
+#game:not(.pov) .ch:active{background:#d6ecf5}
+#gpanel{display:none}
+#game:not(.pov) #gpanel{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6px 4px;margin:4px 14px 10px;padding:12px 8px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);border-radius:26px}
+#phone[data-phone=temp] #game:not(.pov) #gpanel{background:rgba(255,255,255,.18)}
+.gb{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff}
+.gb svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gb svg g{fill:#fff;stroke:none}
+.gb i{font-style:normal;font-size:10.5px}
+.gend{grid-column:1/-1;justify-self:center;width:54px;height:54px;border-radius:50%;background:#e0453a;display:grid;place-items:center;margin-top:2px}
+.gend svg{width:26px;height:26px;fill:#fff;stroke:none}
+
+/* 이야기 화면("도윤의 시선"): 어느 폰을 들었든 같은 모습. 긴 글은 위에서부터. */
+#game.pov{background:radial-gradient(ellipse at 50% 40%,#2a2a2e 0%,#0b0b0c 75%)}
+#game.pov #ghead{padding:14px 16px 10px}
+#game.pov #gstat{font-size:13px}
+#game.pov #gname{font-size:13px;letter-spacing:6px;color:#9aa0a6;margin-top:14px}
+#game.pov #log{display:flex;flex-direction:column;justify-content:safe center;padding:10px 30px}
+#game.pov .l{color:#e8eaed;font-size:1.12em;line-height:1.9;font-family:"Noto Serif KR",serif;font-style:italic;text-align:center;margin:0 0 1.1em;padding:0;animation:in 1.2s}
+#game.pov .l.sys{font-style:normal;font-family:inherit;font-size:.85em;letter-spacing:2px;color:#9aa0a6}
+#game.pov .l .who{color:#9aa0a6;text-align:center}
+#game.pov .fail{background:#3b1b1a;border-radius:16px;font-style:normal;font-family:inherit;font-size:1em;padding:16px;text-align:left}
+#game.pov .fail b{color:#f28b82}
+#game.pov #choices{padding:10px 40px 22px;max-height:46%}
+#game.pov .ch{background:transparent;border:1px solid #5f6368;color:#cfd2d6}

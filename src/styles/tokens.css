@@ -1,0 +1,6 @@
+/* 색·글꼴. 폰 주인마다 다른 색은 여기 변수만 바꾼다. */
+:root{--bg:#fff;--fg:#202124;--ac:#1a73e8;--mut:#5f6368;--line:#dadce0;--surf:#f1f3f4;--surf2:#e8eaed;--red:#d93025;--grn:#188038;
+  --app-bg:#f6f6f6;--bubble:#f1f1f1;--bubble-me:#d6e6fb;--call-bg:linear-gradient(170deg,#1e4a63 0%,#2f6f8a 45%,#3b7f96 100%);--call-nav:#2f6f8a;--call-ink:#12394d;--nav-bg:#f6f6f6}
+/* 하린의 임시 폰: 분홍·라일락 */
+#phone[data-phone=temp]{--ac:#c2185b;--surf:#fdeef4;--surf2:#f8dbe8;--line:#f0cfe0;
+  --app-bg:#fff7fa;--bubble:#fdeef4;--bubble-me:#f8d3e4;--call-bg:linear-gradient(170deg,#4a2340 0%,#7a3a63 55%,#8e4a73 100%);--call-nav:#8e4a73;--call-ink:#5a1f42;--nav-bg:#fdeef4}
