@@ -4,9 +4,7 @@ html,body{height:100%;margin:0;background:#dadce0;overflow:hidden}
 body{font:15px/1.6 "Noto Sans KR",Roboto,system-ui,sans-serif;color:var(--fg)}
 button{font:inherit;color:inherit}
 #phone{position:relative;display:flex;flex-direction:column;height:100%;max-width:440px;margin:0 auto;background:var(--bg);box-shadow:0 0 0 1px var(--line)}
-@media(min-width:500px){#phone{height:min(100%,860px);margin:auto;top:50%;transform:translateY(-50%);border-radius:24px;overflow:hidden}}
 #sb{flex:none;display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 22px;font-size:12px;font-weight:500;position:relative;z-index:3}
-#sb span+span{letter-spacing:2px}
 body:has(#game.on) #sb{color:#fff}
 #views{flex:1;position:relative;overflow:hidden;margin-top:-26px;padding-top:26px}
 .view{display:none;position:absolute;inset:0;padding-top:26px;flex-direction:column}
@@ -23,7 +21,7 @@ body:has(#game.on) #sb{color:#fff}
 #grid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);align-content:start;gap:22px 4px;padding:24px 18px}
 #dock{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 12px 12px;padding:14px 8px;background:rgba(255,255,255,.55);backdrop-filter:blur(12px);border-radius:32px}
 .app-i{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;position:relative;padding:0;color:#202124}
-.app-i .ic{width:58px;height:58px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff}
+.app-i .ic{width:58px;height:58px;border-radius:20px;color:#fff}
 .app-i:active .ic{filter:brightness(.9)}
 .app-i.hot .ic{animation:shake 1s infinite}
 .badge{position:absolute;top:-2px;right:calc(50% - 34px);background:var(--red);color:#fff;border-radius:10px;min-width:18px;height:18px;font-size:11px;line-height:18px;text-align:center;padding:0 4px}
@@ -70,3 +68,67 @@ body:has(#game.on:not(.pov)) #phone[data-phone] #nav{background:var(--call-nav)}
 #hl{color:#f28b82;margin-top:6px;font-size:16px}
 #hd{color:#9aa0a6;margin-top:2px}
 #hh{position:absolute;bottom:70px;color:#80868b;font-size:13px}
+
+/* 아이콘 */
+.svg{display:inline-grid;place-items:center;flex:none}
+.svg svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svg .f{fill:currentColor;stroke:none}
+
+/* 상태바 */
+.sb-l,.sb-r{display:flex;align-items:center;gap:5px}
+.sb-l b{font-weight:600;margin-right:2px}
+#sb .svg{width:13px;height:13px}
+.sb-r em{font-style:normal;margin-left:2px}
+.batt{width:22px;height:11px;border:1px solid currentColor;border-radius:3px;padding:1px;position:relative}
+.batt::after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:4px;background:currentColor;border-radius:0 1px 1px 0}
+.batt i{display:block;height:100%;background:currentColor;border-radius:1px}
+.batt.low i{background:#e5493d}
+
+/* 홈 아이콘·검색·페이지 점 */
+.app-i .ic.svg{display:grid}
+.app-i .ic svg{width:30px;height:30px}
+#pages{display:flex;justify-content:center;gap:6px;padding:0 0 10px}
+#pages i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55)}
+#pages i.on{background:#fff}
+#search{display:flex;align-items:center;gap:10px;margin:0 22px 10px;padding:9px 16px;border-radius:24px;background:rgba(255,255,255,.7);backdrop-filter:blur(10px);color:#5f6368;font-size:13px}
+#search .svg{width:16px;height:16px}
+
+/* 내비게이션 아이콘 */
+#nav .svg{width:22px;height:22px;margin:0 auto}
+
+/* 알림 카드와 배너 */
+.ncard{display:flex;gap:12px;align-items:flex-start;width:100%;padding:12px 14px;border-radius:22px;background:rgba(248,248,250,.96);color:#202124;text-align:left;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.ncard>div{flex:1;min-width:0}
+.ncard p{margin:0}
+.nhead{display:flex;justify-content:space-between;font-size:12px}
+.nhead small{color:#5f6368}
+.ntext{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nic{width:32px;height:32px;padding:6px;border-radius:11px;color:#fff;background:#5f6368}
+.nic.calls{background:#188038}.nic.sms{background:#1a73e8}.nic.vmail{background:#8e24aa}
+#banner{position:absolute;top:30px;left:10px;right:10px;z-index:22;pointer-events:none}
+#banner .ncard{pointer-events:auto;cursor:pointer;animation:banner 6s ease forwards}
+@keyframes banner{0%{transform:translateY(-140%);opacity:0}7%,88%{transform:none;opacity:1}100%{transform:translateY(-140%);opacity:0}}
+
+/* 잠금 화면 */
+#lock{justify-content:flex-start;padding:90px 18px 0}
+#phone[data-phone=temp] #lock{background:linear-gradient(rgba(20,6,16,.55),rgba(20,6,16,.75)),url(../../assets/img/harin_selfie.jpg) center/cover no-repeat,#2a1722}
+#phone[data-phone=doyun] #lock{background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.65)),url(../../assets/img/couple_selfie.jpg) center/cover no-repeat,#0d1b2e}
+#ln{width:100%;margin-top:34px;display:flex;flex-direction:column;gap:8px}
+#lq{position:absolute;left:26px;right:26px;bottom:26px;display:flex;justify-content:space-between}
+#lq .svg{width:50px;height:50px;padding:13px;border-radius:50%;background:rgba(255,255,255,.18)}
+
+/* 수신 버튼 아이콘 */
+.rb{display:grid;place-items:center}
+.rb .svg{width:30px;height:30px}
+
+/* 넓은 화면: 폰 틀 */
+#device{height:100%}
+#side{display:none}
+@media(min-width:500px){
+  body{display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#3a3d44,#14151a)}
+  #device{position:relative;width:408px;height:min(calc(100% - 28px),860px)}
+  #phone{width:100%;height:100%;max-width:none;margin:0;top:0;transform:none;border:9px solid #0b0b0d;border-radius:46px;box-shadow:0 0 0 2px #4a4d55,0 30px 80px rgba(0,0,0,.55);overflow:hidden}
+  #phone::before{content:"";position:absolute;top:7px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#08080a;box-shadow:inset 0 0 3px #29304a;z-index:40}
+  #side{display:block;position:absolute;right:-7px;top:190px;width:7px;height:66px;border:0;border-radius:0 5px 5px 0;background:#4a4d55;padding:0}
+  .ringing #side{background:#8ab4f8;cursor:pointer;animation:pulse2 1.2s infinite}
+}

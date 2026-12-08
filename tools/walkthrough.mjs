@@ -18,7 +18,9 @@ for (const [epId, labels] of Object.entries(WIN)) {
     const c = cs.find(x => dict[x.k] === lab);
     if (!c) { console.log(`ERROR ${epId}: 선택지 "${lab}" 없음 (장면 ${g.s.node}: ${cs.map(x => dict[x.k]).join(' | ')})`); bad++; break; }
     out.push(`- ${g.s.node}: **${lab}**`);
+    const before = n.time;
     n = g.choose(c.i);
+    if (n.time < before) { console.log(`ERROR ${epId}: 시간이 거꾸로 감 (${g.s.node}: ${before} → ${n.time})`); bad++; }
   }
   if (n.type !== 'episodeEnd' && n.type !== 'end') { console.log(`ERROR ${epId}: 정답 경로가 끝나지 않음 (${g.s.node})`); bad++; }
   else console.log(`OK ${epId}: 정답 경로 ${labels.length}번 선택으로 종료`);

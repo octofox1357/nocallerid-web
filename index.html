@@ -13,14 +13,18 @@
 <link rel="stylesheet" href="src/styles/apps.css">
 </head>
 <body>
+<div id="device">
 <div id="phone">
-  <div id="sb"><span id="clk">9:41</span><span>5G ▂▄▆ ▮ 87%</span></div>
+  <div id="sb"></div>
+  <div id="banner"></div>
   <div id="views">
     <!-- 홈 화면 -->
     <section id="home" class="view">
       <button id="ongoing" class="chip"></button>
       <div id="widget"><div id="wt"></div><div id="wd"></div></div>
       <div id="grid"></div>
+      <div id="pages"><i class="on"></i><i></i></div>
+      <div id="search"></div>
       <div id="dock"></div>
     </section>
     <!-- 통화 중 화면 (게임 진행) -->
@@ -74,11 +78,13 @@
       <div id="stBody" class="body"></div>
     </section>
   </div>
-  <div id="nav"><button id="nr" data-i18n-aria="nav.recents">|||</button><button id="nh" data-i18n-aria="nav.home">○</button><button id="nb" data-i18n-aria="nav.back">‹</button></div>
+  <div id="nav"><button id="nr" data-i18n-aria="nav.recents"></button><button id="nh" data-i18n-aria="nav.home"></button><button id="nb" data-i18n-aria="nav.back"></button></div>
+  <div id="lock" class="ringov on"><div id="lt"></div><div id="ld"></div><div id="ln"></div><div id="lh"></div><div id="lq"></div></div>
+  <div id="hangup" class="ringov"><div id="hav"></div><div id="hname"></div><div id="hl"></div><div id="hd"></div><div id="hh"></div></div>
+  <div id="incoming" class="ringov"><div id="rcap"></div><div id="rav">?</div><div id="rname"></div><div id="rstat"></div><button id="rmute" class="rmute"></button><div class="rbtns"><div><button id="rdec" class="rb red"></button><span id="rdl"></span></div><div><button id="rans" class="rb grn"></button><span id="ral"></span></div></div></div>
 </div>
-<div id="lock" class="ringov on"><div id="lt"></div><div id="ld"></div><div id="lh"></div></div>
-<div id="hangup" class="ringov"><div id="hav"></div><div id="hname"></div><div id="hl"></div><div id="hd"></div><div id="hh"></div></div>
-<div id="incoming" class="ringov"><div id="rcap"></div><div id="rav">?</div><div id="rname"></div><div id="rstat"></div><button id="rmute" class="rmute"></button><div class="rbtns"><div><button id="rdec" class="rb red">✆</button><span id="rdl"></span></div><div><button id="rans" class="rb grn">✆</button><span id="ral"></span></div></div></div>
+<button id="side" data-i18n-aria="phone.side"></button>
+</div>
 <script type="module" src="src/main.js"></script>
 </body>
 </html>

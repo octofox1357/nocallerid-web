@@ -3,11 +3,20 @@ import { $, el } from './dom.js';
 import { t } from '../i18n/i18n.js';
 import { ring, stopRing, stop as stopVoice } from '../audio/audio.js';
 import { hm, dateLabel } from './clock.js';
+import { icon } from './icons.js';
+import { card, unread } from './notify.js';
 
-export function setupLock(onUnlock) {
-  $('lt').textContent = hm();
-  $('ld').textContent = dateLabel();
+export function setupLock(game, n, onUnlock) {
+  $('lt').textContent = hm(n.time);
+  $('ld').textContent = dateLabel(n.time);
   $('lh').textContent = t('lock.hint');
+  const u = unread(game), cards = [];
+  if (u.missed) cards.push(card('calls', t('lock.missed', { n: u.missed }), ''));
+  if (u.vmail) cards.push(card('vmail', t('lock.vmail', { n: u.vmail }), ''));
+  $('ln').replaceChildren(...cards);
+  $('lq').replaceChildren(icon('calls'), icon('camera'));
+  $('rans').replaceChildren(icon('calls'));
+  $('rdec').replaceChildren(icon('calls'));
   $('lock').onclick = onUnlock;
 }
 export const hideLock = () => $('lock').classList.remove('on');
@@ -24,7 +33,7 @@ export function showHangup(h, next) {
   ov.onclick = () => { ov.classList.remove('on'); next(); };
 }
 
-export const hideRing = () => $('incoming').classList.remove('on');
+export const hideRing = () => { $('incoming').classList.remove('on'); $('side').onclick = null; $('device').classList.remove('ringing'); };
 
 // n.ring 의 a(받기)·d(거절)·m(무음)은 선택지 번호다. onPick 에 그 번호를 넘긴다.
 export function showRing(n, choices, onPick) {
@@ -42,6 +51,9 @@ export function showRing(n, choices, onPick) {
   const mute = $('rmute');
   mute.textContent = r.m == null ? '' : t('ring.silence');
   mute.onclick = () => pick(r.m);
+  // 폰 틀의 측면 버튼(넓은 화면)도 무음과 같다
+  $('side').onclick = r.m == null ? null : () => pick(r.m);
+  $('device').classList.toggle('ringing', r.m != null);
   $('incoming').classList.add('on');
   ring();
 }

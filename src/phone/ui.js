@@ -1,7 +1,9 @@
 // 화면 조립: 모듈을 연결하고, 장면 이동(go)과 다시 시작(restart)을 맡는다.
 import { $ } from './dom.js';
 import { stop as stopVoice, stopRing } from '../audio/audio.js';
-import { hm, startStatusClock } from './clock.js';
+import { renderStatus } from './statusbar.js';
+import { showBanner } from './notify.js';
+import { icon } from './icons.js';
 import { createRouter } from './router.js';
 import { createCallScreen } from './call.js';
 import { setupLock, hideLock, hideRing } from './overlays.js';
@@ -44,6 +46,8 @@ export function mountUI(game, store) {
     hideRing();
     ctx.state.node = n;
     store.save(game.s);
+    renderStatus(game, n);
+    showBanner(n.notify);
     call.render(n);
   }
   function restart() {
@@ -54,7 +58,9 @@ export function mountUI(game, store) {
     go(game.start());
   }
 
-  startStatusClock(() => { $('clk').textContent = hm(); if (router.current() === 'home') home.render(); });
+  $('nr').append(icon('recents'));
+  $('nh').append(icon('home'));
+  $('nb').append(icon('back'));
 
   // 잠금 화면: 첫 터치로 소리를 허용한 뒤 시작한다. 주소에 #n:<장면> 또는 #<화면> 이 있으면 바로 연다.
   function begin() {
@@ -64,7 +70,11 @@ export function mountUI(game, store) {
     if (hash.startsWith('n:')) go(game.enter(hash.slice(2)));
     else if (router.has(hash)) router.show(hash);
   }
-  setupLock(begin);
+  // 잠금 화면은 이어 할 장면의 시각과 폰을 보여 준다
+  const resume = game.s.node ? game.node() : game.node(game.eps[game.s.ep].start);
+  $('phone').dataset.phone = game.phoneOf(resume);
+  renderStatus(game, resume);
+  setupLock(game, resume, begin);
   router.show('game');
   if (location.hash.length > 1) begin();
 }

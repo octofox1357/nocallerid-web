@@ -36,6 +36,8 @@ for (const f of eps) {
     if (n.type === 'episodeEnd') { need(n.title); need(n.body); }
     if (n.app) [...(n.app.rows || []), ...(n.app.sub || [])].forEach(need);
     if (n.app && !APP_IDS.has(n.app.id)) err(`${d.id}.${id} 없는 앱: ${n.app.id}`);
+    if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(n.time || '') || !(n.batt >= 0 && n.batt <= 100)) err(`${d.id}.${id} time(YYYY-MM-DDTHH:MM)·batt(0~100) 필요`);
+    if (n.notify) { need(n.notify.text); if (!dict['app.' + n.notify.app]) err(`${d.id}.${id} 알림의 앱 이름 없음: ${n.notify.app}`); }
     // 플레이 방식 규칙
     if (n.pov !== undefined || n.await !== undefined) err(`${d.id}.${id} pov/await 는 쓰지 않는다 (call, app, 선택지 open)`);
     if (n.call && (n.app || n.ring)) err(`${d.id}.${id} 통화 장면은 app/ring 과 함께 쓸 수 없다`);
