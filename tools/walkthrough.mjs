@@ -2,15 +2,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { Game } from '../src/engine/engine.js';
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const dict = {};
-for (const f of fs.readdirSync(path.join(root, 'locales/ko'))) Object.assign(dict, JSON.parse(fs.readFileSync(path.join(root, 'locales/ko', f), 'utf8')));
-const load = id => JSON.parse(fs.readFileSync(path.join(root, 'data', id + '.json'), 'utf8'));
-const WIN = JSON.parse(fs.readFileSync(path.join(root, 'tools/winning_paths.json'), 'utf8'));
+import { root, readJSON, loadEp, loadDict } from './lib.mjs';
+const dict = loadDict();
+const WIN = readJSON('tools/winning_paths.json');
 let bad = 0;
 
 for (const [epId, labels] of Object.entries(WIN)) {
-  const ep = load(epId);
+  const ep = loadEp(epId);
   const g = new Game({ [epId]: ep });
   g.s.ep = epId;
   let n = g.start();

@@ -1,20 +1,19 @@
 // 스크립트 규칙 검증: node tools/validate.mjs
 import fs from 'node:fs';
 import path from 'node:path';
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+import { root, readJSON, loadEp, loadDict } from './lib.mjs';
 const eps = fs.readdirSync(path.join(root, 'data')).filter(f => /^ep\d+\.json$|^epilogue\.json$/.test(f)).sort();
-const dict = {};
-for (const f of fs.readdirSync(path.join(root, 'locales/ko'))) Object.assign(dict, JSON.parse(fs.readFileSync(path.join(root, 'locales/ko', f), 'utf8')));
+const dict = loadDict();
 let errors = 0, warns = 0;
 const err = m => { errors++; console.log('ERROR', m); };
 const warn = m => { warns++; console.log('warn ', m); };
 const BANNED = /\((정답|실패|기본)|정답|오답|함정|실패하는|\[기본/;   // 선택지에 쓰면 안 되는 표시
 
 for (const f of eps) {
-  const d = JSON.parse(fs.readFileSync(path.join(root, 'data', f), 'utf8'));
+  const d = loadEp(f.replace('.json', ''));
   const N = d.nodes;
-  const keys = [];
-  const need = k => { keys.push(k); if (dict[k] === undefined) err(`${d.id} 문구 키 없음: ${k}`); };
+  const used = new Set();
+  const need = k => { used.add(k); if (dict[k] === undefined) err(`${d.id} 문구 키 없음: ${k}`); };
   if (!N[d.start]) err(`${d.id} 시작 장면 없음`);
   // 링크·도달성
   const reach = new Set(); const q = [d.start];
@@ -31,8 +30,18 @@ for (const f of eps) {
     (n.lines || []).forEach(l => need(l.k));
     (n.choices || []).forEach(c => { need(c.k); if (BANNED.test(dict[c.k] || '')) err(`${d.id}.${id} 선택지에 정답·실패 암시 문구: ${dict[c.k]}`); });
     if (n.type === 'fail') { need(n.how); need(n.why); if (!N[n.back]) err(`${d.id}.${id} 복귀 장면 없음`); }
-    if (n.rec) n.rec.lines.forEach(need);
+    if (n.type === 'episodeEnd') { need(n.title); need(n.body); }
+    if (n.app) [...n.app.rows, ...n.app.sub].forEach(need);
+    if (n.ring) need(n.ring.name);
+    (n.choices || []).forEach(c => { if (c.hangup) need(c.hangup.name); });
+    (n.contacts || []).forEach(c => need('contact.' + c));
+    if (n.rec) {
+      n.rec.lines.forEach(need);
+      if (n.rec.head) need(n.rec.head);
+      if (n.rec.contact) need('contact.' + n.rec.contact);
+    }
   }
+  Object.keys(readJSON(`locales/ko/${d.id}.json`)).forEach(k => { if (!used.has(k)) warn(`${d.id} 안 쓰는 문구: ${k}`); });
   // 실패 연쇄: 실패 장면으로 가는 선택지는 2~3단계 뒤에 디브리프 + 각 단계 선택지 2개, 모두 다음 단계로
   const seenChain = new Set();
   for (const [id, n] of Object.entries(N)) {
@@ -56,21 +65,22 @@ for (const f of eps) {
     }
   }
 }
-// 코드에 타이머·카운트다운 금지 (시계 표시 setInterval 한 곳만 허용)
+// 코드에 타이머·카운트다운 금지. setInterval 은 시계 표시와 벨 진동 반복에만 허용한다.
+const INTERVAL_OK = new Set(['src/phone/ui.js', 'src/audio/audio.js']);
 const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]);
 for (const f of walk(path.join(root, 'src')).filter(x => x.endsWith('.js'))) {
-  const s = fs.readFileSync(f, 'utf8');
-  (s.match(/setTimeout\s*\(|setInterval\s*\(/g) || []).forEach(() => { if (!/clk|tick|ringT/.test(s)) err(`${f} 타이머 사용`); });
-  if (/setTimeout\s*\(/.test(s)) err(`${f} setTimeout 사용 (시간제한 금지)`);
+  const s = fs.readFileSync(f, 'utf8'), rel = path.relative(root, f);
+  if (/setTimeout\s*\(/.test(s)) err(`${rel} setTimeout 사용 (시간제한 금지)`);
+  if (/setInterval\s*\(/.test(s) && !INTERVAL_OK.has(rel)) err(`${rel} setInterval 사용 (시간제한 금지)`);
 }
 // 음성 ID 목록 → docs/LINES.md 갱신
 const rows = [];
 for (const f of eps) {
-  const d = JSON.parse(fs.readFileSync(path.join(root, 'data', f), 'utf8'));
+  const d = loadEp(f.replace('.json', ''));
   for (const [id, n] of Object.entries(d.nodes)) (n.lines || []).forEach(l => { if (l.kind === 'say' && l.v) rows.push(`| ${l.v} | ${dict['who.' + l.who]} | ${dict[l.k]} | ${fs.existsSync(path.join(root, 'assets/voice/ko', l.v + '.mp3')) ? '있음' : '없음'} |`); });
 }
 fs.writeFileSync(path.join(root, 'docs/LINES.md'), `# 음성 대사 목록 (${rows.length}줄)\n\n| ID | 화자 | 대사 | mp3 |\n|---|---|---|---|\n${rows.join('\n')}\n`);
-const dir = JSON.parse(fs.readFileSync(path.join(root, 'data/voice_direction.json'), 'utf8'));
+const dir = readJSON('data/voice_direction.json');
 for (const r of rows) { const id = r.split(' | ')[0].slice(2); if (!dir[id]) { console.log('warn  감정 지시 없음: ' + id); } }
 console.log(`\n음성 대사 ${rows.length}줄 · 오류 ${errors} · 경고 ${warns}`);
 process.exit(errors ? 1 : 0);
