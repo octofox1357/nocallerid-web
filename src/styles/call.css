@@ -90,3 +90,7 @@
   .gb svg{width:19px;height:19px}
   .gend{width:44px;height:44px}
 }
+
+/* 다음 줄까지의 읽는 시간. 보이지 않고, 동작 줄이기에서도 길이를 지킨다. */
+.beat{display:block;height:0;animation:beat linear;animation-duration:var(--d)!important}
+@keyframes beat{to{opacity:0}}

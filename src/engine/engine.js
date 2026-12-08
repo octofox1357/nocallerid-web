@@ -9,6 +9,7 @@ export class Game {
     this.s = saved || this.fresh();
     this.phone = 'temp';                 // 지금 손에 든 폰. 저장하지 않는다.
     this.index = indexItems(phones);
+    this.revisit = !!saved?.node;        // 지금 장면을 본 적이 있는가 (이어 하기·되돌아가기)
   }
   fresh() {
     // opened: 열어 본 항목 → 앱, log: 대화별 새로 생긴 말, read: 대화별 읽은 수, misses: 장면별 틀린 보내기
@@ -20,6 +21,7 @@ export class Game {
   enter(id) {
     const n = this.node(id);
     if (!n) throw new Error('no node ' + id);
+    this.revisit = !!this.s.seen[id];
     if (!this.s.seen[id]) (n.post || []).forEach(p => this.say(p.thread, { k: p.k, from: id }, n.time));
     this.s.node = id;
     this.s.seen[id] = true;

@@ -2,7 +2,7 @@
 import { $, el } from './dom.js';
 import { t, lang } from '../i18n/i18n.js';
 import { icon } from './icons.js';
-import { playQueue, playing } from '../audio/audio.js';
+import { playQueue, playing, stop as stopVoice } from '../audio/audio.js';
 import { createCallTimer } from './clock.js';
 import { showRing, showHangup } from './overlays.js';
 
@@ -11,7 +11,12 @@ export function createCallScreen(ctx) {
   const log = $('log'), box = $('choices');
   let onTap = null;      // 이야기 화면을 누르면 넘어가는 장면
   let onSpoken = null;   // 상대가 말을 마치면 끊는 통화
-  $('game').addEventListener('click', e => { if (!e.target.closest('button, .say')) onTap?.(); });
+  let seq = null;        // 한 줄씩 보여 주는 중: { i, cues, next() }
+  $('game').addEventListener('click', e => {
+    if (e.target.closest('button')) return;
+    if (seq) { stopVoice(); seq.next(); return; }     // 누르면 바로 다음 줄
+    if (!e.target.closest('.say')) onTap?.();
+  });
 
   const status = () => t('call.hd', { t: timer.text() });
   const timer = createCallTimer(() => { if (timer.running() && !$('game').classList.contains('pov')) $('gstat').textContent = status(); });
@@ -35,16 +40,41 @@ export function createCallScreen(ctx) {
     p.append(el('span', 'who', t('who.' + who)), el('span', 'words', text));
     return p;
   };
-  function lines(n) {
-    (n.lines || []).forEach(l => {
-      if (l.kind !== 'say') { log.append(el('p', 'l ' + l.kind, t(l.k))); return; }
-      const p = bubble(l.who === 'me' ? 'l say me' : 'l say', l.who, t(l.k));
-      if (l.v) {
-        p.onclick = () => { if (!onSpoken) playQueue([l.v], lang); };   // 말하는 중인 통화는 그대로 둔다
-        p.title = t('voice.replay');
-      }
-      log.append(p);
-    });
+  function line(l) {
+    if (l.kind !== 'say') { log.append(el('p', 'l ' + l.kind, t(l.k))); return; }
+    const p = bubble(l.who === 'me' ? 'l say me' : 'l say', l.who, t(l.k));
+    if (l.v) {
+      p.onclick = () => { if (!onSpoken && !seq) playQueue([l.v], lang); };   // 말하는 중에는 그대로 둔다
+      p.title = t('voice.replay');
+    }
+    log.append(p);
+  }
+  const lines = n => (n.lines || []).forEach(line);
+
+  // 글만 있는 줄은 읽을 만큼의 애니메이션이 끝나면 넘어간다 (타이머 없음)
+  function beat(text, done) {
+    const b = el('i', 'beat');
+    b.style.setProperty('--d', `${Math.min(4, 0.9 + text.length * 0.07).toFixed(2)}s`);
+    b.addEventListener('animationend', done);
+    log.append(b);
+  }
+  // 한 줄씩: 줄의 소리가 끝나면 다음 줄. 다 보이면 then().
+  function reveal(n, then) {
+    const list = n.lines || [], me = seq = { i: -1 };
+    const next = () => {
+      if (seq !== me) return;
+      log.querySelector('.beat')?.remove();
+      const l = list[++me.i];
+      if (!l) { seq = null; then(); return; }
+      line(l);
+      const i = me.i, done = () => { if (me.i === i) next(); };
+      me.cues = game.cues({ lines: [l] });
+      me.play = () => playQueue(me.cues, lang, done, () => beat(t(l.k), done));
+      if (me.cues.length) me.play(); else beat(t(l.k), done);
+      log.scrollTop = log.scrollHeight;
+    };
+    me.next = next;
+    next();
   }
 
   // items: { label, say?, pick() }. say 는 입 밖에 낸 말이라 "나" 말풍선으로 남긴다.
@@ -109,25 +139,34 @@ export function createCallScreen(ctx) {
   }
 
   function scene(n) {
-    lines(n);
     const choices = game.visibleChoices(n);
     if (n.ring) {
+      lines(n);
       showRing(n, choices, i => choiceItem(choices.find(c => c.i === i)).pick());
       speak(n);
       return;
     }
+    // 앱을 기다리는 장면은 버튼 없이 폰을 직접 눌러서 간다. 상대가 끊는 통화에서 tap 은 끊긴 뒤의 일이다.
+    const act = () => {
+      if (game.openTargets(n).length || n.type === 'end') return;
+      offer(n.remoteEnd ? choices.filter(c => !c.tap) : choices, choiceItem);
+    };
+    // 처음 보는 장면은 한 줄씩, 본 장면은 한 번에
+    if (!game.revisit && (n.lines || []).length) {
+      reveal(n, () => { act(); if (n.remoteEnd) remoteEnd(); log.scrollTop = n.call ? log.scrollHeight : log.scrollTop; });
+      return;
+    }
+    lines(n);
     if (n.remoteEnd) onSpoken = remoteEnd;
     speak(n);
-    // 앱을 기다리는 장면: 버튼 없이, 폰을 직접 눌러서 간다.
-    if (game.openTargets(n).length || n.type === 'end') return;
-    // 상대가 끊는 통화에서 tap 은 끊긴 뒤의 일이다
-    offer(n.remoteEnd ? choices.filter(c => !c.tap) : choices, choiceItem);
+    act();
   }
 
   function render(n, quiet) {
     header(n);
     box.innerHTML = '';
-    onTap = onSpoken = null;
+    onTap = onSpoken = seq = null;
+    log.querySelector('.beat')?.remove();
     if (n.app) { ctx.show(n.app.id); speak(n); return; }
     if (game.waitsAtHome(n)) {
       // 폰을 보고 있었다면 그대로 둔다. 홈과 대화창만 새 알림·말을 다시 그린다.
@@ -139,11 +178,16 @@ export function createCallScreen(ctx) {
     if (n.type === 'fail') fail(n);
     else if (n.type === 'episodeEnd') episodeEnd(n);
     else scene(n);
-    log.scrollTop = n.call ? log.scrollHeight : 0;
+    if (!seq) log.scrollTop = n.call ? log.scrollHeight : 0;
   }
 
   // 폰을 보느라 멈춘 통화로 돌아오면 이 장면의 말을 다시 한다 (말이 끝나야 상대가 끊는다)
-  const resume = () => { if (onSpoken && !playing()) speak(ctx.state.node); };
+  // (글만 있는 줄의 애니메이션은 화면이 다시 보이면 저절로 다시 돈다)
+  const resume = () => {
+    if (playing()) return;
+    if (seq?.cues?.length) seq.play();
+    else if (onSpoken) speak(ctx.state.node);
+  };
 
   return { render, resume, clear: () => { log.innerHTML = ''; } };
 }

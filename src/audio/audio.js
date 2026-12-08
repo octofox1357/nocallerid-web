@@ -8,7 +8,7 @@ const tell = (id, a, playing) => watcher?.({ id, at: a.currentTime, length: a.du
 export function stop() { token++; if (cur) { cur.pause(); tell(cur.dataset.id, cur, false); cur = null; } }
 export const playing = () => !!cur && !cur.paused && !cur.ended;
 // onDone 은 끝까지 재생됐을 때만 부른다(중간에 멈추면 부르지 않는다).
-export function playQueue(items, lang = 'ko', onDone) {
+export function playQueue(items, lang = 'ko', onDone, onBlocked) {
   stop();
   const my = token;
   const next = i => {
@@ -21,7 +21,7 @@ export function playQueue(items, lang = 'ko', onDone) {
     if (id) { a.dataset.id = id; a.ontimeupdate = () => { if (cur === a) tell(id, a, true); }; }
     a.onended = () => { if (id) tell(id, a, false); next(i + 1); };
     a.onerror = () => next(i + 1);
-    a.play().catch(() => {});
+    a.play().catch(e => { if (my === token && e.name === 'NotAllowedError') onBlocked?.(); });
   };
   next(0);
 }
