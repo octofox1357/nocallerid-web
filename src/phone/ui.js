@@ -7,7 +7,7 @@ const VIEWS = ['home', 'game', 'calls', 'contacts', 'settings', 'vmail', 'stub']
 
 export function mountUI(game, store) {
   const log = $('log'), box = $('choices');
-  let curPhone = 'temp', view = 'game', openC = null, openCall = null, curNode = null;
+  let view = 'game', openC = null, openCall = null, curNode = null;
 
   function show(v) {
     view = v; if (v !== 'game') stopVoice();
@@ -35,8 +35,8 @@ export function mountUI(game, store) {
   };
   let stubName = '';
   function openApp(a) {
-    const aw = curNode && curNode.await;
-    if (aw && aw.app === a.id) { show('game'); go(game.choose(0)); return; }
+    const next = game.openApp(a.id);
+    if (next) { show('game'); go(next); return; }
     if (a.id === 'vmail' && curNode && curNode.app && curNode.app.id === 'vmail') { show('vmail'); return; }
     if (a.stub || a.id === 'vmail') { stubName = t(a.label); show('stub'); return; }
     show(a.id);
@@ -44,18 +44,18 @@ export function mountUI(game, store) {
   function renderHome() {
     const d = new Date();
     $('wt').textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0');
-    $('wd').textContent = `${d.getMonth() + 1}월 ${d.getDate()}일 · ${t('phone.' + curPhone)}`;
+    $('wd').textContent = `${d.getMonth() + 1}월 ${d.getDate()}일 · ${t('phone.' + game.phone)}`;
     const c = $('ongoing'); c.textContent = t('home.ongoing'); c.onclick = () => show(curNode && curNode.app ? 'vmail' : 'game');
     $('grid').innerHTML = ''; $('dock').innerHTML = '';
     const mk = a => {
       const b = el('button', 'app-i'); b.append(Object.assign(el('span', 'ic', a.ic), { style: `background:${a.c}` }), el('span', '', t(a.label)));
-      const n = a.id === 'calls' ? Object.keys(game.s.recs).length : (a.badge && !game.s.seen.vm ? a.badge : 0);
+      const n = a.id === 'calls' ? Object.keys(game.recs).length : (a.badge && !game.s.seen.vm ? a.badge : 0);
       if (n) b.append(el('span', 'badge', n));
       if (curNode && curNode.await && curNode.await.app === a.id) b.classList.add('hot');
       b.onclick = () => openApp(a);
       return b;
     };
-    const list = APPS[curPhone] || APPS.temp;
+    const list = APPS[game.phone] || APPS.temp;
     list.filter(a => !a.dock).forEach(a => $('grid').append(mk(a)));
     list.filter(a => a.dock).forEach(a => $('dock').append(mk(a)));
     if (!$('dock').children.length) { list.slice(0, 3).forEach(a => $('dock').append(mk(a))); $('grid').innerHTML = ''; }
@@ -124,7 +124,7 @@ export function mountUI(game, store) {
     } else {
       renderLines(n);
       if (n.ring) { showRing(n); log.scrollTop = log.scrollHeight; return; }
-      const vs = (n.lines || []).filter(l => l.v).map(l => l.v);
+      const vs = game.voiceIds(n);
       if (vs.length && view === 'game') playQueue(vs);
       if (n.await) { log.append(el('p', 'l sys', t('hint.vmail'))); choiceButtons([{ label: t('hint.home') }], () => show('home')); return; }
       if (n.type !== 'end') choiceButtons(game.visibleChoices(n).map(c => ({ label: c.cont ? t('hint.cont') : t(c.k), i: c.i, hg: c.hangup, cont: c.cont })), c => (c.hg ? showHangup(c.hg, () => go(game.choose(c.i))) : go(game.choose(c.i))));
@@ -150,27 +150,27 @@ export function mountUI(game, store) {
     const m = $('rmute'); m.textContent = r.m == null ? '' : t('ring.silence'); m.onclick = () => pick(r.m);
     ov.classList.add('on'); ring();
   }
-  function go(n) { if (!n.pov) curPhone = n.phone || 'temp'; $('phone').dataset.phone = curPhone; stopVoice(); stopRing(); if (n.pov || (curNode && curNode.pov)) log.innerHTML = ''; $('incoming').classList.remove('on'); curNode = n; store.save(game.s); header(n); render(n); }
+  function go(n) { $('phone').dataset.phone = game.phoneOf(n); stopVoice(); stopRing(); if (n.pov || (curNode && curNode.pov)) log.innerHTML = ''; $('incoming').classList.remove('on'); curNode = n; store.save(game.s); header(n); render(n); }
   function restart() { game.reset(); store.clear(); log.innerHTML = ''; show('game'); go(game.start()); }
 
   // --- 전화 앱: 통화 기록 ---
   const contactName = id => t('contact.' + id);
   function renderCalls() {
     $('callsT').textContent = t('app.calls');
-    const w = $('callsBody'); w.innerHTML = ''; const ids = Object.keys(game.s.recs);
-    if (openCall && game.s.recs[openCall]) return renderCallDetail(w, openCall);
+    const w = $('callsBody'); w.innerHTML = ''; const ids = Object.keys(game.recs);
+    if (openCall && game.recs[openCall]) return renderCallDetail(w, openCall);
     openCall = null;
     w.append(el('p', 'hint', t('calls.hint')));
     if (!ids.length) { w.append(el('p', 'hint', t('calls.empty'))); return; }
     [...ids].reverse().forEach(id => {
-      const o = game.s.recs[id]; const d = el('div', 'rc' + (o.missed ? ' miss' : ''));
+      const o = game.recs[id]; const d = el('div', 'rc' + (o.missed ? ' miss' : ''));
       d.append(el('h4', '', (o.contact ? contactName(o.contact) : t('calls.peer')) + (o.missed ? ' ↙' : '')), el('small', '', o.head ? t(o.head) : ''));
       d.onclick = () => { openCall = id; renderCalls(); };
       w.append(d);
     });
   }
   function renderCallDetail(w, id) {
-    const o = game.s.recs[id];
+    const o = game.recs[id];
     const back = el('button', 'back', t('calls.back')); back.onclick = () => { openCall = null; renderCalls(); };
     w.append(back, el('h4', '', (o.contact ? contactName(o.contact) : t('calls.peer'))), el('p', 'hint', o.head ? t(o.head) : ''));
     o.lines.forEach(k => {
@@ -184,12 +184,12 @@ export function mountUI(game, store) {
   // --- 연락처 앱 ---
   function renderContacts() {
     $('ctT').textContent = t('app.contacts');
-    const w = $('ctBody'); const ids = Object.keys(game.s.contacts); w.innerHTML = '';
+    const w = $('ctBody'); const ids = Object.keys(game.contacts); w.innerHTML = '';
     w.append(el('p', 'hint', t('contacts.hint')));
     if (!ids.length) { w.append(el('p', 'hint', t('contacts.empty'))); return; }
     ids.forEach(id => {
       const d = el('div', 'ct'); d.id = 'ct_' + id;
-      const calls = Object.values(game.s.recs).filter(r => r.contact === id && r.head).map(r => t(r.head)).join(' / ');
+      const calls = Object.values(game.recs).filter(r => r.contact === id && r.head).map(r => t(r.head)).join(' / ');
       const h = el('h4'); h.append(document.createTextNode(contactName(id) + (game.s.notes[id] ? ' 📝' : '')), el('br'), el('small', '', calls || t('contacts.nocalls')));
       const b = el('div'); b.style.display = openC === id ? 'block' : 'none';
       const ta = el('textarea'); ta.placeholder = t('contacts.placeholder'); ta.value = game.s.notes[id] || '';

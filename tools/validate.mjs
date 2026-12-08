@@ -9,9 +9,11 @@ const err = m => { errors++; console.log('ERROR', m); };
 const warn = m => { warns++; console.log('warn ', m); };
 const BANNED = /\((정답|실패|기본)|정답|오답|함정|실패하는|\[기본/;   // 선택지에 쓰면 안 되는 표시
 
+const owner = {};
 for (const f of eps) {
   const d = loadEp(f.replace('.json', ''));
   const N = d.nodes;
+  Object.keys(N).forEach(id => { if (owner[id]) err(`장면 ID 중복: ${id} (${owner[id]}, ${d.id})`); owner[id] = d.id; });
   const used = new Set();
   const need = k => { used.add(k); if (dict[k] === undefined) err(`${d.id} 문구 키 없음: ${k}`); };
   if (!N[d.start]) err(`${d.id} 시작 장면 없음`);
