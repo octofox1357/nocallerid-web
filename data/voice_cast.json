@@ -1,0 +1,36 @@
+{
+ "model": "eleven_v4",
+ "voices": {
+  "harin": {
+   "id": "1SZ58Ovcr03fPSo0ps4L",
+   "name": "하린_차분_NCID",
+   "note": "Voice Design v4로 디자인(차분한 평소 말투)"
+  },
+  "woman": {
+   "id": "yF8IzlwyNz8WMivapz1g",
+   "name": "하린_갇힘_NCID",
+   "note": "Voice Design v4(갇혀서 숨죽여 말하는 소리). 변조 사서함은 후처리 음높이 변화"
+  },
+  "me": {
+   "id": "uM9PdE8DVY4nwapCmlUg",
+   "name": "도윤_NCID",
+   "note": "Voice Design v4"
+  },
+  "man": {
+   "id": "CrqXrW6d2il28dlcJoR8",
+   "name": "재석_NCID",
+   "note": "Voice Design v4"
+  },
+  "mom": {
+   "id": "kZXuLalkoacs8aXwNWml",
+   "name": "어머니_중년_NCID",
+   "note": "Voice Design v4(60대 초반 걸걸한 중년)"
+  }
+ },
+ "stability": {
+  "clone": 0.0,
+  "real": 0.0,
+  "system": 1.0
+ },
+ "rules": "스톡·디자인 보이스만, 실제 인물 복제 없음. 재석이 타인 목소리를 흉내 내는 통화에만 회선 잡음(후처리). 실제 통화·사서함의 진짜 사람·현장 목소리는 깨끗하게. 목소리는 ElevenLabs 보이스 디자인 v4로 상황 묘사 프롬프트로 만들어 저장한 것(첫 번째 미리듣기 사용)."
+}

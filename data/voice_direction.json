@@ -1,0 +1,134 @@
+{
+ "ep1_v1_1": {
+  "v": "woman",
+  "tags": "[whispers] [fearful]",
+  "fx": "pitch+2",
+  "long_tags": "[whispering, shaky, almost crying] [words tumbling over each other, breathing in between] [not polished]"
+ },
+ "ep1_v2_1": {
+  "v": "woman",
+  "tags": "[whispers] [unsure]",
+  "fx": "pitch-3",
+  "long_tags": "[low rough whisper, unsure] [talking half to herself] [trailing off mid-sentence]"
+ },
+ "ep1_v13_2": {
+  "v": "woman",
+  "tags": "[whispers] [exhausted]",
+  "fx": "none",
+  "long_tags": "[barely audible whisper] [exhausted] [muttering to herself, no pause between words]"
+ },
+ "ep1_vmom_0": {
+  "v": "mom",
+  "tags": "[worried] [sighs]",
+  "fx": "none",
+  "long_tags": "[worried mom leaving a voicemail, talking fast and soft] [voice cracking, a sniffle] [trailing off at the end]"
+ },
+ "ep1_vme_0": {
+  "v": "me",
+  "tags": "[tired] [sighs]",
+  "fx": "none",
+  "long_tags": "[leaving a voicemail alone at night, tired] [mumbling, almost whispering] [a small sigh before speaking]"
+ },
+ "ep1_rec_3": {
+  "v": "harin",
+  "tags": "[calm] [casual]",
+  "fx": "line_noise",
+  "long_tags": "[on the phone on a subway platform, talking fast to avoid the other person's reaction] [casual, breathy, a small nervous laugh] [mumbling the hard parts, trailing off]"
+ },
+ "ep1_p1_0": {
+  "v": "man",
+  "tags": "[serious] [calm]",
+  "fx": "line_noise",
+  "long_tags": "[friendly, relaxed, everyday office tone] [slightly rushed like a busy worker making calls] [casual, not reading from a script, a bit of breath]"
+ },
+ "ep1_p1_1": {
+  "v": "me",
+  "tags": "[tense]",
+  "fx": "none",
+  "long_tags": "[tense, mumbling] [hesitant, cutting himself off] [low and quick]"
+ },
+ "ep1_p1_2": {
+  "v": "man",
+  "tags": "[concerned] [low voice]",
+  "fx": "line_noise",
+  "long_tags": "[friendly, chatty, relaxed like talking to an acquaintance on a busy day] [casual, conversational, a bit rushed] [a small laugh of relief at the end]"
+ },
+ "ep1_p2_0": {
+  "v": "me",
+  "tags": "[uneasy]",
+  "fx": "none",
+  "long_tags": "[uneasy, mumbling] [casual, thinking out loud] [low]"
+ },
+ "ep1_p2_2": {
+  "v": "man",
+  "tags": "[serious] [puzzled]",
+  "fx": "line_noise",
+  "long_tags": "[amused, relaxed, thinking while talking] [casual, conversational] [slow to react then easy, natural fillers]"
+ },
+ "ep1_p2_3": {
+  "v": "me",
+  "tags": "[wary]",
+  "fx": "none",
+  "long_tags": "[short, wary] [mumbled, flat]"
+ },
+ "ep1_p2_4": {
+  "v": "man",
+  "tags": "[casual] [cold]",
+  "fx": "line_noise",
+  "long_tags": "[casual, matter-of-fact] [easy, like it's no big deal] [quietly cold under a friendly tone]"
+ },
+ "ep1_p2b_0": {
+  "v": "me",
+  "tags": "[nervous]",
+  "fx": "none",
+  "long_tags": "[firm but nervous] [talking quickly, a little unsteady] [casual speech]"
+ },
+ "ep1_p2b_1": {
+  "v": "man",
+  "tags": "[casual] [evasive]",
+  "fx": "line_noise",
+  "long_tags": "[easy, deflecting] [chatty, a little distracted, like he's walking] [casual, natural]"
+ },
+ "ep1_fv_0": {
+  "v": "woman",
+  "tags": "[whispers] [frightened]",
+  "fx": "none",
+  "long_tags": "[breathy, frightened whisper] [uncertain, quick] [short]"
+ },
+ "ep1_door_2": {
+  "v": "man",
+  "tags": "[friendly] [casual]",
+  "fx": "intercom",
+  "long_tags": "[friendly, casual, everyday] [relaxed like a delivery person at a door] [slightly muffled intercom feel, natural]"
+ },
+ "ep1_safe_1": {
+  "v": "man",
+  "tags": "[whispers] [calm]",
+  "fx": "door",
+  "long_tags": "[low, close to the door] [casual, quiet, chatty undertone] [almost smiling, in no hurry]"
+ },
+ "ep1_safe_2": {
+  "v": "man",
+  "tags": "[softly] [amused]",
+  "fx": "door",
+  "long_tags": "[soft, casual, amused] [low] [a small exhale of laughter, natural]"
+ },
+ "ep1_mute_3": {
+  "v": "man",
+  "tags": "[exhales] [disappointed]",
+  "fx": "door",
+  "long_tags": "[a low chuckle, then a breath out] [low, flat, mumbled] [disappointed, then calm]"
+ },
+ "ep1_rec_a": {
+  "v": "harin",
+  "tags": "[calm] [casual]",
+  "fx": "line_noise",
+  "long_tags": ""
+ },
+ "ep1_rec_b": {
+  "v": "harin",
+  "tags": "[hesitant] [quiet]",
+  "fx": "line_noise",
+  "long_tags": ""
+ }
+}

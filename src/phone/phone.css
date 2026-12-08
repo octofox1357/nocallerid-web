@@ -1,0 +1,197 @@
+/* 일반 안드로이드 라이트 모드 느낌 (제조사·실제 앱 로고 없음) */
+:root{--bg:#fff;--fg:#202124;--ac:#1a73e8;--mut:#5f6368;--line:#dadce0;--surf:#f1f3f4;--surf2:#e8eaed;--red:#d93025;--grn:#188038}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#dadce0;overflow:hidden}
+body{font:15px/1.6 Roboto,"Noto Sans KR",system-ui,sans-serif;color:var(--fg)}
+button{font:inherit;color:inherit}
+#phone{position:relative;display:flex;flex-direction:column;height:100%;max-width:440px;margin:0 auto;background:var(--bg);box-shadow:0 0 0 1px var(--line)}
+#sb{flex:none;display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 16px;font-size:12px;background:transparent;position:relative;z-index:3}
+#sb span+span{letter-spacing:2px}
+#views{flex:1;position:relative;overflow:hidden;margin-top:-26px;padding-top:26px}
+.view{display:none;position:absolute;inset:0;padding-top:26px;flex-direction:column}
+.view.on{display:flex}
+/* 홈 */
+#home{background:linear-gradient(160deg,#cfe3fb 0%,#e8f0fe 45%,#fde7e9 100%)}
+.chip{align-self:center;margin-top:8px;border:0;border-radius:20px;background:var(--grn);color:#fff;padding:6px 16px;font-size:13px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+#widget{padding:28px 28px 8px}
+#wt{font-size:56px;font-weight:300;line-height:1.1}#wd{color:var(--mut);margin-top:2px}
+#grid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);align-content:start;gap:22px 4px;padding:28px 14px}
+#dock{display:grid;grid-template-columns:repeat(4,1fr);padding:12px 14px 14px;gap:4px}
+.app-i{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;position:relative;padding:0}
+.app-i .ic{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.app-i:active .ic{filter:brightness(.9)}
+.badge{position:absolute;top:-2px;right:calc(50% - 32px);background:var(--red);color:#fff;border-radius:10px;min-width:18px;height:18px;font-size:11px;line-height:18px;text-align:center;padding:0 4px}
+/* 통화 중 화면 */
+#game{background:#e8f0fe}
+#ghead{flex:none;text-align:center;padding:14px 16px 10px}
+#av{width:64px;height:64px;border-radius:50%;margin:0 auto 6px;background:#aecbfa;color:#174ea6;font-size:28px;line-height:64px}
+#gname{font-size:22px;font-weight:500}#gstat{font-size:13px;color:var(--mut)}
+#log{flex:1;overflow-y:auto;padding:6px 14px 14px}
+.l{margin:0 0 .7em;animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.l.say{background:#fff;border-radius:4px 18px 18px 18px;padding:8px 14px;max-width:88%;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.l.me{background:#d2e3fc;margin-left:auto;border-radius:18px 4px 18px 18px;color:#174ea6}
+.who{color:var(--ac);font-size:.72em;font-weight:500;display:block}
+.l.sys{background:#fff;border-radius:12px;padding:10px 14px;font-size:.88em;color:#3c4043;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+p.l:not(.say):not(.sys){padding:0 4px;color:#3c4043}
+.l.pick{margin-left:auto;background:var(--ac);color:#fff;border-radius:18px 4px 18px 18px;padding:8px 14px;max-width:88%;font-size:.92em}
+.fail{border-radius:16px;background:#fce8e6;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.2)}.fail b{color:var(--red)}
+#choices{flex:none;background:#fff;border-radius:24px 24px 0 0;padding:12px 14px 14px;box-shadow:0 -2px 8px rgba(0,0,0,.15);max-height:46%;overflow-y:auto}
+#choices:empty{display:none}
+.ch{display:block;width:100%;text-align:center;background:transparent;border:1px solid #aecbfa;border-radius:24px;color:var(--ac);padding:11px 18px;margin:7px 0;font-weight:500}.ch:active{background:#d2e3fc}
+/* 앱 공통 */
+.app{background:#fff}
+.bar{flex:none;height:56px;display:flex;align-items:center;padding:0 18px;font-size:20px;box-shadow:0 1px 3px rgba(0,0,0,.2);background:#fff}
+.body{flex:1;overflow-y:auto;padding:10px 14px 18px}
+.hint{color:var(--mut);font-size:.88em;margin:6px 2px 10px}
+.rc,.ct{border-radius:12px;background:var(--surf);margin:8px 0;padding:10px 14px;cursor:pointer}
+.rc h4,.ct h4{margin:0;font-size:1em}.rc small,.ct small{color:var(--mut)}
+.rc.miss h4{color:var(--red)}
+.rl{display:block;padding:7px 12px;margin:5px 0;border-radius:4px 16px 16px 16px;background:#fff;max-width:88%;font-size:.95em}
+.rl.me{margin-left:auto;background:#d2e3fc;border-radius:16px 4px 16px 16px}
+.rl b{display:block;color:var(--ac);font-size:.75em;font-weight:500}
+.rl.nv{background:none;color:var(--mut);font-style:italic;max-width:100%}
+.back{border:0;background:none;color:var(--ac);padding:4px 0;font-size:.95em}
+.ct textarea{width:100%;min-height:90px;margin-top:8px;background:#fff;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
+.mb{background:none;color:var(--ac);border:1px solid var(--line);border-radius:14px;padding:3px 10px;font-size:.8em;margin-top:6px}
+.btn{display:block;width:100%;border:1px solid var(--line);border-radius:24px;background:#fff;padding:12px;margin:10px 0;color:var(--red)}
+#nav{flex:none;height:48px;display:flex;justify-content:space-around;align-items:center;background:var(--surf);z-index:6}
+#nav button{background:none;border:0;color:var(--mut);font-size:20px;width:80px;height:40px;border-radius:20px}#nav button:active{background:var(--surf2)}
+@media(min-width:500px){#phone{height:min(100%,860px);margin:auto;top:50%;transform:translateY(-50%);border-radius:24px;overflow:hidden}}
+
+/* 수신 전화 */
+.ringov{display:none;position:absolute;inset:0;z-index:20;flex-direction:column;align-items:center;background:linear-gradient(180deg,#1f3a5f,#0d1b2e);color:#fff;padding:60px 24px 56px;text-align:center}
+.ringov.on{display:flex}
+#rcap{font-size:13px;color:#aecbfa;min-height:40px;max-width:300px}
+#rav{width:96px;height:96px;border-radius:50%;margin:24px 0 14px;background:#3c4f6e;font-size:44px;line-height:96px;animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(174,203,250,.5)}100%{box-shadow:0 0 0 34px rgba(174,203,250,0)}}
+#rname{font-size:30px;font-weight:400}#rstat{color:#aecbfa;margin-top:4px}
+.rmute{margin-top:18px;border:1px solid #5f7aa3;background:none;color:#cfe0fb;border-radius:20px;padding:6px 16px;font-size:13px}.rmute:empty{display:none}
+.rbtns{margin-top:auto;display:flex;justify-content:space-between;width:100%;max-width:300px}
+.rbtns>div{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;flex:1}.rbtns>div:only-child{flex:none;margin:auto}
+.rb{width:68px;height:68px;border-radius:50%;border:0;color:#fff;font-size:30px}.rb.red{background:#d93025;transform:rotate(135deg)}.rb.grn{background:#188038;animation:shake 1s infinite}
+@keyframes shake{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* 갤럭시 One UI 느낌 (모양만 참고, 제조사 이름·로고 없음) */
+body{font-family:"Noto Sans KR",Roboto,system-ui,sans-serif}
+#sb{font-size:12px;font-weight:500;padding:0 22px}
+#home{background:linear-gradient(170deg,#9ec5ee 0%,#c9d9f2 40%,#f0d5e0 100%)}
+#widget{padding:34px 26px 4px}#wt{font-size:60px;font-weight:200;letter-spacing:-1px}#wd{font-size:15px;color:#3c4043}
+.chip{background:rgba(24,128,56,.95);border-radius:22px}
+#grid{padding:24px 18px}
+.app-i{font-size:12px;color:#202124}
+.app-i .ic{width:58px;height:58px;border-radius:20px;font-size:26px;box-shadow:none}
+.badge{right:calc(50% - 34px)}
+#dock{margin:0 12px 12px;padding:14px 8px;background:rgba(255,255,255,.55);backdrop-filter:blur(12px);border-radius:32px}
+/* 앱 화면: 큰 제목 + 둥근 카드 */
+.app{background:#f6f6f6}
+.bar{height:120px;align-items:flex-end;padding:0 26px 14px;background:#f6f6f6;box-shadow:none;font-size:34px;font-weight:500}
+.body{padding:4px 16px 18px}
+.rc,.ct{background:#fff;border-radius:24px;padding:14px 20px;margin:8px 0}
+.rl{background:#f1f1f1}.rl.me{background:#d6e6fb}
+.hint{margin:4px 8px 12px}
+.btn{border:0;background:#fff;border-radius:24px;padding:16px}
+/* 통화 중 화면: 어두운 인콜 화면 */
+#game{background:#171717;color:#fff}
+#av{background:#4a5568;color:#fff}
+#gname{font-size:28px;font-weight:400}#gstat{color:#a8adb4}
+.l.say{background:#2b2b2d;color:#f1f1f1;box-shadow:none}
+.l.me{background:#2d4a7a;color:#e8f0fe}
+.who{color:#8ab4f8}
+.l.sys{background:#232325;color:#cfd2d6;box-shadow:none}
+p.l:not(.say):not(.sys):not(.pick){color:#cfd2d6}
+.l.pick{background:#3b78e7}
+.fail{background:#3b1b1a;color:#fde8e6}.fail b{color:#f28b82}
+#choices{background:#232325;border-radius:30px 30px 0 0;box-shadow:none;padding:16px 16px 14px}
+.ch{border:0;background:#323235;color:#fff;border-radius:26px;padding:14px 18px;font-weight:400}.ch:active{background:#46464a}
+#nav{background:#f6f6f6;height:50px;justify-content:space-around}
+#nav button{font-size:22px;letter-spacing:0;color:#5f6368;font-weight:300}
+body:has(#game.on) #nav{background:#171717}body:has(#game.on) #nav button{color:#aaa}
+body:has(#game.on) #sb{color:#fff}
+.ringov{background:#101214}
+#rav{background:#2f3541}
+
+/* 도윤의 시선 */
+#game.pov{background:radial-gradient(ellipse at 50% 40%,#2a2a2e 0%,#0b0b0c 75%)}
+#game.pov #av{display:none}
+#game.pov #gname{font-size:13px;letter-spacing:6px;color:#9aa0a6;margin-top:14px}
+#game.pov #log{display:flex;flex-direction:column;justify-content:center;padding:10px 30px}
+#game.pov .l{background:none;box-shadow:none;color:#e8eaed;font-size:1.12em;line-height:1.9;font-family:"Noto Serif KR",serif;font-style:italic;text-align:center;padding:0;margin:0 0 1.1em;animation:in 1.2s}
+#game.pov #choices{background:transparent;padding:10px 40px 22px}
+#game.pov .ch{background:transparent;border:1px solid #5f6368;color:#cfd2d6}
+#game{color-scheme:dark}
+#lock{z-index:30;justify-content:center;background:linear-gradient(170deg,#1f3a5f,#0d1b2e);cursor:pointer;padding:0}#lt{font-size:72px;font-weight:200}#ld{color:#cfe0fb;margin-top:4px}#lh{position:absolute;bottom:70px;color:#aecbfa;font-size:14px;animation:pulse2 2s infinite}@keyframes pulse2{50%{opacity:.35}}
+/* 말풍선은 글자 길이에 맞게, 도윤(나)은 오른쪽 */
+.l.say,.l.pick,.rl{width:fit-content;max-width:86%}
+.l.me,.l.pick,.rl.me{margin-left:auto}
+.l.pick{background:#3b78e7;color:#fff;border-radius:20px 20px 4px 20px;padding:9px 15px;box-shadow:none}
+.l.me{background:#2d4a7a;color:#e8f0fe;border-radius:20px 20px 4px 20px}
+.l.me .who{text-align:right;color:#aecbfa}
+.l.say:not(.me){border-radius:20px 20px 20px 4px}
+#game.pov .l.pick{background:transparent;border:1px solid #5f6368;margin:0 auto;border-radius:20px}
+.l.pick{font-size:1em}
+#game.pov .l.pick .who{display:none}
+#hangup{z-index:25;justify-content:center;background:linear-gradient(180deg,#1a1a1c,#0b0b0c);cursor:pointer;padding:0}#hav{width:84px;height:84px;border-radius:50%;background:#3c4043;font-size:38px;line-height:84px}#hname{font-size:28px;margin-top:14px}#hl{color:#f28b82;margin-top:6px;font-size:16px}#hd{color:#9aa0a6;margin-top:2px}#hh{position:absolute;bottom:70px;color:#80868b;font-size:13px}
+#game.pov .l.sys{font-style:normal;font-family:inherit;font-size:.85em;letter-spacing:2px;color:#9aa0a6}
+
+/* 하린의 임시 폰: 여자 폰 느낌(분홍·라일락) */
+#phone[data-phone=temp]{--ac:#c2185b;--surf:#fdeef4;--surf2:#f8dbe8;--line:#f0cfe0}
+#phone[data-phone=temp] #home{background:linear-gradient(165deg,#f9c9dc 0%,#e3d3f5 50%,#ffe4ec 100%)}
+#phone[data-phone=temp] .app-i .ic{background:linear-gradient(135deg,#f06292,#ba68c8)!important}
+#phone[data-phone=temp] .app{background:#fff7fa}
+#phone[data-phone=temp] .bar{background:#fff7fa}
+#phone[data-phone=temp] .rc,#phone[data-phone=temp] .ct,#phone[data-phone=temp] .btn{background:#fff}
+#phone[data-phone=temp] .rl{background:#fdeef4}#phone[data-phone=temp] .rl.me{background:#f8d3e4}
+#phone[data-phone=temp] .rl b,#phone[data-phone=temp] .who,#phone[data-phone=temp] .back,#phone[data-phone=temp] .mb{color:#c2185b}
+#phone[data-phone=temp] #game:not(.pov){background:#2a1722}
+#phone[data-phone=temp] #game:not(.pov) #av{background:#8e4a6b}
+#phone[data-phone=temp] .l.say{background:#3d2433}
+#phone[data-phone=temp] .l.me{background:#7b2d52}
+#phone[data-phone=temp] .l.sys{background:#33202c}
+#phone[data-phone=temp] #choices{background:#33202c}
+#phone[data-phone=temp] .ch{background:#4a2b3b}#phone[data-phone=temp] .ch:active{background:#5d3650}
+#phone[data-phone=temp] .l.say .who{color:#f48fb1}
+#phone[data-phone=temp] #nav{background:#fdeef4}
+body:has(#phone[data-phone=temp] #game.on:not(.pov)) #nav{background:#2a1722}
+#phone[data-phone=temp] #game.pov{background:radial-gradient(ellipse at 50% 40%,#2a2a2e 0%,#0b0b0c 75%)}
+
+.vrow{display:flex;flex-direction:column;gap:2px;padding:16px 20px}.vrow h4{font-size:1.05em}
+.app-i.hot .ic{animation:shake 1s infinite}
+#phone[data-phone=temp] #home{background:url(../../assets/img/harin_wallpaper.svg) center/cover no-repeat,linear-gradient(165deg,#f9c9dc,#e3d3f5)}
+#phone[data-phone=temp] #widget{text-shadow:0 1px 6px rgba(255,255,255,.8)}
+#phone[data-phone=doyun] #home{background:url(../../assets/img/couple_wallpaper.svg) center/cover no-repeat,linear-gradient(170deg,#9ec5ee,#f0d5e0)}
+#phone[data-phone=doyun] #widget{text-shadow:0 1px 6px rgba(255,255,255,.8)}
+
+#phone[data-phone=temp] #home{background:linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18)),url(../../assets/img/harin_selfie.jpg) center/cover no-repeat,#f2c8d8}
+#phone[data-phone=temp] #wt,#phone[data-phone=temp] #wd{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+#phone[data-phone=temp] .app-i{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+#phone[data-phone=doyun] #home{background:linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.22)),url(../../assets/img/couple_selfie.jpg) center/cover no-repeat,#9ec5ee}
+#phone[data-phone=doyun] #wt,#phone[data-phone=doyun] #wd,#phone[data-phone=doyun] .app-i{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.55)}
+/* 갤럭시 통화 중 화면 */
+#game:not(.pov){background:linear-gradient(170deg,#1e4a63 0%,#2f6f8a 45%,#3b7f96 100%);color:#fff}
+#phone[data-phone=temp] #game:not(.pov){background:linear-gradient(170deg,#4a2340 0%,#7a3a63 55%,#8e4a73 100%)}
+#game:not(.pov) #ghead{padding:12px 16px 6px}
+#game:not(.pov) #gstat{font-size:15px;color:#fff;font-weight:500;order:0;margin-bottom:10px}
+#game:not(.pov) #av{display:none}
+#game:not(.pov) #gname{font-size:30px;font-weight:300;color:#fff}
+#game:not(.pov) .l.say{background:rgba(255,255,255,.2);color:#fff;backdrop-filter:blur(6px)}
+#game:not(.pov) .l.me,#game:not(.pov) .l.pick{background:rgba(255,255,255,.34);color:#fff}
+#game:not(.pov) .l.me .who{color:#e3f1f7}
+#game:not(.pov) .l.say .who{color:#cfe8f2}
+#game:not(.pov) .l.sys{background:rgba(0,0,0,.22);color:#e6f1f5}
+#game:not(.pov) p.l:not(.say):not(.sys):not(.pick){color:#e6f1f5}
+#game:not(.pov) #choices{background:transparent;box-shadow:none;border-radius:0;padding:6px 14px 8px;max-height:34%}
+#game:not(.pov) .ch{background:rgba(255,255,255,.92);color:#12394d;border:0;font-weight:500}
+#game:not(.pov) .ch:active{background:#d6ecf5}
+#phone[data-phone=temp] #game:not(.pov) .ch{color:#5a1f42}
+#gpanel{display:none}
+#game:not(.pov) #gpanel{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6px 4px;margin:4px 14px 10px;padding:12px 8px 12px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);border-radius:26px}
+.gb{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff}
+.gb svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gb svg g{fill:#fff;stroke:none}
+.gb i{font-style:normal;font-size:10.5px}
+.gend{grid-column:1/-1;justify-self:center;width:54px;height:54px;border-radius:50%;background:#e0453a;display:grid;place-items:center;margin-top:2px}
+.gend svg{width:26px;height:26px;fill:#fff;stroke:none}
+#phone[data-phone=temp] #game:not(.pov) #gpanel{background:rgba(255,255,255,.18)}
+body:has(#phone[data-phone=doyun] #game.on:not(.pov)) #nav{background:#2f6f8a}
+body:has(#phone[data-phone=temp] #game.on:not(.pov)) #nav{background:#8e4a73}
