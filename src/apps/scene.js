@@ -11,7 +11,7 @@ export function sceneLine(l) {
   if (l.kind !== 'say') return el('p', l.kind === 'sys' ? 'note' : 'hint', t(l.k));
   const e = el('span', l.who === 'me' ? 'rl me' : 'rl');
   e.append(el('b', '', t('who.' + l.who)), document.createTextNode(t(l.k)));
-  e.onclick = () => playVoice(l.v, lang);
+  if (l.v) e.onclick = () => playVoice(l.v, lang);
   return e;
 }
 export const sceneLines = (w, n) => (n.lines || []).forEach(l => w.append(sceneLine(l)));

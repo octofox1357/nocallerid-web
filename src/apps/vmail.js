@@ -1,4 +1,4 @@
-// 음성사서함: 음성 줄은 재생 카드(버튼·진행 막대·길이·받아쓰기)로.
+// 음성사서함: 대사 줄은 카드로. 음성이 있으면 재생 버튼·진행 막대·길이, 아래에 받아쓰기.
 import { el } from '../phone/dom.js';
 import { icon } from '../phone/icons.js';
 import { t, lang } from '../i18n/i18n.js';
@@ -9,6 +9,11 @@ const clock = s => (Number.isFinite(s) ? `0:${String(Math.round(s)).padStart(2, 
 
 function player(l) {
   const card = el('div', 'vm');
+  // 음성이 없는 메시지(도윤 본인)는 받아쓰기만 보여 준다
+  if (!l.v) {
+    card.append(el('b', '', t('who.' + l.who)), el('p', '', t(l.k)));
+    return { card };
+  }
   const button = el('button', 'vm-play');
   const bar = el('i'), track = el('span', 'vm-track'), time = el('small', '', clock(NaN));
   button.setAttribute('aria-label', t('vmail.play'));

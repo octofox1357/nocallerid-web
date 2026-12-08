@@ -42,6 +42,9 @@ for (const f of eps) {
     });
     if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(n.time || '') || !(n.batt >= 0 && n.batt <= 100)) err(`${d.id}.${id} time(YYYY-MM-DDTHH:MM)·batt(0~100) 필요`);
     (n.lines || []).map(l => l.sfx).filter(Boolean).forEach(s => { if (!fs.existsSync(path.join(root, 'assets/sfx', s + '.wav'))) err(`${d.id}.${id} 효과음 파일 없음: ${s}`); });
+    if (n.peer) need(n.peer);
+    // 도윤(플레이어)의 목소리는 게임 어디에서도 나오지 않는다: 통화, 사서함, 녹취, 이야기 화면 모두
+    if ((n.lines || []).some(l => l.who === 'me' && l.v)) err(`${d.id}.${id} '나'(도윤)의 대사에는 음성을 넣지 않는다`);
     if (n.notify) { need(n.notify.text); if (!dict['app.' + n.notify.app]) err(`${d.id}.${id} 알림의 앱 이름 없음: ${n.notify.app}`); }
     // 플레이 방식 규칙
     if (n.pov !== undefined || n.await !== undefined) err(`${d.id}.${id} pov/await 는 쓰지 않는다 (call, app, 선택지 open)`);
@@ -104,6 +107,7 @@ for (const f of eps) {
 }
 fs.writeFileSync(path.join(root, 'docs/LINES.md'), `# 음성 대사 목록 (${rows.length}줄)\n\n| ID | 화자 | 대사 | mp3 |\n|---|---|---|---|\n${rows.join('\n')}\n`);
 const dir = readJSON('data/voice_direction.json');
+if (readJSON('data/voice_cast.json').voices.me || Object.values(dir).some(d => d.v === 'me')) err("도윤의 목소리를 voice_cast / voice_direction 에 두지 않는다");
 for (const r of rows) { const id = r.split(' | ')[0].slice(2); if (!dir[id]) { console.log('warn  감정 지시 없음: ' + id); } }
 console.log(`\n음성 대사 ${rows.length}줄 · 오류 ${errors} · 경고 ${warns}`);
 process.exit(errors ? 1 : 0);

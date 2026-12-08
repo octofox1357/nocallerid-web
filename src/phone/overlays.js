@@ -47,6 +47,8 @@ export function showRing(n, choices, onPick) {
   const caption = (n.lines || []).filter(l => l.kind === 'sys' || l.kind === 'narr');
   $('rcap').replaceChildren(...caption.map(l => el('div', '', t(l.k))));
   $('rname').textContent = t(r.name);
+  // 번호를 알 수 없는 발신은 '?', 이름이 뜨는 발신은 첫 글자
+  $('rav').textContent = ['ring.blocked', 'ring.stranger'].includes(r.name) ? '?' : [...t(r.name)][0];
   $('rstat').textContent = t('ring.incoming');
   $('ral').textContent = t('ring.answer');
   $('rdl').textContent = t('ring.decline');

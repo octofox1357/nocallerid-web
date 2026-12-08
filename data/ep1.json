@@ -197,8 +197,7 @@
     {
      "k": "ep1.vme.0",
      "kind": "say",
-     "who": "me",
-     "v": "ep1_vme_0"
+     "who": "me"
     },
     {
      "k": "ep1.vme.1",
@@ -269,12 +268,6 @@
      "kind": "narr"
     },
     {
-     "k": "ep1.v13.2",
-     "kind": "say",
-     "who": "x1",
-     "v": "ep1_v13_2"
-    },
-    {
      "k": "ep1.v13.4",
      "kind": "sys"
     }
@@ -282,30 +275,12 @@
    "choices": [
     {
      "k": "ep1.v13.c0",
-     "to": "rec"
+     "to": "call1"
     }
    ],
    "app": {
     "id": "vmail"
    },
-   "time": "2026-11-14T16:05",
-   "batt": 6,
-   "charging": true
-  },
-  "rec": {
-   "type": "scene",
-   "lines": [
-    {
-     "k": "ep1.rec.6",
-     "kind": "narr"
-    }
-   ],
-   "choices": [
-    {
-     "k": "ep1.rec.c0",
-     "to": "call1"
-    }
-   ],
    "time": "2026-11-14T16:05",
    "batt": 6,
    "charging": true
@@ -329,7 +304,7 @@
     }
    ],
    "ring": {
-    "name": "ring.unknown",
+    "name": "ring.police",
     "a": 0,
     "d": 1,
     "m": null
@@ -350,8 +325,7 @@
     {
      "k": "ep1.p1.1",
      "kind": "say",
-     "who": "me",
-     "v": "ep1_p1_1"
+     "who": "me"
     },
     {
      "k": "ep1.p1.2",
@@ -381,7 +355,7 @@
      "k": "ep1.p1.c2",
      "to": "p2c",
      "hangup": {
-      "name": "ring.unknown",
+      "name": "ring.police",
       "dur": "0:23"
      }
     }
@@ -408,7 +382,8 @@
    "call": true,
    "time": "2026-11-14T16:20",
    "batt": 14,
-   "charging": true
+   "charging": true,
+   "peer": "ring.police"
   },
   "p0": {
    "type": "scene",
@@ -425,7 +400,7 @@
     }
    ],
    "ring": {
-    "name": "ring.unknown",
+    "name": "ring.police",
     "a": 0,
     "d": null,
     "m": null
@@ -440,8 +415,7 @@
     {
      "k": "ep1.p2.0",
      "kind": "say",
-     "who": "me",
-     "v": "ep1_p2_0"
+     "who": "me"
     },
     {
      "k": "ep1.p2.1",
@@ -456,8 +430,7 @@
     {
      "k": "ep1.p2.3",
      "kind": "say",
-     "who": "me",
-     "v": "ep1_p2_3"
+     "who": "me"
     },
     {
      "k": "ep1.p2.4",
@@ -475,7 +448,7 @@
      "k": "ep1.p2.c0",
      "to": "pv2",
      "hangup": {
-      "name": "ring.unknown",
+      "name": "ring.police",
       "dur": "4:12"
      }
     }
@@ -507,7 +480,8 @@
    "call": true,
    "time": "2026-11-14T16:20",
    "batt": 14,
-   "charging": true
+   "charging": true,
+   "peer": "ring.police"
   },
   "p2b": {
    "type": "scene",
@@ -515,8 +489,7 @@
     {
      "k": "ep1.p2b.0",
      "kind": "say",
-     "who": "me",
-     "v": "ep1_p2b_0"
+     "who": "me"
     },
     {
      "k": "ep1.p2b.1",
@@ -551,7 +524,8 @@
    "call": true,
    "time": "2026-11-14T16:20",
    "batt": 14,
-   "charging": true
+   "charging": true,
+   "peer": "ring.police"
   },
   "p2c": {
    "type": "scene",
@@ -568,7 +542,7 @@
     }
    ],
    "ring": {
-    "name": "ring.unknown",
+    "name": "ring.police",
     "a": 0,
     "d": null,
     "m": null

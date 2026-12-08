@@ -18,7 +18,8 @@ export function createCallScreen(ctx) {
     $('game').classList.toggle('pov', !n.call);     // 통화가 아니면 이야기 화면
     if (!n.call) { $('gstat').textContent = ''; $('gname').textContent = t('pov.label'); $('av').textContent = ''; return; }
     const speaker = [...(n.lines || [])].reverse().find(l => l.kind === 'say' && l.who !== 'me');
-    const name = speaker ? t('who.' + speaker.who) : t('phone.' + (n.phone || 'temp'));
+    // peer: 폰 화면에 뜬 발신 표시(위조될 수 있다). 없으면 목소리로 안 것.
+    const name = n.peer ? t(n.peer) : speaker ? t('who.' + speaker.who) : t('phone.' + (n.phone || 'temp'));
     $('gname').textContent = name;
     $('av').textContent = name.slice(0, 1);
     $('gstat').textContent = status();
@@ -34,8 +35,10 @@ export function createCallScreen(ctx) {
     (n.lines || []).forEach(l => {
       if (l.kind !== 'say') { log.append(el('p', l.kind === 'sys' ? 'l sys' : 'l', t(l.k))); return; }
       const p = bubble(l.who === 'me' ? 'l say me' : 'l say', l.who, t(l.k));
-      p.onclick = () => playVoice(l.v, lang);
-      p.title = t('voice.replay');
+      if (l.v) {
+        p.onclick = () => playVoice(l.v, lang);
+        p.title = t('voice.replay');
+      }
       log.append(p);
     });
   }

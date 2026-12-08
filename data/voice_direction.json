@@ -11,23 +11,11 @@
   "fx": "pitch-3",
   "long_tags": "[low rough whisper, unsure] [talking half to herself] [trailing off mid-sentence]"
  },
- "ep1_v13_2": {
-  "v": "woman",
-  "tags": "[whispers] [exhausted]",
-  "fx": "none",
-  "long_tags": "[barely audible whisper] [exhausted] [muttering to herself, no pause between words]"
- },
  "ep1_vmom_0": {
   "v": "mom",
   "tags": "[worried] [sighs]",
   "fx": "none",
   "long_tags": "[worried mom leaving a voicemail, talking fast and soft] [voice cracking, a sniffle] [trailing off at the end]"
- },
- "ep1_vme_0": {
-  "v": "me",
-  "tags": "[tired] [sighs]",
-  "fx": "none",
-  "long_tags": "[leaving a voicemail alone at night, tired] [mumbling, almost whispering] [a small sigh before speaking]"
  },
  "ep1_rec_3": {
   "v": "harin",
@@ -41,23 +29,11 @@
   "fx": "line_noise",
   "long_tags": "[friendly, relaxed, everyday office tone] [slightly rushed like a busy worker making calls] [casual, not reading from a script, a bit of breath]"
  },
- "ep1_p1_1": {
-  "v": "me",
-  "tags": "[tense]",
-  "fx": "none",
-  "long_tags": "[tense, mumbling] [hesitant, cutting himself off] [low and quick]"
- },
  "ep1_p1_2": {
   "v": "man",
   "tags": "[concerned] [low voice]",
   "fx": "line_noise",
   "long_tags": "[friendly, chatty, relaxed like talking to an acquaintance on a busy day] [casual, conversational, a bit rushed] [a small laugh of relief at the end]"
- },
- "ep1_p2_0": {
-  "v": "me",
-  "tags": "[uneasy]",
-  "fx": "none",
-  "long_tags": "[uneasy, mumbling] [casual, thinking out loud] [low]"
  },
  "ep1_p2_2": {
   "v": "man",
@@ -65,23 +41,11 @@
   "fx": "line_noise",
   "long_tags": "[amused, relaxed, thinking while talking] [casual, conversational] [slow to react then easy, natural fillers]"
  },
- "ep1_p2_3": {
-  "v": "me",
-  "tags": "[wary]",
-  "fx": "none",
-  "long_tags": "[short, wary] [mumbled, flat]"
- },
  "ep1_p2_4": {
   "v": "man",
   "tags": "[casual] [cold]",
   "fx": "line_noise",
   "long_tags": "[casual, matter-of-fact] [easy, like it's no big deal] [quietly cold under a friendly tone]"
- },
- "ep1_p2b_0": {
-  "v": "me",
-  "tags": "[nervous]",
-  "fx": "none",
-  "long_tags": "[firm but nervous] [talking quickly, a little unsteady] [casual speech]"
  },
  "ep1_p2b_1": {
   "v": "man",
