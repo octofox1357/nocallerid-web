@@ -1,4 +1,5 @@
-import { t } from '../i18n/i18n.js';
+import { t, lang } from '../i18n/i18n.js';
+import { hm, dateLabel, startStatusClock, createCallTimer } from './clock.js';
 import { playVoice, playQueue, stop as stopVoice, ring, stopRing } from '../audio/audio.js';
 
 const $ = id => document.getElementById(id);
@@ -42,9 +43,8 @@ export function mountUI(game, store) {
     show(a.id);
   }
   function renderHome() {
-    const d = new Date();
-    $('wt').textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0');
-    $('wd').textContent = `${d.getMonth() + 1}월 ${d.getDate()}일 · ${t('phone.' + game.phone)}`;
+    $('wt').textContent = hm();
+    $('wd').textContent = `${dateLabel()} · ${t('phone.' + game.phone)}`;
     const c = $('ongoing'); c.textContent = t('home.ongoing'); c.onclick = () => show(curNode && curNode.app ? 'vmail' : 'game');
     $('grid').innerHTML = ''; $('dock').innerHTML = '';
     const mk = a => {
@@ -73,17 +73,17 @@ export function mountUI(game, store) {
   }
 
   // --- 통화 중 화면 ---
-  let callT0 = 0, tickT = 0;
-  const callClock = () => { const s = Math.floor((Date.now() - callT0) / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  const callStatus = () => t('call.hd', { t: timer.text() });
+  const timer = createCallTimer(() => { if (timer.running() && !$('game').classList.contains('pov')) $('gstat').textContent = callStatus(); });
   function header(n) {
-    if (n.pov || n.ring) { callT0 = 0; clearInterval(tickT); tickT = 0; }
-    else if (!callT0) { callT0 = Date.now(); tickT = setInterval(() => { const g = $('gstat'); if (callT0 && g && !$('game').classList.contains('pov')) g.textContent = 'HD Voice ' + callClock(); }, 1000); }
+    if (n.pov || n.ring) timer.reset();
+    else timer.start();
     const sp = [...(n.lines || [])].reverse().find(l => l.kind === 'say' && l.who !== 'me');
     $('game').classList.toggle('pov', !!n.pov);
-    if (n.pov) { $('gstat').textContent = ''; $('gname').textContent = t('pov.label'); $('av').textContent = ''; $('gstat').textContent = ''; return; }
+    if (n.pov) { $('gstat').textContent = ''; $('gname').textContent = t('pov.label'); $('av').textContent = ''; return; }
     const name = sp ? t('who.' + sp.who) : t('phone.' + (n.phone || 'temp'));
     $('gname').textContent = name; $('av').textContent = name.slice(0, 1);
-    $('gstat').textContent = 'HD Voice ' + callClock();
+    $('gstat').textContent = callStatus();
   }
   function renderLines(n) {
     (n.lines || []).forEach(l => {
@@ -92,7 +92,7 @@ export function mountUI(game, store) {
       else if (l.kind === 'say') {
         p.classList.add('say'); if (l.who === 'me') p.classList.add('me');
         p.append(el('span', 'who', t('who.' + l.who)), document.createTextNode(t(l.k)));
-        p.onclick = () => playVoice(l.v);
+        p.onclick = () => playVoice(l.v, lang);
         p.title = t('voice.replay');
       } else p.textContent = t(l.k);
       log.append(p);
@@ -125,7 +125,7 @@ export function mountUI(game, store) {
       renderLines(n);
       if (n.ring) { showRing(n); log.scrollTop = log.scrollHeight; return; }
       const vs = game.voiceIds(n);
-      if (vs.length && view === 'game') playQueue(vs);
+      if (vs.length && view === 'game') playQueue(vs, lang);
       if (n.await) { log.append(el('p', 'l sys', t('hint.vmail'))); choiceButtons([{ label: t('hint.home') }], () => show('home')); return; }
       if (n.type !== 'end') choiceButtons(game.visibleChoices(n).map(c => ({ label: c.cont ? t('hint.cont') : t(c.k), i: c.i, hg: c.hangup, cont: c.cont })), c => (c.hg ? showHangup(c.hg, () => go(game.choose(c.i))) : go(game.choose(c.i))));
     }
@@ -212,12 +212,11 @@ export function mountUI(game, store) {
   $('nh').onclick = () => show('home');
   $('nb').onclick = () => { if (view === 'calls' && openCall) { openCall = null; renderCalls(); } else if (view === 'home') show('game'); else show('home'); };
   $('nr').onclick = () => show('game');
-  const tick = () => { const d = new Date(); $('clk').textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); if (view === 'home') renderHome(); };
-  tick(); setInterval(tick, 30000);
+  startStatusClock(() => { $('clk').textContent = hm(); if (view === 'home') renderHome(); });
 
   // 잠금 화면: 첫 터치로 소리를 허용한 뒤 시작한다
-  const d0 = new Date(); $('lt').textContent = d0.getHours() + ':' + String(d0.getMinutes()).padStart(2, '0');
-  $('ld').textContent = `${d0.getMonth() + 1}월 ${d0.getDate()}일`; $('lh').textContent = t('lock.hint');
+  $('lt').textContent = hm();
+  $('ld').textContent = dateLabel(); $('lh').textContent = t('lock.hint');
   show('game');
   const begin = () => { $('lock').classList.remove('on'); go(game.s.node ? game.node() : game.start()); if (location.hash.startsWith('#n:')) go(game.enter(location.hash.slice(3))); else if (VIEWS.includes(location.hash.slice(1))) show(location.hash.slice(1)); };
   $('lock').onclick = begin;

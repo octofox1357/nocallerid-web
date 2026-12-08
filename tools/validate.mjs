@@ -72,7 +72,7 @@ for (const f of eps) {
   }
 }
 // 코드에 타이머·카운트다운 금지. setInterval 은 시계 표시와 벨 진동 반복에만 허용한다.
-const INTERVAL_OK = new Set(['src/phone/ui.js', 'src/audio/audio.js']);
+const INTERVAL_OK = new Set(['src/phone/clock.js', 'src/audio/audio.js']);
 const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]);
 for (const f of walk(path.join(root, 'src')).filter(x => x.endsWith('.js'))) {
   const s = fs.readFileSync(f, 'utf8'), rel = path.relative(root, f);

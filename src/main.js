@@ -1,4 +1,4 @@
-import { loadLocale, t } from './i18n/i18n.js';
+import { loadLocale, applyStatic } from './i18n/i18n.js';
 import { Game } from './engine/engine.js';
 import * as store from './engine/store.js';
 import { mountUI } from './phone/ui.js';
@@ -8,6 +8,7 @@ const [, ...eps] = await Promise.all([
   loadLocale('ko', ['ui', 'names', ...EPS]),
   ...EPS.map(e => fetch(`data/${e}.json`).then(r => r.json())),
 ]);
+applyStatic();
 const episodes = Object.fromEntries(eps.map(e => [e.id, e]));
 const saved = store.load();
 const game = new Game(episodes, saved && episodes[saved.ep]?.nodes[saved.node] ? saved : null);

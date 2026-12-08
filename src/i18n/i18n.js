@@ -16,3 +16,10 @@ export function t(key, vars) {
   return s;
 }
 export const has = k => dict[k] !== undefined;
+// index.html 의 고정 문구를 채운다.
+export function applyStatic(doc = document) {
+  doc.documentElement.lang = lang;
+  doc.title = t('app.title');
+  doc.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = t(e.dataset.i18n); });
+  doc.querySelectorAll('[data-i18n-aria]').forEach(e => { e.setAttribute('aria-label', t(e.dataset.i18nAria)); });
+}
