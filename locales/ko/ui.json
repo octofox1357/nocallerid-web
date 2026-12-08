@@ -19,6 +19,7 @@
  "app.settings": "설정",
  "home.ongoing": "● 진행 중 · 눌러서 돌아가기",
  "settings.restart": "처음부터 다시 시작",
+ "settings.confirm": "한 번 더 누르면 지워집니다",
  "settings.hint": "진행 상황이 지워집니다.",
  "calls.back": "◂ 통화 기록",
  "calls.me": "나",

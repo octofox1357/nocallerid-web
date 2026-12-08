@@ -6,6 +6,7 @@ let watcher = null;                      // 재생 상태를 화면(음성사서
 export const watch = fn => { watcher = fn; };
 const tell = (id, a, playing) => watcher?.({ id, at: a.currentTime, length: a.duration, playing });
 export function stop() { token++; if (cur) { cur.pause(); tell(cur.dataset.id, cur, false); cur = null; } }
+export const playing = () => !!cur && !cur.paused && !cur.ended;
 // onDone 은 끝까지 재생됐을 때만 부른다(중간에 멈추면 부르지 않는다).
 export function playQueue(items, lang = 'ko', onDone) {
   stop();
@@ -30,6 +31,7 @@ export const playVoice = (id, lang = 'ko') => playQueue([id], lang);
 let ringA = null, ringT = null;
 export function ring() {
   stopRing();
+  if (!soundOn()) return;
   ringA = new Audio('assets/sfx/ringtone.mp3'); ringA.loop = true; ringA.volume = 0.8;
   ringA.play().catch(() => {});
   if (navigator.vibrate) { const v = () => navigator.vibrate([500, 300, 500]); v(); ringT = setInterval(v, 4000); }

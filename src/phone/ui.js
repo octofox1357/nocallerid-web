@@ -55,6 +55,7 @@ export function mountUI(game, store) {
       const next = game.open(id);
       store.save(game.s);
       if (next) go(next, { quiet: true });
+      else renderStatus(game, ctx.state.node);
     },
     reply(i) { go(game.reply(i), { quiet: true }); },
     send(id) {
@@ -69,7 +70,7 @@ export function mountUI(game, store) {
   const call = createCallScreen(ctx);
 
   router.add('home', homeApp(ctx));
-  router.add('game');
+  router.add('game', { render: () => call.resume() });
   router.add('vmail', vmailApp(ctx));
   router.add('photos', photosApp(ctx));
   router.add('web', webApp(ctx));
@@ -80,11 +81,11 @@ export function mountUI(game, store) {
   router.add('contacts', contactsApp(ctx));
   router.add('settings', settingsApp(ctx));
 
-  // 알림을 누르면 그 앱이 열린다. 이야기 화면에 있는 동안의 알림은 보기만 한다.
+  // 알림을 누르면 그 앱이 열린다. 이야기 화면에 있는 동안에는 문자만 열어 볼 수 있다.
   function openNotice(n) {
     const next = game.openApp(n.notify.app);
     if (next) { router.show('game'); go(next); return; }
-    if (sceneView() === 'game') return;
+    if (sceneView() === 'game' && !n.notify.thread) return;
     ctx.state.thread = n.notify.thread || null;
     router.show(n.notify.app);
   }

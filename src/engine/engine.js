@@ -20,7 +20,7 @@ export class Game {
   enter(id) {
     const n = this.node(id);
     if (!n) throw new Error('no node ' + id);
-    if (!this.s.seen[id]) (n.post || []).forEach(p => this.say(p.thread, { k: p.k }, n.time));
+    if (!this.s.seen[id]) (n.post || []).forEach(p => this.say(p.thread, { k: p.k, from: id }, n.time));
     this.s.node = id;
     this.s.seen[id] = true;
     return n;
@@ -36,7 +36,25 @@ export class Game {
     if (c.f) this.s.flags[c.f] = true;
     return this.enter(c.to);
   }
-  goBack() { return this.enter(this.node().back); }   // 실패 디브리프 → 이전 장면
+  goBack() {                           // 실패 디브리프 → 이전 장면
+    const back = this.node().back;
+    this.forgetAfter(back);
+    return this.enter(back);
+  }
+  // 돌아갈 장면 뒤에 겪은 일(방문, 그때 온 문자)을 지운다
+  forgetAfter(id) {
+    const after = new Set(), queue = [id];
+    while (queue.length) {
+      for (const c of this.node(queue.shift()).choices || []) {
+        if (c.to !== id && !after.has(c.to)) { after.add(c.to); queue.push(c.to); }
+      }
+    }
+    after.forEach(x => delete this.s.seen[x]);
+    Object.entries(this.s.log).forEach(([thread, msgs]) => {
+      this.s.log[thread] = msgs.filter(m => !after.has(m.from));
+      if (this.s.log[thread].length < msgs.length) delete this.s.read[thread];
+    });
+  }
   note(cid, text) { this.s.notes[cid] = text; }
 
   // 홈에서 앱을 눌렀을 때, 그 앱을 여는 선택지(open)가 있으면 고른다. '*' 는 그 밖의 모든 앱. 없으면 null.

@@ -53,7 +53,10 @@ export function settingsApp(ctx) {
     const about = row('info', t('set.about'), t('phone.' + game.phone));
     about.disabled = true;
     const restart = el('button', 'btn', t('settings.restart'));
-    restart.onclick = ctx.restart;
+    restart.onclick = () => {
+      restart.textContent = t('settings.confirm');
+      restart.onclick = ctx.restart;
+    };
     w.append(
       ...group('set.group.net', toggle('wifi'), toggle('air'), toggle('data')),
       ...group('set.group.loc', toggle('loc')),

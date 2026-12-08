@@ -24,7 +24,7 @@ export function callsApp(ctx) {
   const close = () => { state.openCall = null; render(); };
   // 원래 있던 기록 + 이번에 한 통화(녹취). 최근 것이 위.
   const all = () => [
-    ...game.list('calls'),
+    ...game.list('calls').filter(c => !c.after || game.s.seen[c.after]),
     ...(game.phone === 'temp' ? Object.keys(game.recs).map(id => ({ id: 'rec_' + id, ...game.recs[id] })) : []),
   ].sort((a, b) => b.at.localeCompare(a.at));
 

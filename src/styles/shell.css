@@ -163,3 +163,9 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 
 /* 밝은 배경화면 위의 흰 글씨 */
 #phone[data-phone=temp] #wt,#phone[data-phone=temp] #wd,#phone[data-phone=temp] .app-i span:not(.badge){text-shadow:0 1px 3px rgba(60,20,40,.75),0 0 12px rgba(60,20,40,.45)}
+
+/* 동작 줄이기에서도 지나가는 알림은 읽을 시간만큼 남는다 */
+@media(prefers-reduced-motion:reduce){
+  @keyframes bannerfade{0%,90%{opacity:1}100%{opacity:0}}
+  #banner .ncard:not(.stay){animation-name:bannerfade;animation-duration:6s!important}
+}

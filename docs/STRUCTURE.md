@@ -10,6 +10,8 @@
 ## 폰 데이터와 조사 장면
 
 - `data/phone.json`: 폰(temp, doyun)마다 apps, contacts, vmail, photos, web, memo, calls, threads. 항목 ID 는 전체에서 겹치지 않는다. 문구는 `locales/<lang>/phone.json`.
+- 통화 기록의 `after` 도 문자처럼 그 장면을 본 뒤에 보인다. 음성 없는 사서함 항목의 `sfx` 는 글로 볼 때 난다.
+- 실패에서 되돌아가면 그 갈래의 방문 기록·문자·녹취는 지워진다. 이야기 효과음은 `python3 tools/make_sfx.py` 로 만든다.
 - 장면의 `post: [{thread,k}]` 는 처음 들어갈 때 그 대화에 상대의 말을 쌓는다. 문자의 `after` 는 그 장면을 본 뒤에 보인다.
 - `type: "explore"`: 폰을 자유롭게 보는 장면. 나가는 방법은 셋 중 하나다.
   - `until: {vmail, other, any}` + `to`: 음성 메시지와 다른 항목을 그만큼 열거나, 무엇이든 any 개를 열면 넘어간다. 보던 화면과 소리는 그대로다.

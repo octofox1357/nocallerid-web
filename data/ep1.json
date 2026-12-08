@@ -143,7 +143,8 @@
     },
     {
      "k": "ep1.s.1",
-     "kind": "sound"
+     "kind": "sound",
+     "sfx": "microwave"
     },
     {
      "k": "ep1.s.2",
@@ -643,7 +644,8 @@
     },
     {
      "k": "ep1.fv.1",
-     "kind": "sound"
+     "kind": "sound",
+     "sfx": "ironDoor"
     }
    ],
    "choices": [
@@ -689,7 +691,8 @@
    "lines": [
     {
      "k": "ep1.door.0",
-     "kind": "sound"
+     "kind": "sound",
+     "sfx": "doorbell"
     },
     {
      "k": "ep1.door.1",
@@ -949,7 +952,7 @@
     "d": 1,
     "m": 2
    },
-   "time": "2026-11-14T17:40",
+   "time": "2026-11-14T16:48",
    "batt": 24
   },
   "f3": {
@@ -983,7 +986,7 @@
     }
    ],
    "call": true,
-   "time": "2026-11-14T17:40",
+   "time": "2026-11-14T16:48",
    "batt": 24
   },
   "f3_1": {
@@ -1009,7 +1012,7 @@
      "to": "f3_f"
     }
    ],
-   "time": "2026-11-14T17:40",
+   "time": "2026-11-14T16:48",
    "batt": 24
   },
   "f3_f": {
@@ -1017,7 +1020,7 @@
    "how": "ep1.f3_f.how",
    "why": "ep1.f3_f.why",
    "back": "ring",
-   "time": "2026-11-14T17:40",
+   "time": "2026-11-14T16:48",
    "batt": 24
   },
   "f4": {
@@ -1033,7 +1036,7 @@
      "to": "f4_1"
     }
    ],
-   "time": "2026-11-14T17:40",
+   "time": "2026-11-14T16:48",
    "batt": 24,
    "ring": {
     "name": "ring.stranger",
@@ -1056,7 +1059,7 @@
      "to": "f4_f"
     }
    ],
-   "time": "2026-11-14T17:40",
+   "time": "2026-11-14T16:48",
    "batt": 24,
    "notify": {
     "app": "sms",
@@ -1076,7 +1079,7 @@
    "how": "ep1.f4_f.how",
    "why": "ep1.f4_f.why",
    "back": "ring",
-   "time": "2026-11-14T17:40",
+   "time": "2026-11-14T16:48",
    "batt": 24
   },
   "mute": {
@@ -1084,7 +1087,8 @@
    "lines": [
     {
      "k": "ep1.mute.2",
-     "kind": "sound"
+     "kind": "sound",
+     "sfx": "breath"
     },
     {
      "k": "ep1.mute.3",
@@ -1115,7 +1119,7 @@
     "head": "rec.c3.head",
     "missed": true
    },
-   "time": "2026-11-14T17:40",
+   "time": "2026-11-14T16:48",
    "batt": 24,
    "notify": {
     "app": "calls",
@@ -1141,7 +1145,7 @@
      "tap": true
     }
    ],
-   "time": "2026-11-14T18:50",
+   "time": "2026-11-14T17:30",
    "batt": 19
   },
   "boot": {
@@ -1159,7 +1163,7 @@
      "open": "*"
     }
    ],
-   "time": "2026-11-14T18:50",
+   "time": "2026-11-14T17:30",
    "batt": 19,
    "notify": {
     "app": "settings",
@@ -1185,7 +1189,7 @@
      "to": "fset_1"
     }
    ],
-   "time": "2026-11-14T18:50",
+   "time": "2026-11-14T17:30",
    "batt": 19
   },
   "fset_1": {
@@ -1206,7 +1210,7 @@
      "to": "fset_f"
     }
    ],
-   "time": "2026-11-14T18:50",
+   "time": "2026-11-14T17:30",
    "batt": 19
   },
   "fset_f": {
@@ -1214,7 +1218,7 @@
    "how": "ep1.fset_f.how",
    "why": "ep1.fset_f.why",
    "back": "boot",
-   "time": "2026-11-14T18:50",
+   "time": "2026-11-14T17:30",
    "batt": 19
   },
   "set1": {
@@ -1231,7 +1235,7 @@
     "id": "settings",
     "done": []
    },
-   "time": "2026-11-14T18:50",
+   "time": "2026-11-14T17:30",
    "batt": 19
   },
   "set2": {
@@ -1250,7 +1254,7 @@
      "loc"
     ]
    },
-   "time": "2026-11-14T18:50",
+   "time": "2026-11-14T17:30",
    "batt": 19,
    "noloc": true
   },
@@ -1276,7 +1280,7 @@
      "air"
     ]
    },
-   "time": "2026-11-14T18:50",
+   "time": "2026-11-14T17:30",
    "batt": 19,
    "noloc": true,
    "air": true
@@ -1290,7 +1294,7 @@
      "code": "1204"
     }
    ],
-   "time": "2026-11-14T18:50",
+   "time": "2026-11-14T17:30",
    "batt": 19,
    "noloc": true,
    "air": true
@@ -1299,7 +1303,7 @@
    "type": "episodeEnd",
    "title": "ep1.end.title",
    "body": "ep1.end.body",
-   "time": "2026-11-14T18:50",
+   "time": "2026-11-14T17:30",
    "batt": 19,
    "noloc": true,
    "air": true

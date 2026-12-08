@@ -151,3 +151,10 @@ button.rc{display:flex;width:100%;border:0;font:inherit;text-align:left}
 @keyframes coachin{from{opacity:0;transform:translateY(100%)}}
 @keyframes coachpress{25%,75%{transform:scale(.7)}}
 @keyframes coachring{0%{transform:scale(.4);opacity:0}25%{opacity:1}75%{transform:scale(1);opacity:1}100%{transform:scale(1.15);opacity:0}}
+
+@media(max-height:760px){
+  #homeeye .bar{height:70px;font-size:28px}
+  #homeeye .key{height:46px}
+  #homeeye .keypad{gap:7px;margin-bottom:4px}
+  #homeeye .pin{margin-top:4px}
+}

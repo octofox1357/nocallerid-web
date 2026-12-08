@@ -2,7 +2,7 @@
 import { $, el } from './dom.js';
 import { t, lang } from '../i18n/i18n.js';
 import { icon } from './icons.js';
-import { playQueue } from '../audio/audio.js';
+import { playQueue, playing } from '../audio/audio.js';
 import { createCallTimer } from './clock.js';
 import { showRing, showHangup } from './overlays.js';
 
@@ -40,7 +40,7 @@ export function createCallScreen(ctx) {
       if (l.kind !== 'say') { log.append(el('p', 'l ' + l.kind, t(l.k))); return; }
       const p = bubble(l.who === 'me' ? 'l say me' : 'l say', l.who, t(l.k));
       if (l.v) {
-        p.onclick = () => playQueue([l.v], lang, onSpoken);
+        p.onclick = () => { if (!onSpoken) playQueue([l.v], lang); };   // 말하는 중인 통화는 그대로 둔다
         p.title = t('voice.replay');
       }
       log.append(p);
@@ -142,5 +142,8 @@ export function createCallScreen(ctx) {
     log.scrollTop = n.call ? log.scrollHeight : 0;
   }
 
-  return { render, clear: () => { log.innerHTML = ''; } };
+  // 폰을 보느라 멈춘 통화로 돌아오면 이 장면의 말을 다시 한다 (말이 끝나야 상대가 끊는다)
+  const resume = () => { if (onSpoken && !playing()) speak(ctx.state.node); };
+
+  return { render, resume, clear: () => { log.innerHTML = ''; } };
 }

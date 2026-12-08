@@ -2,7 +2,7 @@
 import { $, el } from '../phone/dom.js';
 import { icon } from '../phone/icons.js';
 import { t, lang } from '../i18n/i18n.js';
-import { playVoice, stop, watch } from '../audio/audio.js';
+import { playVoice, playQueue, stop, watch } from '../audio/audio.js';
 import { dayTime } from '../phone/clock.js';
 import { sendable } from '../phone/share.js';
 
@@ -30,7 +30,7 @@ export function vmailApp(ctx) {
     // 음성이 없는 메시지(도윤·숨소리)는 받아쓰기만 연다
     if (!m.v) {
       const read = el('button', 'mb', t('vmail.read'));
-      read.onclick = () => { read.remove(); reveal(); };
+      read.onclick = () => { read.remove(); if (m.sfx) playQueue([{ sfx: m.sfx }]); reveal(); };
       box.append(...(heard() ? [] : [read]), text);
       return { box };
     }

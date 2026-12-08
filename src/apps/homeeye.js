@@ -1,6 +1,7 @@
 // HomeEye: 저장된 영상은 네 자리 비밀번호로 잠겨 있다. 틀리면 틀렸다고만 알려 준다.
 import { $, el } from '../phone/dom.js';
 import { t } from '../i18n/i18n.js';
+import { buzz } from '../audio/sfx.js';
 
 export function keys(onKey) {
   const pad = el('div', 'keypad');
@@ -35,7 +36,7 @@ export function homeEyeApp(ctx) {
           typed = '';
           msg.textContent = t('homeeye.wrong');
           dots.classList.add('wrong');
-          navigator.vibrate?.(120);
+          buzz(120);
         }
         draw();
       };
