@@ -2,6 +2,7 @@
 #game{color:#fff;color-scheme:dark}
 #ghead{flex:none;text-align:center}
 #av{display:none}
+#game:not(.pov) #av{display:block;width:60px;height:60px;line-height:60px;border-radius:50%;margin:0 auto 6px;background:rgba(255,255,255,.25);font-size:26px}
 #gname{font-weight:400}
 #log{flex:1;overflow-y:auto}
 .l{margin:0 0 .7em}
@@ -31,11 +32,21 @@
 #gpanel{display:none}
 #game:not(.pov) #gpanel{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6px 4px;margin:4px 14px 10px;padding:12px 8px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);border-radius:26px}
 #phone[data-phone=temp] #game:not(.pov) #gpanel{background:rgba(255,255,255,.18)}
-.gb{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff}
+.gb{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;background:none;border:0;border-radius:18px;padding:4px 0}
+.gb:active,.gb.on{background:rgba(255,255,255,.28)}
 .gb svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .gb svg g{fill:#fff;stroke:none}
 .gb i{font-style:normal;font-size:10.5px}
-.gend{grid-column:1/-1;justify-self:center;width:54px;height:54px;border-radius:50%;background:#e0453a;display:grid;place-items:center;margin-top:2px}
+.gend{grid-column:1/-1;justify-self:center;width:54px;height:54px;border:0;padding:0;border-radius:50%;background:#e0453a;display:grid;place-items:center;margin-top:2px}
+.gend:active{filter:brightness(.85)}
+.gend.shake{animation:nope .4s}
+@keyframes nope{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+#dial:empty,#game.pov #dial{display:none}
+#dial{position:absolute;left:0;right:0;bottom:0;padding:18px 24px;background:rgba(14,14,18,.96);border-radius:30px 30px 0 0;z-index:4}
+#dial .pin{min-height:40px;letter-spacing:4px}
+#dial .key{background:rgba(255,255,255,.14);color:#fff}
+#dial .key:disabled{background:none}
+#dial .go{border-color:#5f6368;color:#fff}
 .gend svg{width:26px;height:26px;fill:#fff;stroke:none}
 
 /* 이야기 화면("도윤의 시선"): 어느 폰을 들었든 같은 모습. 긴 글은 위에서부터. */

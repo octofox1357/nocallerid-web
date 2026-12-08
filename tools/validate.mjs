@@ -36,6 +36,10 @@ for (const f of eps) {
     if (n.type === 'episodeEnd') { need(n.title); need(n.body); }
     if (n.app) [...(n.app.rows || []), ...(n.app.sub || [])].forEach(need);
     if (n.app && !APP_IDS.has(n.app.id)) err(`${d.id}.${id} 없는 앱: ${n.app.id}`);
+    [...(n.app?.grid || []), ...(n.app?.photo ? [n.app.photo] : [])].forEach(p => {
+      need(p.k);
+      if (!fs.existsSync(path.join(root, 'assets/img/photos', p.img + '.svg'))) err(`${d.id}.${id} 사진 파일 없음: ${p.img}`);
+    });
     if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(n.time || '') || !(n.batt >= 0 && n.batt <= 100)) err(`${d.id}.${id} time(YYYY-MM-DDTHH:MM)·batt(0~100) 필요`);
     if (n.notify) { need(n.notify.text); if (!dict['app.' + n.notify.app]) err(`${d.id}.${id} 알림의 앱 이름 없음: ${n.notify.app}`); }
     // 플레이 방식 규칙

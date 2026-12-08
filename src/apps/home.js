@@ -31,7 +31,7 @@ export function homeApp(ctx) {
     const next = game.openApp(a.id);
     if (next) { ctx.show('game'); ctx.go(next); return; }
     if (state.node?.app?.id === a.id) { ctx.show(a.id); return; }
-    if (a.stub || a.id === 'vmail' || a.id === 'homeeye') { state.stubName = t('app.' + a.id); ctx.show('stub'); return; }
+    if (a.stub || a.id === 'vmail' || a.id === 'homeeye') { state.stubApp = a.id; ctx.show('stub'); return; }
     ctx.show(a.id);
   }
   function appButton(a) {

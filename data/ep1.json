@@ -1522,7 +1522,39 @@
     }
    ],
    "app": {
-    "id": "photos"
+    "id": "photos",
+    "grid": [
+     {
+      "img": "river",
+      "k": "ep1.photo.river"
+     },
+     {
+      "img": "hotteok",
+      "k": "ep1.photo.hotteok"
+     },
+     {
+      "img": "bridge",
+      "k": "ep1.photo.bridge",
+      "to": "pho3"
+     },
+     {
+      "img": "umbrella",
+      "k": "ep1.photo.umbrella"
+     },
+     {
+      "img": "cake",
+      "k": "ep1.photo.cake"
+     },
+     {
+      "img": "kiss",
+      "k": "ep1.photo.kiss"
+     },
+     {
+      "img": "gift",
+      "k": "ep1.photo.gift",
+      "to": "pho4"
+     }
+    ]
    },
    "time": "2026-11-14T18:50",
    "batt": 19,
@@ -1558,7 +1590,11 @@
     }
    ],
    "app": {
-    "id": "photos"
+    "id": "photos",
+    "photo": {
+     "img": "bridge",
+     "k": "ep1.photo.bridge"
+    }
    },
    "time": "2026-11-14T18:50",
    "batt": 19,
@@ -1585,7 +1621,11 @@
     }
    ],
    "app": {
-    "id": "photos"
+    "id": "photos",
+    "photo": {
+     "img": "gift",
+     "k": "ep1.photo.gift"
+    }
    },
    "time": "2026-11-14T18:50",
    "batt": 19,

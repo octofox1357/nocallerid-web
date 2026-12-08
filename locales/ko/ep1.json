@@ -298,5 +298,12 @@
  "ep1.boot.0": "화면이 켜지고 홈 화면이 떴다. 신호가 잡히기 전에 손을 써야 한다.",
  "ep1.boot.c0": "설정을 연다",
  "ep1.f4_1.msg": "받지 않으시는 걸 보니 안에 계시네요.",
- "ep1.fm_1.msg": "걷는 속도가 빠르시네요."
+ "ep1.fm_1.msg": "걷는 속도가 빠르시네요.",
+ "ep1.photo.river": "한강공원",
+ "ep1.photo.hotteok": "망원시장 호떡",
+ "ep1.photo.bridge": "파주 철교 셀카",
+ "ep1.photo.umbrella": "우산 하나",
+ "ep1.photo.cake": "생일 케이크",
+ "ep1.photo.kiss": "첫 키스",
+ "ep1.photo.gift": "선물 상자를 안고 우는 나"
 }

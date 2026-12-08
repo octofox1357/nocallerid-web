@@ -1,29 +1,63 @@
-// 설정 앱, 그리고 아직 내용이 없는 앱의 빈 화면.
+// 설정 앱. 장면이 기다리는 스위치만 눌린다. 나머지는 지금 장면의 상태를 보여 준다.
 import { $, el } from '../phone/dom.js';
+import { icon } from '../phone/icons.js';
 import { t } from '../i18n/i18n.js';
-import { sceneFor, sceneLines, sceneChoices } from './scene.js';
+import { sceneFor, sceneLines, sceneChoices, pick } from './scene.js';
 
-export function settingsApp(ctx) {
-  return {
-    render() {
-      $('stT').textContent = t('app.settings');
-      const w = $('stBody');
-      w.innerHTML = '';
-      const scene = sceneFor(ctx, 'settings');
-      if (scene) { sceneLines(w, scene); sceneChoices(ctx, w, scene); }
-      const b = el('button', 'btn', t('settings.restart'));
-      b.onclick = ctx.restart;
-      w.append(el('p', 'hint', t('settings.hint')), b);
-    },
-  };
+const ICONS = { wifi: 'wifi', air: 'plane', data: 'data', loc: 'pin' };
+
+// 장면이 앱 안이면 done(이미 바꾼 항목), 밖이면 상태바와 같은 air·noloc 값으로.
+const isDone = (n, key) => (n.app?.done
+  ? n.app.done.includes(key)
+  : key === 'loc' ? !!n.noloc : !!n.air);
+
+function row(iconName, label, value) {
+  const r = el('button', 'srow');
+  const text = el('span', 'grow', label);
+  r.append(icon(iconName, 'sic c-' + iconName), text);
+  if (value !== undefined) r.append(el('small', '', value));
+  return r;
+}
+function group(title, ...rows) {
+  const g = el('div', 'sgroup');
+  g.append(...rows);
+  return [el('p', 'sgroup-t', t(title)), g];
 }
 
-export function stubApp(ctx) {
-  return {
-    render() {
-      $('stubT').textContent = ctx.state.stubName;
-      $('stubBody').innerHTML = '';
-      $('stubBody').append(el('p', 'hint', t('stub.body')));
-    },
-  };
+export function settingsApp(ctx) {
+  const { game, state } = ctx;
+  function render() {
+    $('stT').textContent = t('app.settings');
+    const w = $('stBody');
+    w.innerHTML = '';
+    const n = state.node;
+    if (!n) return;
+    const scene = sceneFor(ctx, 'settings');
+    if (scene) sceneLines(w, scene);
+    const choices = scene ? game.visibleChoices(scene) : [];
+    const toggle = key => {
+      const done = isDone(n, key);
+      const on = key === 'air' ? done : !done;
+      const r = row(ICONS[key], t('setting.' + key), t(on ? 'setting.on' : 'setting.off'));
+      r.classList.add('sw');
+      if (on) r.classList.add('on');
+      r.append(el('i'));
+      const c = choices.find(x => x.toggle === key);
+      if (c) r.onclick = pick(ctx, c);
+      else r.disabled = true;
+      return r;
+    };
+    const about = row('info', t('set.about'), t('phone.' + game.phone));
+    about.disabled = true;
+    const restart = el('button', 'btn', t('settings.restart'));
+    restart.onclick = ctx.restart;
+    w.append(
+      ...group('set.group.net', toggle('wifi'), toggle('air'), toggle('data')),
+      ...group('set.group.loc', toggle('loc')),
+      ...group('set.group.phone', about),
+    );
+    if (scene) sceneChoices(ctx, w, scene);
+    w.append(el('p', 'hint', t('settings.hint')), restart);
+  }
+  return { render };
 }

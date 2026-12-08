@@ -1,6 +1,8 @@
 // 연락처 앱: 인물 메모.
 import { $, el } from '../phone/dom.js';
 import { t } from '../i18n/i18n.js';
+import { avatar } from '../phone/avatar.js';
+import { phoneTabs } from './calls.js';
 
 export function contactsApp(ctx) {
   const { game, store, state } = ctx;
@@ -10,7 +12,10 @@ export function contactsApp(ctx) {
     d.id = 'ct_' + id;
     const calls = Object.values(game.recs).filter(r => r.contact === id && r.head).map(r => t(r.head)).join(' / ');
     const h = el('h4');
-    h.append(document.createTextNode(t('contact.' + id) + (game.s.notes[id] ? ' 📝' : '')), el('br'), el('small', '', calls || t('contacts.nocalls')));
+    const text = el('span', 'grow');
+    text.append(document.createTextNode(t('contact.' + id) + (game.s.notes[id] ? ' 📝' : '')), el('br'), el('small', '', calls || t('contacts.nocalls')));
+    h.className = 'row';
+    h.append(avatar(t('contact.' + id)), text);
     const body = el('div');
     const sync = () => { body.style.display = state.openContact === id ? 'block' : 'none'; };
     const memo = el('textarea');
@@ -27,6 +32,7 @@ export function contactsApp(ctx) {
     $('ctT').textContent = t('app.contacts');
     const w = $('ctBody'), ids = Object.keys(game.contacts);
     w.innerHTML = '';
+    phoneTabs(ctx, 'contacts');
     w.append(el('p', 'hint', t('contacts.hint')));
     if (!ids.length) { w.append(el('p', 'hint', t('contacts.empty'))); return; }
     ids.forEach(id => w.append(card(id)));

@@ -10,8 +10,9 @@ import { setupLock, hideLock, hideRing } from './overlays.js';
 import { homeApp } from '../apps/home.js';
 import { callsApp } from '../apps/calls.js';
 import { contactsApp } from '../apps/contacts.js';
-import { settingsApp, stubApp } from '../apps/settings.js';
-import { sceneApp } from '../apps/appview.js';
+import { settingsApp } from '../apps/settings.js';
+import { sceneApp, stubApp } from '../apps/appview.js';
+import { createCallPanel } from './callpanel.js';
 
 export function mountUI(game, store) {
   const sceneView = () => ctx.state.node?.app?.id || 'game';
@@ -19,13 +20,14 @@ export function mountUI(game, store) {
   // 모듈끼리는 ctx 로만 주고받는다. state 는 저장하지 않는 화면 상태.
   const ctx = {
     game, store,
-    state: { node: null, openCall: null, openContact: null, stubName: '' },
+    state: { node: null, openCall: null, openContact: null, stubApp: 'sms' },
     show: router.show,
     view: router.current,
     sceneView,
     go,
     restart,
   };
+  const panel = createCallPanel(ctx);
   const call = createCallScreen(ctx);
   const home = homeApp(ctx);
 
@@ -48,6 +50,7 @@ export function mountUI(game, store) {
     store.save(game.s);
     renderStatus(game, n);
     showBanner(n.notify);
+    panel.render(n);
     call.render(n);
   }
   function restart() {

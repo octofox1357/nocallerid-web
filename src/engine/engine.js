@@ -62,7 +62,7 @@ export class Game {
       (n.contacts || []).forEach(c => { contacts[c] = true; });
       const r = n.rec;
       if (!r) continue;
-      const o = recs[r.id] ||= { lines: [], contact: null, head: null, missed: false };
+      const o = recs[r.id] ||= { lines: [], contact: null, head: null, missed: false, time: n.time };
       if (r.contact) { o.contact = r.contact; contacts[r.contact] = true; }
       if (r.head) o.head = r.head;
       if (r.missed) o.missed = true;
