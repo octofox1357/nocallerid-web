@@ -28,7 +28,8 @@
 - data/epN.json: 장면 그래프. 노드 type = scene | explore | fail | end | episodeEnd. 문구는 key 만 가진다(locales/<lang>/*.json).
 - 화면은 장면 종류가 정한다: ring=수신 화면, call:true=통화 화면, app:{id}=그 앱 화면, explore=폰(홈), 나머지=이야기 화면.
 - 폰 조작은 홈에서 앱을 눌러 시작한다: 선택지 open:"<앱>". 갈 앱이 하나면 아이콘을 강조하고 안내, 둘 이상이면 안내하지 않는다.
-- 앱 화면의 선택지 모양: toggle(설정 스위치, app.done=이미 바꾼 항목), code(HomeEye 키패드), reply(문자 답장).
+- 앱 화면의 선택지 모양: toggle(설정 스위치, app.done=이미 바꾼 항목), code(HomeEye 키패드), reply(문자 답장), watch(장면의 clips 를 다 보면).
+- 저장 영상: 장면의 clips [{id,name,at,sfx?}] → assets/video/<id>.mp4 + .jpg (H.264, 무음). 카메라 이름·시각은 앱이 영상 위에 그린다. 끝까지 본 것은 저장(watched).
 - 버튼은 항상 문구를 보여 준다. 입 밖에 낸 말만 say:true (말풍선). 통화가 끝나는 선택지는 hangup 필수.
 - 장면마다 time(이야기 속 시각 YYYY-MM-DDTHH:MM)·batt(배터리 %). 선택: charging, noloc, air(상태바), notify{app,text}(알림 배너). 대사 줄의 sfx(assets/sfx/<이름>.wav)는 그 줄 차례에 음성과 이어서 난다.
 - 폰 겉모양: src/phone 의 icons(직접 그린 SVG), statusbar, notify, gestures(밀기), callpanel(통화 버튼). 효과음·진동은 src/audio/sfx.js (설정 앱에서 끔).

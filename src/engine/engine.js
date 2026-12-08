@@ -12,7 +12,7 @@ export class Game {
   }
   fresh() {
     // opened: 열어 본 항목 → 앱, log: 대화별 새로 생긴 말, read: 대화별 읽은 수, misses: 장면별 틀린 보내기
-    return { ep: this.startEp, node: null, flags: {}, notes: {}, seen: {}, opened: {}, log: {}, read: {}, misses: {} };
+    return { ep: this.startEp, node: null, flags: {}, notes: {}, seen: {}, opened: {}, log: {}, read: {}, misses: {}, watched: {} };
   }
   reset() { this.s = this.fresh(); }
   node(id = this.s.node) { return this.eps[this.s.ep].nodes[id]; }
@@ -68,6 +68,12 @@ export class Game {
   leaveApp() {
     const c = this.s.node && this.visibleChoices().find(x => x.leave);
     return c ? this.choose(c.i) : null;
+  }
+  // 저장 영상을 끝까지 봤다. 장면의 영상을 다 보면 watch 선택지로 넘어간다.
+  watchClip(id) {
+    (this.s.watched ||= {})[id] = true;            // 예전 저장에는 watched 가 없다
+    const n = this.node(), c = this.visibleChoices(n).find(x => x.watch);
+    return c && n.clips.every(x => this.s.watched[x.id]) ? this.choose(c.i) : null;
   }
   // 장면이 기다리는 앱들.
   openTargets(n) { return [...new Set(this.visibleChoices(n).filter(c => c.open && c.open !== '*').map(c => c.open))]; }

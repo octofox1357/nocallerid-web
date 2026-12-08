@@ -156,5 +156,9 @@
  "ep1.after.c0": "네. 사람 보낸대요.",
  "ep1.mom.ok": "다행이다. 꼭 연락 줘.",
  "ep1.boot.share": "내 위치를 1명과 공유 중입니다",
- "ep1.he.code": "1204"
+ "ep1.he.code": "1204",
+ "ep1.cam.door": "문 앞 복도",
+ "ep1.cam.entry": "현관",
+ "ep1.cam.living": "거실",
+ "ep1.cam.done": "영상을 모두 본다"
 }

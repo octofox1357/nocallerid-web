@@ -1290,8 +1290,44 @@
    "choices": [
     {
      "k": "ep1.he.code",
-     "to": "e2start",
+     "to": "cam",
      "code": "1204"
+    }
+   ],
+   "time": "2026-11-14T17:30",
+   "batt": 19,
+   "noloc": true,
+   "air": true
+  },
+  "cam": {
+   "type": "scene",
+   "app": {
+    "id": "homeeye"
+   },
+   "clips": [
+    {
+     "id": "cam_door",
+     "name": "ep1.cam.door",
+     "at": "2026-10-03T23:41"
+    },
+    {
+     "id": "cam_entry",
+     "name": "ep1.cam.entry",
+     "at": "2026-10-03T23:42",
+     "sfx": "doorOpen"
+    },
+    {
+     "id": "cam_living",
+     "name": "ep1.cam.living",
+     "at": "2026-10-03T23:42",
+     "sfx": "footsteps"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.cam.done",
+     "to": "e2start",
+     "watch": true
     }
    ],
    "time": "2026-11-14T17:30",

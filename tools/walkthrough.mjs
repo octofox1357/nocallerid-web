@@ -1,5 +1,5 @@
 // 정답 경로 자동 재생 + 모든 갈래가 막히지 않는지 검사: node tools/walkthrough.mjs
-// winning_paths.json 의 한 걸음: "선택지 문구" | {"open":"항목"} | {"send":"항목"}
+// winning_paths.json 의 한 걸음: "선택지 문구" | {"open":"항목"} | {"send":"항목"} | {"watch":"영상"}
 import fs from 'node:fs';
 import path from 'node:path';
 import { Game } from '../src/engine/engine.js';
@@ -23,6 +23,10 @@ for (const [epId, steps] of Object.entries(WIN)) {
       if (!c) { fail(`${epId}: 선택지 "${step}" 없음 (장면 ${at}: ${cs.map(x => dict[x.k]).join(' | ')})`); break; }
       n = c.reply ? g.reply(c.i) : g.choose(c.i);
       out.push(`- ${at}: **${step}**`);
+    } else if (step.watch) {
+      if (!(n.clips || []).some(c => c.id === step.watch)) { fail(`${epId}: ${at} 에 없는 영상 ${step.watch}`); break; }
+      n = g.watchClip(step.watch) || n;
+      out.push(`- ${at}: ${step.watch} 보기`);
     } else if (step.open) {
       if (!g.item(step.open)) { fail(`${epId}: 없는 항목 ${step.open}`); break; }
       n = g.open(step.open) || n;

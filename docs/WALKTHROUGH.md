@@ -31,3 +31,6 @@
 - set2: **비행기 모드를 켠다**
 - set3: **와이파이와 블루투스를 끈다**
 - he: **1204**
+- cam: cam_door 보기
+- cam: cam_entry 보기
+- cam: cam_living 보기

@@ -20,3 +20,7 @@ Higgsfield: Nano Banana Pro, 1K, 3:4, 2026-12-08, Lite 요금제. 기준 이미�
 her eye). Ignore the plain colour bars of the reference. Candid amateur smartphone snapshot taken in Korea, natural
 imperfect light, slight grain, realistic skin, not a studio photo. Subject centered, fills the whole frame. No text,
 no logos, no watermark, no readable signs." 장면별 문장을 이 앞에 붙였다.
+
+## 영상
+
+`assets/video/cam_{door,entry,living}` 은 iOS판 DoorView 클립(`dv_e2_door_keypad`, `dv_e3_door_open`, `dv_door_walk_in`)을 H.264 로 변환한 것이다. 얼굴·간판·주소가 보이지 않는다.

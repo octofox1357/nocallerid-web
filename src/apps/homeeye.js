@@ -1,7 +1,9 @@
 // HomeEye: 저장된 영상은 네 자리 비밀번호로 잠겨 있다. 틀리면 틀렸다고만 알려 준다.
+// 장면에 clips 가 있으면 잠금이 풀린 상태라 영상 목록을 보여 준다.
 import { $, el } from '../phone/dom.js';
 import { t } from '../i18n/i18n.js';
-import { buzz } from '../audio/sfx.js';
+import { buzz, sfx } from '../audio/sfx.js';
+import { dayTime } from '../phone/clock.js';
 
 export function keys(onKey) {
   const pad = el('div', 'keypad');
@@ -16,11 +18,47 @@ export function keys(onKey) {
 
 export function homeEyeApp(ctx) {
   const { game, state } = ctx;
+
+  // 저장 영상 카드. 누르면 그 자리에서 재생한다. 카메라 이름과 시각은 앱이 영상 위에 그린다.
+  function clipCard(c) {
+    const card = el('button', 'clip' + (game.s.watched?.[c.id] ? ' seen' : ''));
+    const screen = el('span', 'clip-screen');
+    const poster = el('img');
+    poster.src = `assets/video/${c.id}.jpg`;
+    poster.alt = '';
+    screen.append(poster);
+    card.append(screen, el('b', '', t(c.name)), el('small', '', dayTime(c.at)));
+    card.onclick = () => {
+      if (card.classList.contains('playing')) return;
+      const video = el('video');
+      Object.assign(video, { src: `assets/video/${c.id}.mp4`, poster: poster.src, muted: true, playsInline: true });
+      const done = () => {
+        card.classList.remove('playing');
+        if (ctx.view() !== 'homeeye') return;       // 보다가 나갔으면 안 본 것
+        card.classList.add('seen');
+        const next = game.watchClip(c.id);
+        ctx.store.save(game.s);
+        if (next) ctx.go(next);                      // 마지막 영상은 끝 장면을 둔 채 넘어간다
+        else screen.replaceChildren(poster);
+      };
+      video.onended = done;
+      video.onerror = done;                          // 재생할 수 없어도 막히지 않는다
+      screen.replaceChildren(video, el('em', '', `${t(c.name)} · ${dayTime(c.at)}`));
+      card.classList.add('playing');
+      card.scrollIntoView({ block: 'nearest' });
+      if (c.sfx) sfx(c.sfx);
+      video.play().catch(() => {});
+    };
+    return card;
+  }
+
   return {
     render() {
       $('homeeye').querySelector('.bar b').textContent = t('app.homeeye');
       const w = $('homeeye').querySelector('.body'), n = state.node;
-      w.replaceChildren(el('p', 'note', t(n?.air ? 'homeeye.offline' : 'homeeye.online')), el('p', 'note', t('homeeye.clips')));
+      w.replaceChildren(el('p', 'note', t(n?.air ? 'homeeye.offline' : 'homeeye.online')));
+      if (n?.clips) { w.append(...n.clips.map(clipCard)); return; }
+      w.append(el('p', 'note', t('homeeye.clips')));
       const choices = n ? game.visibleChoices(n).filter(c => c.code) : [];
       if (!choices.length) return;
       let typed = '';

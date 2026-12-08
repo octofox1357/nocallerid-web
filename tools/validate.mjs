@@ -63,6 +63,11 @@ for (const f of eps) {
     if (n.type === 'fail') { need(n.how); need(n.why); if (!N[n.back]) err(`${d.id}.${id} 복귀 장면 없음`); }
     if (n.type === 'episodeEnd') { need(n.title); need(n.body); }
     const at = `${d.id}.${id}`;
+    (n.clips || []).forEach(c => {
+      need(c.name);
+      for (const ext of ['mp4', 'jpg']) if (!fs.existsSync(path.join(root, 'assets/video', `${c.id}.${ext}`))) err(`${at} 영상 파일 없음: ${c.id}.${ext}`);
+    });
+    if (!!n.clips !== (n.choices || []).some(c => c.watch)) err(`${at} clips 와 watch 선택지는 함께 둔다`);
     if (n.app && !APP_IDS.has(n.app.id)) err(`${at} 없는 앱: ${n.app.id}`);
     // 대화에 말이 쌓이는 곳, 조사 장면, 보내기
     [n.app?.thread, n.notify?.thread, n.ask?.thread, ...(n.post || []).map(x => x.thread), ...(n.choices || []).map(c => c.reply)]
