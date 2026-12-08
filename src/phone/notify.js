@@ -2,6 +2,7 @@
 import { $, el } from './dom.js';
 import { icon } from './icons.js';
 import { t } from '../i18n/i18n.js';
+import { sfx, buzz } from '../audio/sfx.js';
 
 export const VOICEMAILS = 12;
 
@@ -32,4 +33,6 @@ export function showBanner(notify) {
   c.onclick = () => c.remove();
   c.addEventListener('animationend', () => c.remove());
   box.append(c);
+  sfx('notification');
+  buzz([40, 60, 40]);
 }

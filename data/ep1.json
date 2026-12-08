@@ -800,11 +800,13 @@
     },
     {
      "k": "ep1.safe.3",
-     "kind": "sys"
+     "kind": "sys",
+     "sfx": "doorFail"
     },
     {
      "k": "ep1.safe.4",
-     "kind": "sys"
+     "kind": "sys",
+     "sfx": "doorFail"
     },
     {
      "k": "ep1.safe.5",
@@ -812,7 +814,8 @@
     },
     {
      "k": "ep1.safe.6",
-     "kind": "sys"
+     "kind": "sys",
+     "sfx": "doorOpen"
     },
     {
      "k": "ep1.safe.7",
@@ -882,7 +885,8 @@
    "lines": [
     {
      "k": "ep1.ring.0",
-     "kind": "narr"
+     "kind": "narr",
+     "sfx": "footsteps"
     },
     {
      "k": "ep1.ring.1",
@@ -1046,7 +1050,8 @@
     },
     {
      "k": "ep1.mute.4",
-     "kind": "narr"
+     "kind": "narr",
+     "sfx": "doorClose"
     },
     {
      "k": "ep1.mute.5",

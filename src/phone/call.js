@@ -72,11 +72,11 @@ export function createCallScreen(ctx) {
     log.append(el('p', 'l sys', t(n.title)), el('p', 'l', t(n.body)));
     buttons([{ label: t('end.restart'), pick: ctx.restart }]);
   }
-  const speak = n => { const v = game.voiceIds(n); if (v.length) playQueue(v, lang); };
+  const speak = n => { const q = game.cues(n); if (q.length) playQueue(q, lang); };
 
   function scene(n) {
     lines(n);
-    if (n.ring) { showRing(n, game.visibleChoices(n), advance); return; }
+    if (n.ring) { showRing(n, game.visibleChoices(n), advance); speak(n); return; }
     speak(n);
     const targets = game.openTargets(n);
     if (!targets.length) {

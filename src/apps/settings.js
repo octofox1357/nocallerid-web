@@ -3,6 +3,7 @@ import { $, el } from '../phone/dom.js';
 import { icon } from '../phone/icons.js';
 import { t } from '../i18n/i18n.js';
 import { sceneFor, sceneLines, sceneChoices, pick } from './scene.js';
+import { soundOn, setSound } from '../audio/sfx.js';
 
 const ICONS = { wifi: 'wifi', air: 'plane', data: 'data', loc: 'pin' };
 
@@ -47,6 +48,11 @@ export function settingsApp(ctx) {
       else r.disabled = true;
       return r;
     };
+    const sound = row('sound', t('set.sound'), t(soundOn() ? 'setting.on' : 'setting.off'));
+    sound.classList.add('sw');
+    if (soundOn()) sound.classList.add('on');
+    sound.append(el('i'));
+    sound.onclick = () => { setSound(!soundOn()); render(); };
     const about = row('info', t('set.about'), t('phone.' + game.phone));
     about.disabled = true;
     const restart = el('button', 'btn', t('settings.restart'));
@@ -54,6 +60,7 @@ export function settingsApp(ctx) {
     w.append(
       ...group('set.group.net', toggle('wifi'), toggle('air'), toggle('data')),
       ...group('set.group.loc', toggle('loc')),
+      ...group('set.group.sound', sound),
       ...group('set.group.phone', about),
     );
     if (scene) sceneChoices(ctx, w, scene);

@@ -1,11 +1,15 @@
 # webproto 구조 (iOS 이식용 메모)
-- src/engine: 게임 규칙(DOM 없음)과 저장. src/phone: 폰 껍데기(ui.js 조립, router, call=통화 중 화면, overlays, clock, dom). src/apps: 앱별 화면(home, calls, contacts, settings, scene=앱 속 장면 그리기, appview=음성사서함·사진·인터넷·HomeEye). 모듈끼리는 ui.js 의 ctx 로만 주고받는다.
+- src/engine: 게임 규칙(DOM 없음)과 저장. src/phone: 폰 껍데기(ui.js 조립, router, call=통화 중 화면, overlays, clock, dom). src/apps: 앱별 화면(home, calls, contacts, settings, vmail, photos, web, homeeye, scene=앱 속 장면 공통, appview=장면 앱·빈 화면). 모듈끼리는 ui.js 의 ctx 로만 주고받는다.
 - 화면 문구는 locales/<lang>/*.json 에만 둔다. index.html 의 고정 문구는 data-i18n 속성.
 - data/epN.json: 장면 그래프. 노드 type = scene | fail | end | episodeEnd. 문구는 key 만 가진다(locales/<lang>/*.json).
 - 화면은 장면 종류가 정한다: ring=수신 화면, call:true=통화 화면, app:{id}=그 앱 화면, 나머지=이야기 화면.
 - 폰 조작은 홈에서 앱을 눌러 시작한다: 선택지 open:"<앱>". 갈 앱이 하나면 아이콘을 강조하고 안내, 둘 이상이면 안내하지 않는다.
 - 앱 화면의 선택지 모양: toggle(설정 스위치, app.done=이미 바꾼 항목), tile(사진), code(HomeEye 키패드), 없으면 목록 행.
 - 버튼은 항상 문구를 보여 준다. 입 밖에 낸 말만 say:true (말풍선). 통화가 끝나는 선택지는 hangup 필수.
+- 장면마다 time(이야기 속 시각 YYYY-MM-DDTHH:MM)·batt(배터리 %). 선택: charging, noloc, air(상태바), notify{app,text}(알림 배너). 대사 줄의 sfx(assets/sfx/<이름>.wav)는 그 줄 차례에 음성과 이어서 난다.
+- 폰 겉모양: src/phone 의 icons(직접 그린 SVG), statusbar, notify, gestures(밀기), callpanel(통화 버튼). 효과음·진동은 src/audio/sfx.js (설정 앱에서 끔).
+- 스타일: src/styles 의 tokens(폰별 색), shell, call, apps.
+- 사진은 assets/img/photos/*.svg. 격자에 촬영일을 넣지 않는다(비밀번호 단서).
 - 장면 줄 kind = narr | sys | say(who, v=음성 ID). 선택지 {k,to,once?,need?,f?,open?,toggle?,tile?,code?,say?,hangup?}. 선택지에 정답·실패 암시 문구 금지(validate.mjs 가 검사).
 - 실패 연쇄: 2~3 단계 scene(선택지 2개, 둘 다 같은 다음 단계) → type=fail(how/why/back).
 - 통화 녹취: 장면의 rec {id, contact, head, lines[], missed}. lines[] 는 {k, who?}: who 는 me(나) 또는 peer(상대), 말이 아닌 줄은 생략. 녹취와 연락처(장면의 contacts[], rec.contact)는 저장하지 않고 방문한 장면에서 계산하므로 장면 ID 는 에피소드끼리 겹치면 안 된다.

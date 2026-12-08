@@ -46,7 +46,8 @@ export class Game {
     if (n.phone || usesPhone) this.phone = n.phone || 'temp';
     return this.phone;
   }
-  voiceIds(n) { return (n.lines || []).filter(l => l.v).map(l => l.v); }
+  // 장면에서 차례로 낼 소리: 줄에 sfx 가 있으면 그 자리에서 효과음, v 가 있으면 음성.
+  cues(n) { return (n.lines || []).flatMap(l => [...(l.sfx ? [{ sfx: l.sfx }] : []), ...(l.v ? [l.v] : [])]); }
 
   // 통화 녹취와 연락처는 저장하지 않고, 방문한 장면(seen: 첫 방문 순서)에서 계산한다.
   // 장면 ID 는 에피소드끼리 겹치지 않아야 한다 (validate.mjs 검사).

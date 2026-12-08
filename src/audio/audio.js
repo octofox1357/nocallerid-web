@@ -1,20 +1,22 @@
-// 음성 재생: assets/voice/<lang>/<ID>.mp3 가 있으면 재생, 없으면 조용히 건너뛴다(자막만).
-// 장면의 음성 줄을 순서대로 재생하고, 새 장면이나 새 선택이 오면 멈춘다.
+// 장면 소리 재생: 음성(assets/voice/<lang>/<ID>.mp3)과 효과음({ sfx })을 대사 줄 순서대로 잇는다.
+// 파일이 없으면 조용히 건너뛰고(자막만), 새 장면이나 새 선택이 오면 멈춘다.
+import { soundOn } from './sfx.js';
 let cur = null, token = 0;
 let watcher = null;                      // 재생 상태를 화면(음성사서함 진행 막대)에 알린다
 export const watch = fn => { watcher = fn; };
 const tell = (id, a, playing) => watcher?.({ id, at: a.currentTime, length: a.duration, playing });
 export function stop() { token++; if (cur) { cur.pause(); tell(cur.dataset.id, cur, false); cur = null; } }
-export function playQueue(ids, lang = 'ko') {
+export function playQueue(items, lang = 'ko') {
   stop();
   const my = token;
   const next = i => {
-    if (my !== token || i >= ids.length) return;
-    const a = new Audio(`assets/voice/${lang}/${ids[i]}.mp3`);
+    if (my !== token || i >= items.length) return;
+    const effect = items[i].sfx, id = effect ? undefined : items[i];
+    if (effect && !soundOn()) { next(i + 1); return; }
+    const a = new Audio(effect ? `assets/sfx/${effect}.wav` : `assets/voice/${lang}/${id}.mp3`);
     cur = a;
-    a.dataset.id = ids[i];
-    a.ontimeupdate = () => tell(ids[i], a, true);
-    a.onended = () => { tell(ids[i], a, false); next(i + 1); };
+    if (id) { a.dataset.id = id; a.ontimeupdate = () => tell(id, a, true); }
+    a.onended = () => { if (id) tell(id, a, false); next(i + 1); };
     a.onerror = () => next(i + 1);
     a.play().catch(() => {});
   };

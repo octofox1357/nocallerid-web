@@ -132,3 +132,17 @@ body:has(#game.on:not(.pov)) #phone[data-phone] #nav{background:var(--call-nav)}
   #side{display:block;position:absolute;right:-7px;top:190px;width:7px;height:66px;border:0;border-radius:0 5px 5px 0;background:#4a4d55;padding:0}
   .ringing #side{background:#8ab4f8;cursor:pointer;animation:pulse2 1.2s infinite}
 }
+
+/* 전환과 눌림 */
+.view.on{animation:open .2s ease-out}
+#home.on{animation:fade .2s}
+.ringov.on{animation:fade .22s}
+@keyframes open{from{opacity:0;transform:scale(.96)}}
+@keyframes fade{from{opacity:0}}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.app-i,.ch,.rc,.srow,.key,.go,.btn,.tile,.rb{transition:transform .08s,filter .08s}
+.app-i:active,.ch:active,button.rc:active,.rc.row:active,.key:active,.go:active,.btn:active,.tile:active{transform:scale(.96);filter:brightness(.94)}
+.srow:not(:disabled):active{background:var(--surf)}
+#lock,.rb{touch-action:none;user-select:none}
+#lock{transition:translate .2s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}

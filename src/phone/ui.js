@@ -13,6 +13,7 @@ import { contactsApp } from '../apps/contacts.js';
 import { settingsApp } from '../apps/settings.js';
 import { sceneApp, stubApp } from '../apps/appview.js';
 import { createCallPanel } from './callpanel.js';
+import { sfx, buzz } from '../audio/sfx.js';
 
 export function mountUI(game, store) {
   const sceneView = () => ctx.state.node?.app?.id || 'game';
@@ -45,6 +46,7 @@ export function mountUI(game, store) {
     stopRing();
     if (!(n.call && ctx.state.node?.call)) call.clear();   // 통화만 이어서 쌓는다
     ctx.state.openCall = null;
+    if (n.call && !ctx.state.node?.call) sfx('callConnect');
     hideRing();
     ctx.state.node = n;
     store.save(game.s);
@@ -61,12 +63,21 @@ export function mountUI(game, store) {
     go(game.start());
   }
 
+  // 누르는 모든 것에 같은 소리. 숫자 키만 다른 소리 + 짧은 진동.
+  $('device').addEventListener('click', e => {
+    const hit = e.target.closest('button, .rc, .ct h4, .ncard');
+    if (!hit || hit.id === 'rans' || hit.id === 'rdec') return;
+    if (hit.classList.contains('key')) { sfx('keypad'); buzz(10); }
+    else sfx('tap');
+  }, true);
+
   $('nr').append(icon('recents'));
   $('nh').append(icon('home'));
   $('nb').append(icon('back'));
 
   // 잠금 화면: 첫 터치로 소리를 허용한 뒤 시작한다. 주소에 #n:<장면> 또는 #<화면> 이 있으면 바로 연다.
   function begin() {
+    sfx('unlock');
     hideLock();
     go(game.s.node ? game.node() : game.start());
     const hash = location.hash.slice(1);

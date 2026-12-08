@@ -5,6 +5,8 @@ import { ring, stopRing, stop as stopVoice } from '../audio/audio.js';
 import { hm, dateLabel } from './clock.js';
 import { icon } from './icons.js';
 import { card, unread } from './notify.js';
+import { swipe } from './gestures.js';
+import { sfx, buzz } from '../audio/sfx.js';
 
 export function setupLock(game, n, onUnlock) {
   $('lt').textContent = hm(n.time);
@@ -18,6 +20,7 @@ export function setupLock(game, n, onUnlock) {
   $('rans').replaceChildren(icon('calls'));
   $('rdec').replaceChildren(icon('calls'));
   $('lock').onclick = onUnlock;
+  swipe($('lock'), { up: true, distance: 90, onDone: onUnlock });
 }
 export const hideLock = () => $('lock').classList.remove('on');
 
@@ -29,6 +32,8 @@ export function showHangup(h, next) {
   $('hd').textContent = h.dur;
   $('hh').textContent = t('hangup.hint');
   stopVoice();
+  sfx('callEnd');
+  buzz(30);
   ov.classList.add('on');
   ov.onclick = () => { ov.classList.remove('on'); next(); };
 }
@@ -48,6 +53,8 @@ export function showRing(n, choices, onPick) {
   $('rans').onclick = () => pick(r.a);
   $('rdec').parentElement.style.display = r.d == null ? 'none' : '';
   $('rdec').onclick = () => pick(r.d);
+  swipe($('rans'), { up: true, side: true, onDone: () => pick(r.a) });
+  swipe($('rdec'), { up: true, side: true, onDone: () => pick(r.d) });
   const mute = $('rmute');
   mute.textContent = r.m == null ? '' : t('ring.silence');
   mute.onclick = () => pick(r.m);
