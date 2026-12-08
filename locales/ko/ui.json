@@ -102,5 +102,7 @@
  "homeeye.hintbtn": "비밀번호 힌트",
  "homeeye.hint": "곰이 처음 울었던 날.",
  "lock.sms": "읽지 않은 문자 {n}개",
- "vmail.read": "글로 보기"
+ "vmail.read": "글로 보기",
+ "coach.hold": "길게 눌러 {name}에게 보내기",
+ "coach.what": "사진 · 녹음 · 검색 기록 · 문자"
 }

@@ -139,11 +139,6 @@
     "k": "ph.web_photos"
    },
    {
-    "id": "web_seen",
-    "at": "2026-09-28T23:02",
-    "k": "ph.web_seen"
-   },
-   {
     "id": "web_door",
     "at": "2026-09-28T22:48",
     "k": "ph.web_door"

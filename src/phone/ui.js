@@ -1,5 +1,6 @@
 // 화면 조립: 모듈을 연결하고, 장면 이동(go)과 다시 시작(restart)을 맡는다.
 import { $ } from './dom.js';
+import { t } from '../i18n/i18n.js';
 import { stop as stopVoice, stopRing } from '../audio/audio.js';
 import { renderStatus } from './statusbar.js';
 import { showBanner } from './notify.js';
@@ -30,7 +31,15 @@ export function mountUI(game, store) {
     if (next) { router.show('game'); go(next); }
     return !!next;
   }
-  const router = createRouter(sceneView, leave);
+  // 처음으로 증거를 보내야 할 때: 어느 앱에서든 아래에 길게 누르기 안내가 붙는다. 한 번 보내면 사라진다.
+  function coach() {
+    const ask = !game.hasSent() && game.asking();
+    $('coach').classList.toggle('on', !!ask && router.current() !== 'game');
+    if (!ask) return;
+    $('coach').querySelector('b').textContent = t('coach.hold', { name: t('contact.' + ask.thread) });
+    $('coach').querySelector('small').textContent = t('coach.what');
+  }
+  const router = createRouter(sceneView, leave, coach);
   // 모듈끼리는 ctx 로만 주고받는다. state 는 저장하지 않는 화면 상태.
   const ctx = {
     game, store,
@@ -98,6 +107,7 @@ export function mountUI(game, store) {
     $('nh').classList.toggle('cue', game.visibleChoices(n).some(c => c.open || c.leave));
     panel.render(n);
     call.render(n, quiet);
+    coach();
     // 화면을 바꾼 뒤에 띄운다. 앱을 보는 중이면 화면을 계속 가리지 않는다.
     showBanner(n.notify, () => openNotice(n), ['home', 'game'].includes(router.current()));
   }

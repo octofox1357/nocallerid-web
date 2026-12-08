@@ -139,3 +139,15 @@ button.rc{display:flex;width:100%;border:0;font:inherit;text-align:left}
 .holdable.holding{animation:hold .45s linear forwards!important;animation-duration:.45s!important}
 @keyframes hold{to{filter:brightness(.82)}}
 .vm .mb{display:block;margin:8px 0 0}
+
+/* 길게 누르기 첫 안내. 점을 둘러싼 고리가 차오르는 것이 "꾹 누르기"다. */
+#coach{flex:none;display:none;align-items:center;gap:14px;margin:0 10px 6px;padding:12px 18px;border-radius:22px;background:#202124;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#coach.on{display:flex;animation:coachin .35s ease-out}
+#coach i{flex:none;position:relative;width:34px;height:34px}
+#coach i::before{content:"";position:absolute;inset:10px;border-radius:50%;background:#fff;animation:coachpress 1.6s ease-in-out infinite}
+#coach i::after{content:"";position:absolute;inset:0;border:3px solid #fdd663;border-radius:50%;animation:coachring 1.6s ease-in-out infinite}
+#coach b{display:block;font-size:15px}
+#coach small{display:block;color:#bdc1c6;font-size:12px}
+@keyframes coachin{from{opacity:0;transform:translateY(100%)}}
+@keyframes coachpress{25%,75%{transform:scale(.7)}}
+@keyframes coachring{0%{transform:scale(.4);opacity:0}25%{opacity:1}75%{transform:scale(1);opacity:1}100%{transform:scale(1.15);opacity:0}}

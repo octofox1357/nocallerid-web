@@ -84,7 +84,8 @@ export class Game {
     const def = this.list('threads').find(th => th.id === id);
     if (!def) return null;
     const stored = def.msgs.filter(m => !m.after || this.s.seen[m.after]);
-    return { ...def, msgs: [...stored, ...(this.s.log[id] || [])] };
+    const added = (this.s.log[id] || []).filter(m => !m.item || this.item(m.item));   // 데이터에서 지운 항목은 건너뛴다
+    return { ...def, msgs: [...stored, ...added] };
   }
   say(thread, msg, at) { (this.s.log[thread] ||= []).push({ ...msg, at }); }
   unreadIn(th) {
@@ -127,6 +128,7 @@ export class Game {
     if (hint) this.say(a.thread, { k: hint }, time);
     return null;
   }
+  hasSent() { return Object.values(this.s.log).some(list => list.some(m => m.item)); }
   // 대화창의 답장 선택지.
   reply(i) {
     const n = this.node(), c = n.choices[i];

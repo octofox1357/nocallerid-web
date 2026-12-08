@@ -4,7 +4,7 @@ import { stop as stopVoice } from '../audio/audio.js';
 
 // sceneView: 지금 장면이 있는 화면 (통화·이야기 화면 또는 앱)
 // leave(화면): 그 화면에서 나가는 것이 이야기 진행이면 처리하고 true.
-export function createRouter(sceneView, leave) {
+export function createRouter(sceneView, leave, onShow) {
   const views = {};                    // id → { render?, back? }. back 이 true 면 화면 안에서 처리한 것.
   let current = 'game';
   const show = id => {
@@ -13,6 +13,7 @@ export function createRouter(sceneView, leave) {
     $('sheet').classList.remove('on');
     if (id !== 'game' && id !== 'home') $('banner').replaceChildren();   // 앱을 열면 알림은 걷는다
     Object.keys(views).forEach(x => $(x).classList.toggle('on', x === id));
+    onShow?.();            // 화면 높이를 바꾸는 것을 먼저 (대화창은 그린 뒤 맨 아래로 간다)
     views[id].render?.();
   };
   const goHome = () => { if (!leave(current)) show('home'); };

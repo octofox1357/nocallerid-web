@@ -1,4 +1,4 @@
-// 문자 앱: 대화 목록과 대화창. 답장 선택지와, 상대가 물어볼 때의 보내기 안내가 아래에 붙는다.
+// 문자 앱: 대화 목록과 대화창. 답장 선택지가 아래에 붙는다. 보내기 안내는 첫 번째는 ui.js 의 띠, 그 뒤로는 대화창의 작은 글.
 import { $, el } from '../phone/dom.js';
 import { avatar } from '../phone/avatar.js';
 import { t } from '../i18n/i18n.js';
@@ -45,7 +45,7 @@ export function messagesApp(ctx) {
       b.onclick = () => ctx.reply(c.i);
       w.append(b);
     });
-    if (game.asking()?.thread === th.id) w.append(el('p', 'sharehint', t('sms.share')));
+    if (game.hasSent() && game.asking()?.thread === th.id) w.append(el('p', 'sharehint', t('sms.share')));
   }
 
   function render() {
