@@ -6,7 +6,7 @@ import { sceneLines, sceneChoices, pick } from './scene.js';
 
 const picture = (img, name) => {
   const i = el('img');
-  i.src = `assets/img/photos/${img}.svg`;
+  i.src = `assets/img/photos/${img}.jpg`;
   i.alt = name;
   return i;
 };
