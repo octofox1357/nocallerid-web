@@ -521,16 +521,7 @@
   },
   "log": {
    "type": "scene",
-   "lines": [
-    {
-     "k": "ep1.log.2",
-     "kind": "narr"
-    },
-    {
-     "k": "ep1.log2.1",
-     "kind": "narr"
-    }
-   ],
+   "lines": [],
    "choices": [
     {
      "k": "ep1.log.c1",
