@@ -105,6 +105,7 @@ for (const f of eps) {
     cs.forEach(c => {
       if ((c.tap || c.auto || c.leave) && cs.length !== 1) err(`${d.id}.${id} tap/auto/leave 는 선택지가 하나일 때만`);
       if (c.hangup?.label) need(c.hangup.label);
+      if (c.linger && !(c.leave && n.app?.thread)) err(`${d.id}.${id} linger 는 대화창 장면의 leave 선택지에만`);
       if (c.hangup?.then) need(c.hangup.then.name);
     });
     if (n.type === 'scene' && !n.call && !n.app && !n.ring && cs.length === 1 && !cs[0].tap && !cs[0].open) err(`${d.id}.${id} 이야기 화면의 하나뿐인 선택지는 버튼으로 두지 않는다 (tap 또는 open)`);

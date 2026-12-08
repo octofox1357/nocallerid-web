@@ -46,6 +46,22 @@ export function messagesApp(ctx) {
       w.append(b);
     });
     if (game.hasSent() && game.asking()?.thread === th.id) w.append(el('p', 'sharehint', t('sms.share')));
+    linger(w, n, th);
+  }
+
+  // 읽기만 하면 되는 장면: 대화를 보고 있으면 다음 일이 알아서 온다. 화면을 만지면 처음부터 다시 잰다.
+  function linger(w, n, th) {
+    w.onpointerdown = w.onwheel = null;
+    if (n.app?.thread !== th.id || !game.visibleChoices(n).some(c => c.linger)) return;
+    const wait = () => {
+      const b = el('i', 'beat');
+      b.style.setProperty('--d', '5s');
+      b.addEventListener('animationend', () => { if (state.node === n && ctx.view() === 'sms') ctx.leave('sms'); });
+      w.querySelector('.beat')?.remove();
+      w.append(b);
+    };
+    wait();
+    w.onpointerdown = w.onwheel = wait;
   }
 
   function render() {

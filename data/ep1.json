@@ -127,7 +127,8 @@
     {
      "k": "ep1.chat1.c0",
      "to": "s",
-     "leave": true
+     "leave": true,
+     "linger": true
     }
    ],
    "phone": "doyun",
@@ -282,7 +283,8 @@
     {
      "k": "ep1.told.c0",
      "to": "call1",
-     "leave": true
+     "leave": true,
+     "linger": true
     }
    ],
    "time": "2026-11-14T16:14",
@@ -578,7 +580,8 @@
     {
      "k": "ep1.told.c0",
      "to": "bell",
-     "leave": true
+     "leave": true,
+     "linger": true
     }
    ],
    "time": "2026-11-14T16:28",
@@ -602,7 +605,8 @@
     {
      "k": "ep1.told.c0",
      "to": "bell",
-     "leave": true
+     "leave": true,
+     "linger": true
     }
    ],
    "time": "2026-11-14T16:28",
