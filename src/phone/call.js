@@ -124,12 +124,17 @@ export function createCallScreen(ctx) {
     offer(n.remoteEnd ? choices.filter(c => !c.tap) : choices, choiceItem);
   }
 
-  function render(n) {
+  function render(n, quiet) {
     header(n);
     box.innerHTML = '';
     onTap = onSpoken = null;
     if (n.app) { ctx.show(n.app.id); speak(n); return; }
-    if (game.waitsAtHome(n)) { ctx.show('home'); return; }
+    if (game.waitsAtHome(n)) {
+      // 폰을 보고 있었다면 그대로 둔다. 홈과 대화창만 새 알림·말을 다시 그린다.
+      if (!quiet || ctx.view() === 'game') ctx.show('home');
+      else if (['home', 'sms'].includes(ctx.view())) ctx.show(ctx.view());
+      return;
+    }
     if (ctx.view() !== 'game') ctx.show('game');
     if (n.type === 'fail') fail(n);
     else if (n.type === 'episodeEnd') episodeEnd(n);

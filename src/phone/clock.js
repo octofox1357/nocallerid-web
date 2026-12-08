@@ -19,3 +19,7 @@ export function createCallTimer(onSecond) {
     text: () => duration(t0 ? Date.now() - t0 : 0),
   };
 }
+
+// "10/12 03:05" 처럼 목록에 쓰는 짧은 날짜
+export const day = iso => { const d = new Date(iso); return `${d.getMonth() + 1}/${d.getDate()}`; };
+export const dayTime = iso => `${day(iso)} ${hm(iso)}`;

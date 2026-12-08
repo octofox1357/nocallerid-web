@@ -1,0 +1,363 @@
+{
+ "temp": {
+  "apps": [
+   "calls",
+   "sms",
+   "web",
+   "contacts",
+   "photos",
+   "memo",
+   "vmail",
+   "settings",
+   "homeeye"
+  ],
+  "contacts": [
+   "gom",
+   "mom",
+   "team"
+  ],
+  "vmail": [
+   {
+    "id": "vm_13",
+    "from": "ph.vm.unknown",
+    "at": "2026-10-29T03:12",
+    "k": "ph.vm_13",
+    "who": "x2"
+   },
+   {
+    "id": "vm_me",
+    "from": "contact.gom",
+    "at": "2026-10-21T23:40",
+    "k": "ph.vm_me",
+    "who": "me"
+   },
+   {
+    "id": "vm_2",
+    "from": "ph.vm.unknown",
+    "at": "2026-10-15T02:47",
+    "k": "ph.vm_2",
+    "who": "woman",
+    "v": "ep1_v2_1"
+   },
+   {
+    "id": "vm_1",
+    "from": "ph.vm.unknown",
+    "at": "2026-10-12T03:05",
+    "k": "ph.vm_1",
+    "who": "x1",
+    "v": "ep1_v1_1"
+   },
+   {
+    "id": "vm_mom",
+    "from": "contact.mom",
+    "at": "2026-10-06T20:11",
+    "k": "ph.vm_mom",
+    "who": "mom",
+    "v": "ep1_vmom_0"
+   }
+  ],
+  "photos": [
+   {
+    "id": "ph_cake",
+    "img": "cake",
+    "at": "2026-05-17T20:02",
+    "k": "ph.place.cake"
+   },
+   {
+    "id": "ph_umbrella",
+    "img": "umbrella",
+    "at": "2026-07-02T21:15",
+    "k": "ph.place.umbrella",
+    "deleted": true
+   },
+   {
+    "id": "ph_bridge",
+    "img": "bridge",
+    "at": "2026-06-13T15:30",
+    "k": "ph.place.bridge",
+    "deleted": true
+   },
+   {
+    "id": "ph_river",
+    "img": "river",
+    "at": "2026-04-18T18:50",
+    "k": "ph.place.river",
+    "deleted": true
+   },
+   {
+    "id": "ph_kiss",
+    "img": "kiss",
+    "at": "2026-02-14T22:10",
+    "k": "ph.place.kiss",
+    "deleted": true
+   },
+   {
+    "id": "ph_hotteok",
+    "img": "hotteok",
+    "at": "2026-01-10T19:05",
+    "k": "ph.place.hotteok",
+    "deleted": true
+   },
+   {
+    "id": "ph_gift",
+    "img": "gift",
+    "at": "2025-12-04T23:21",
+    "k": "ph.place.gift",
+    "deleted": true,
+    "note": "ph.note.gift"
+   }
+  ],
+  "web": [
+   {
+    "id": "web_block",
+    "at": "2026-10-03T21:40",
+    "k": "ph.web_block"
+   },
+   {
+    "id": "web_micro",
+    "at": "2026-10-03T21:33",
+    "k": "ph.web_micro"
+   },
+   {
+    "id": "web_track",
+    "at": "2026-10-03T21:20",
+    "k": "ph.web_track"
+   },
+   {
+    "id": "web_report",
+    "at": "2026-10-02T23:51",
+    "k": "ph.web_report"
+   },
+   {
+    "id": "web_battery",
+    "at": "2026-10-01T08:14",
+    "k": "ph.web_battery"
+   },
+   {
+    "id": "web_photos",
+    "at": "2026-09-30T22:06",
+    "k": "ph.web_photos"
+   },
+   {
+    "id": "web_seen",
+    "at": "2026-09-28T23:02",
+    "k": "ph.web_seen"
+   },
+   {
+    "id": "web_door",
+    "at": "2026-09-28T22:48",
+    "k": "ph.web_door"
+   },
+   {
+    "id": "web_police",
+    "at": "2026-09-28T22:30",
+    "k": "ph.web_police"
+   }
+  ],
+  "memo": [
+   {
+    "id": "memo_photos",
+    "at": "2026-10-02T01:10",
+    "k": "ph.memo_photos",
+    "body": "ph.memo_photos.body"
+   },
+   {
+    "id": "memo_shop",
+    "at": "2026-08-23T18:02",
+    "k": "ph.memo_shop",
+    "body": "ph.memo_shop.body"
+   },
+   {
+    "id": "memo_repair",
+    "at": "2026-04-03T14:20",
+    "k": "ph.memo_repair",
+    "body": "ph.memo_repair.body"
+   }
+  ],
+  "threads": [
+   {
+    "id": "gom",
+    "name": "contact.gom",
+    "unread": true,
+    "msgs": [
+     {
+      "id": "msg_gom_1",
+      "k": "ph.msg_gom_1",
+      "at": "2026-09-21T22:14",
+      "me": true
+     },
+     {
+      "id": "msg_gom_2",
+      "k": "ph.msg_gom_2",
+      "at": "2026-09-21T22:16"
+     },
+     {
+      "id": "msg_gom_3",
+      "k": "ph.msg_gom_3",
+      "at": "2026-10-04T22:20"
+     },
+     {
+      "id": "msg_gom_4",
+      "k": "ph.msg_gom_4",
+      "at": "2026-10-05T01:03"
+     },
+     {
+      "id": "msg_gom_5",
+      "k": "ph.msg_gom_5",
+      "at": "2026-10-20T04:11"
+     }
+    ]
+   },
+   {
+    "id": "mom",
+    "name": "contact.mom",
+    "unread": true,
+    "msgs": [
+     {
+      "id": "msg_mom_1",
+      "k": "ph.msg_mom_1",
+      "at": "2026-10-04T22:48"
+     },
+     {
+      "id": "msg_mom_2",
+      "k": "ph.msg_mom_2",
+      "at": "2026-10-12T09:30"
+     },
+     {
+      "id": "msg_mom_3",
+      "k": "ph.msg_mom_3",
+      "at": "2026-11-01T19:02"
+     }
+    ]
+   },
+   {
+    "id": "repair",
+    "name": "ph.num.repair",
+    "msgs": [
+     {
+      "id": "msg_repair_1",
+      "k": "ph.msg_repair_1",
+      "at": "2026-04-03T14:05"
+     },
+     {
+      "id": "msg_repair_2",
+      "k": "ph.msg_repair_2",
+      "at": "2026-04-21T12:40",
+      "me": true
+     },
+     {
+      "id": "msg_repair_3",
+      "k": "ph.msg_repair_3",
+      "at": "2026-04-21T12:41"
+     },
+     {
+      "id": "msg_repair_seen",
+      "k": "ph.msg_repair_seen",
+      "at": "2026-09-28T22:19"
+     },
+     {
+      "id": "msg_repair_off",
+      "k": "ph.msg_repair_off",
+      "at": "2026-10-03T23:02"
+     }
+    ]
+   },
+   {
+    "id": "team",
+    "name": "contact.team",
+    "msgs": [
+     {
+      "id": "msg_team_1",
+      "k": "ph.msg_team_1",
+      "at": "2026-10-05T10:12"
+     }
+    ]
+   },
+   {
+    "id": "parcel",
+    "name": "ph.num.parcel",
+    "msgs": [
+     {
+      "id": "msg_parcel_1",
+      "k": "ph.msg_parcel_1",
+      "at": "2026-10-02T15:44"
+     }
+    ]
+   },
+   {
+    "id": "stranger",
+    "name": "ring.blocked",
+    "msgs": []
+   }
+  ],
+  "calls": [
+   {
+    "id": "call_gom",
+    "contact": "gom",
+    "at": "2026-10-04T22:20",
+    "number": "010-0529-8813",
+    "head": "ph.call_gom",
+    "missed": true
+   },
+   {
+    "id": "call_mom",
+    "contact": "mom",
+    "at": "2026-10-12T09:28",
+    "number": "010-0231-5560",
+    "head": "ph.call_mom",
+    "missed": true
+   }
+  ]
+ },
+ "doyun": {
+  "apps": [
+   "calls",
+   "sms",
+   "contacts",
+   "settings"
+  ],
+  "contacts": [
+   "harin"
+  ],
+  "threads": [
+   {
+    "id": "d_harin",
+    "name": "contact.harin",
+    "msgs": [
+     {
+      "id": "d_1",
+      "k": "ph.d_1",
+      "at": "2026-07-09T23:10",
+      "me": true
+     },
+     {
+      "id": "d_2",
+      "k": "ph.d_2",
+      "at": "2026-07-09T23:11"
+     },
+     {
+      "id": "d_3",
+      "k": "ph.d_3",
+      "at": "2026-07-09T23:11"
+     },
+     {
+      "id": "d_4",
+      "k": "ph.d_4",
+      "at": "2026-09-30T01:40"
+     },
+     {
+      "id": "d_5",
+      "k": "ph.d_5",
+      "at": "2026-10-03T23:30"
+     },
+     {
+      "id": "d_sorry",
+      "k": "ph.d_sorry",
+      "at": "2026-10-04T22:12",
+      "after": "chat0"
+     }
+    ]
+   }
+  ]
+ }
+}

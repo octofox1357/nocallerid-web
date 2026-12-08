@@ -37,3 +37,22 @@ function attach(node) {
   node.addEventListener('click', e => { if (s.moved) { s.moved = false; e.stopImmediatePropagation(); } }, true);
   return s;
 }
+
+// 길게 누르기. 타이머 없이 CSS 애니메이션(.holding)이 끝나는 것을 시간으로 쓴다. 오른쪽 클릭도 같다.
+export function longpress(node, onHold) {
+  let start = null, fired = false;
+  const cancel = () => { start = null; node.classList.remove('holding'); };
+  const fire = () => { if (fired) return; cancel(); fired = true; onHold(); };
+  node.classList.add('holdable');
+  node.addEventListener('pointerdown', e => {
+    fired = false;
+    start = { x: e.clientX, y: e.clientY };
+    node.classList.add('holding');
+  });
+  node.addEventListener('pointermove', e => { if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 10) cancel(); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(type => node.addEventListener(type, cancel));
+  node.addEventListener('animationend', e => { if (e.target === node && e.animationName === 'hold' && start) fire(); });
+  node.addEventListener('contextmenu', e => { e.preventDefault(); fire(); });
+  // 길게 눌렀다 떼는 것은 누르기로 치지 않는다
+  node.addEventListener('click', e => { if (fired) { fired = false; e.stopImmediatePropagation(); } }, true);
+}

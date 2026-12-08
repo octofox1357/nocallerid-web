@@ -15,6 +15,7 @@ export function setupLock(game, n, onUnlock) {
   const u = unread(game), cards = [];
   if (u.missed) cards.push(card('calls', t('lock.missed', { n: u.missed }), ''));
   if (u.vmail) cards.push(card('vmail', t('lock.vmail', { n: u.vmail }), ''));
+  if (u.sms) cards.push(card('sms', t('lock.sms', { n: u.sms }), ''));
   $('ln').replaceChildren(...cards);
   $('lq').replaceChildren(icon('calls'), icon('camera'));
   $('rans').replaceChildren(icon('calls'));

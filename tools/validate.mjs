@@ -8,11 +8,37 @@ let errors = 0, warns = 0;
 const err = m => { errors++; console.log('ERROR', m); };
 const warn = m => { warns++; console.log('warn ', m); };
 const BANNED = /\((정답|실패|기본)|정답|오답|함정|실패하는|\[기본/;   // 선택지에 쓰면 안 되는 표시
-const KINDS = new Set(['caption', 'sound', 'narr', 'say', 'screen']);
+const KINDS = new Set(['caption', 'sound', 'narr', 'say']);
 const VOICE_PREFIX = /^[^"“.]{0,12}목소리\s*[:：]/;                    // 말을 지문으로 적은 모양
 
+const APP_IDS = new Set(['vmail', 'calls', 'contacts', 'sms', 'settings', 'photos', 'web', 'memo', 'homeeye']);
+// ───── 폰 데이터 ─────
+const phones = readJSON('data/phone.json');
+const items = {}, threadIds = new Set(), phoneKeys = new Set();
+const pneed = k => { phoneKeys.add(k); if (dict[k] === undefined) err(`phone 문구 키 없음: ${k}`); };
+const addItem = (id, app) => { if (items[id]) err(`phone 항목 ID 중복: ${id}`); items[id] = app; };
+for (const [name, p] of Object.entries(phones)) {
+  p.apps.forEach(a => { if (!APP_IDS.has(a)) err(`phone.${name} 없는 앱: ${a}`); });
+  p.contacts.forEach(c => pneed('contact.' + c));
+  (p.vmail || []).forEach(m => {
+    addItem(m.id, 'vmail'); pneed(m.k); pneed(m.from);
+    if (!dict['who.' + m.who]) err(`phone ${m.id} 화자 이름 없음: ${m.who}`);
+    if (m.who === 'me' && m.v) err(`phone ${m.id} '나'(도윤)의 대사에는 음성을 넣지 않는다`);
+  });
+  (p.photos || []).forEach(x => {
+    addItem(x.id, 'photos'); pneed(x.k); if (x.note) pneed(x.note);
+    if (!fs.existsSync(path.join(root, 'assets/img/photos', x.img + '.jpg'))) err(`phone ${x.id} 사진 파일 없음: ${x.img}`);
+  });
+  (p.web || []).forEach(x => { addItem(x.id, 'web'); pneed(x.k); });
+  (p.memo || []).forEach(x => { addItem(x.id, 'memo'); pneed(x.k); pneed(x.body); });
+  (p.calls || []).forEach(x => { addItem(x.id, 'calls'); pneed(x.head); pneed('contact.' + x.contact); });
+  (p.threads || []).forEach(th => {
+    addItem(th.id, 'sms'); threadIds.add(th.id); pneed(th.name);
+    th.msgs.forEach(m => { addItem(m.id, 'sms'); pneed(m.k); });
+  });
+}
+
 const owner = {};
-const APP_IDS = new Set(['vmail', 'calls', 'settings', 'photos', 'web', 'homeeye']);
 for (const f of eps) {
   const d = loadEp(f.replace('.json', ''));
   const N = d.nodes;
@@ -26,7 +52,7 @@ for (const f of eps) {
     const id = q.shift(); if (reach.has(id)) continue; reach.add(id);
     const n = N[id]; if (!n) { err(`${d.id} 없는 장면 참조: ${id}`); continue; }
     (n.choices || []).forEach(c => q.push(c.to));
-    if (n.back) q.push(n.back);
+    [n.back, n.to, n.ask?.to].filter(Boolean).forEach(x => q.push(x));
   }
   Object.keys(N).forEach(id => { if (!reach.has(id)) warn(`${d.id} 도달 불가 장면: ${id}`); });
   // 장면별 검사
@@ -36,12 +62,28 @@ for (const f of eps) {
     (n.choices || []).forEach(c => { need(c.k); if (BANNED.test(dict[c.k] || '')) err(`${d.id}.${id} 선택지에 정답·실패 암시 문구: ${dict[c.k]}`); });
     if (n.type === 'fail') { need(n.how); need(n.why); if (!N[n.back]) err(`${d.id}.${id} 복귀 장면 없음`); }
     if (n.type === 'episodeEnd') { need(n.title); need(n.body); }
-    if (n.app) [...(n.app.rows || []), ...(n.app.sub || [])].filter(Boolean).forEach(need);
-    if (n.app && !APP_IDS.has(n.app.id)) err(`${d.id}.${id} 없는 앱: ${n.app.id}`);
-    [...(n.app?.grid || []), ...(n.app?.photo ? [n.app.photo] : [])].forEach(p => {
-      need(p.k);
-      if (!fs.existsSync(path.join(root, 'assets/img/photos', p.img + '.jpg'))) err(`${d.id}.${id} 사진 파일 없음: ${p.img}`);
-    });
+    const at = `${d.id}.${id}`;
+    if (n.app && !APP_IDS.has(n.app.id)) err(`${at} 없는 앱: ${n.app.id}`);
+    // 대화에 말이 쌓이는 곳, 조사 장면, 보내기
+    [n.app?.thread, n.notify?.thread, n.ask?.thread, ...(n.post || []).map(x => x.thread), ...(n.choices || []).map(c => c.reply)]
+      .filter(Boolean).forEach(th => { if (!threadIds.has(th)) err(`${at} 없는 대화: ${th}`); });
+    (n.post || []).forEach(x => need(x.k));
+    if (n.type === 'explore') {
+      if ((n.lines || []).length) err(`${at} 조사 장면에는 줄을 두지 않는다 (글은 폰 안에만)`);
+      if (!n.until && !n.ask && !(n.choices || []).some(c => c.reply || c.code)) err(`${at} 조사 장면에서 나갈 방법이 없다`);
+      if (n.until) {
+        const have = Object.values(items).filter(a => a === 'vmail').length;
+        if (!N[n.to] || n.until.vmail > have) err(`${at} until 을 채울 수 없다`);
+      }
+    }
+    if (n.ask) {
+      const a = n.ask;
+      const isItem = x => items[x] || (x.startsWith('rec_') && Object.values(N).some(m => 'rec_' + m.rec?.id === x));
+      [...a.accept, ...(a.no || []).flatMap(r => r.ids || [])].forEach(x => { if (!isItem(x)) err(`${at} 없는 항목: ${x}`); });
+      if (!a.accept.length || !N[a.to]) err(`${at} ask 에는 accept 와 to 가 필요하다`);
+      [a.yes, a.other, ...(a.no || []).map(r => r.k), ...(a.hints || [])].filter(Boolean).forEach(need);
+      if (!a.other) err(`${at} ask.other(그 밖의 답)가 필요하다`);
+    }
     if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(n.time || '') || !(n.batt >= 0 && n.batt <= 100)) err(`${d.id}.${id} time(YYYY-MM-DDTHH:MM)·batt(0~100) 필요`);
     (n.lines || []).map(l => l.sfx).filter(Boolean).forEach(s => { if (!fs.existsSync(path.join(root, 'assets/sfx', s + '.wav'))) err(`${d.id}.${id} 효과음 파일 없음: ${s}`); });
     if (n.peer) need(n.peer);
@@ -49,7 +91,6 @@ for (const f of eps) {
     (n.lines || []).forEach((l, i) => {
       const at = `${d.id}.${id} ${l.k}`;
       if (!KINDS.has(l.kind)) err(`${at} 없는 줄 종류: ${l.kind}`);
-      if (l.kind === 'screen' && !n.app) err(`${at} screen 은 앱 장면에서만`);
       if (l.kind === 'caption' && i !== 0) err(`${at} caption 은 장면의 첫 줄에만`);
       if (l.kind === 'say') { if (!dict['who.' + l.who]) err(`${at} say 에는 who 와 그 이름 문구가 필요하다`); }
       else if (VOICE_PREFIX.test(dict[l.k] || '')) err(`${at} 사람이 한 말은 say 로 적는다`);
@@ -71,12 +112,11 @@ for (const f of eps) {
     if (n.call && (n.app || n.ring)) err(`${d.id}.${id} 통화 장면은 app/ring 과 함께 쓸 수 없다`);
     (n.choices || []).forEach(c => {
       if (c.cont !== undefined) err(`${d.id}.${id} cont 는 쓰지 않는다 (버튼은 항상 문구를 보여 준다)`);
-      if (c.open && !APP_IDS.has(c.open)) err(`${d.id}.${id} 없는 앱: ${c.open}`);
+      if (c.open && c.open !== '*' && !APP_IDS.has(c.open)) err(`${d.id}.${id} 없는 앱: ${c.open}`);
       if (n.call && !N[c.to]?.call && !c.hangup) err(`${d.id}.${id} → ${c.to}: 통화가 끝나는 선택지에는 hangup 이 필요하다`);
     });
     if (n.ring) need(n.ring.name);
     (n.choices || []).forEach(c => { if (c.hangup) need(c.hangup.name); });
-    (n.contacts || []).forEach(c => need('contact.' + c));
     if (n.rec) {
       n.rec.lines.forEach(l => {
         need(l.k);
@@ -111,6 +151,7 @@ for (const f of eps) {
     }
   }
 }
+Object.keys(readJSON('locales/ko/phone.json')).forEach(k => { if (!phoneKeys.has(k)) warn(`phone 안 쓰는 문구: ${k}`); });
 // 코드에 타이머·카운트다운 금지. setInterval 은 시계 표시와 벨 진동 반복에만 허용한다.
 const INTERVAL_OK = new Set(['src/phone/clock.js', 'src/audio/audio.js']);
 const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]);
@@ -121,9 +162,11 @@ for (const f of walk(path.join(root, 'src')).filter(x => x.endsWith('.js'))) {
 }
 // 음성 ID 목록 → docs/LINES.md 갱신
 const rows = [];
+const voiceRow = (v, who, k) => `| ${v} | ${dict['who.' + who]} | ${dict[k]} | ${fs.existsSync(path.join(root, 'assets/voice/ko', v + '.mp3')) ? '있음' : '없음'} |`;
+for (const p of Object.values(phones)) (p.vmail || []).filter(m => m.v).forEach(m => rows.push(voiceRow(m.v, m.who, m.k)));
 for (const f of eps) {
   const d = loadEp(f.replace('.json', ''));
-  for (const [id, n] of Object.entries(d.nodes)) (n.lines || []).forEach(l => { if (l.kind === 'say' && l.v) rows.push(`| ${l.v} | ${dict['who.' + l.who]} | ${dict[l.k]} | ${fs.existsSync(path.join(root, 'assets/voice/ko', l.v + '.mp3')) ? '있음' : '없음'} |`); });
+  for (const n of Object.values(d.nodes)) (n.lines || []).forEach(l => { if (l.kind === 'say' && l.v) rows.push(voiceRow(l.v, l.who, l.k)); });
 }
 fs.writeFileSync(path.join(root, 'docs/LINES.md'), `# 음성 대사 목록 (${rows.length}줄)\n\n| ID | 화자 | 대사 | mp3 |\n|---|---|---|---|\n${rows.join('\n')}\n`);
 const dir = readJSON('data/voice_direction.json');

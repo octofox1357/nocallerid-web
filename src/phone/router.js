@@ -10,6 +10,8 @@ export function createRouter(sceneView, leave) {
   const show = id => {
     current = id;
     if (id !== 'game') stopVoice();
+    $('sheet').classList.remove('on');
+    if (id !== 'game' && id !== 'home') $('banner').replaceChildren();   // 앱을 열면 알림은 걷는다
     Object.keys(views).forEach(x => $(x).classList.toggle('on', x === id));
     views[id].render?.();
   };

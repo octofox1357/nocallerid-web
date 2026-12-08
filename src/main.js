@@ -4,14 +4,16 @@ import * as store from './engine/store.js';
 import { mountUI } from './phone/ui.js';
 
 const EPS = ['ep1'];
-const [, ...eps] = await Promise.all([
-  loadLocale('ko', ['ui', 'names', ...EPS]),
-  ...EPS.map(e => fetch(`data/${e}.json`).then(r => r.json())),
+const json = path => fetch(path).then(r => r.json());
+const [, phones, ...eps] = await Promise.all([
+  loadLocale('ko', ['ui', 'names', 'phone', ...EPS]),
+  json('data/phone.json'),
+  ...EPS.map(e => json(`data/${e}.json`)),
 ]);
 applyStatic();
 const episodes = Object.fromEntries(eps.map(e => [e.id, e]));
 const saved = store.load();
-const game = new Game(episodes, saved && episodes[saved.ep]?.nodes[saved.node] ? saved : null);
+const game = new Game(episodes, phones, saved && episodes[saved.ep]?.nodes[saved.node] ? saved : null);
 window.__game = game; // 검증·디버그용
 mountUI(game, store);
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});

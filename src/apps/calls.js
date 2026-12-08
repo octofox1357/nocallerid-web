@@ -4,7 +4,7 @@ import { icon } from '../phone/icons.js';
 import { avatar } from '../phone/avatar.js';
 import { t } from '../i18n/i18n.js';
 import { hm, dateLabel } from '../phone/clock.js';
-import { sceneFor, sceneLines, sceneChoices } from './scene.js';
+import { sendable, callName } from '../phone/share.js';
 
 // 전화·연락처 화면 아래의 탭
 export function phoneTabs(ctx, current) {
@@ -21,19 +21,22 @@ export function phoneTabs(ctx, current) {
 
 export function callsApp(ctx) {
   const { game, state } = ctx;
-  const peerName = rec => t(rec.contact ? 'contact.' + rec.contact : 'calls.peer');
   const close = () => { state.openCall = null; render(); };
+  // 원래 있던 기록 + 이번에 한 통화(녹취). 최근 것이 위.
+  const all = () => [
+    ...game.list('calls'),
+    ...(game.phone === 'temp' ? Object.keys(game.recs).map(id => ({ id: 'rec_' + id, ...game.recs[id] })) : []),
+  ].sort((a, b) => b.at.localeCompare(a.at));
 
-  function entry(id) {
-    const rec = game.recs[id];
-    const d = el('div', 'rc row' + (rec.missed ? ' miss' : ''));
+  function entry(c) {
+    const d = el('button', 'rc row' + (c.missed ? ' miss' : ''));
     const text = el('span', 'grow');
     const sub = el('small');
-    sub.append(icon(rec.missed ? 'missed' : 'incoming', 'dir'), document.createTextNode(rec.head ? t(rec.head) : ''));
-    text.append(el('h4', '', peerName(rec)), sub);
-    d.append(avatar(peerName(rec)), text, el('time', '', hm(rec.time)));
-    d.onclick = () => { state.openCall = id; render(); };
-    return d;
+    sub.append(icon(c.missed ? 'missed' : 'incoming', 'dir'), document.createTextNode(c.number || (c.head ? t(c.head) : '')));
+    text.append(el('h4', '', callName(c)), sub);
+    d.append(avatar(callName(c)), text, el('time', '', hm(c.at)));
+    d.onclick = () => { state.openCall = c.id; render(); ctx.opened(c.id); };
+    return sendable(ctx, d, c.id);
   }
 
   function render() {
@@ -41,39 +44,35 @@ export function callsApp(ctx) {
     const w = $('callsBody');
     w.innerHTML = '';
     phoneTabs(ctx, 'calls');
-    if (state.openCall && game.recs[state.openCall]) { detail(w, game.recs[state.openCall]); return; }
+    const list = all(), open = list.find(c => c.id === state.openCall);
+    if (open) { detail(w, open); return; }
     state.openCall = null;
-    const scene = sceneFor(ctx, 'calls');
-    if (scene) sceneLines(w, scene);
-    else w.append(el('p', 'hint', t('calls.hint')));
-    const ids = Object.keys(game.recs).reverse();
-    if (!ids.length) w.append(el('p', 'hint', t('calls.empty')));
-    let day = '';
-    ids.forEach(id => {
-      const label = dateLabel(game.recs[id].time);
-      if (label !== day) { day = label; w.append(el('p', 'sgroup-t', day)); }
-      w.append(entry(id));
+    if (!list.length) w.append(el('p', 'hint', t('calls.empty')));
+    let date = '';
+    list.forEach(c => {
+      const label = dateLabel(c.at);
+      if (label !== date) { date = label; w.append(el('p', 'sgroup-t', date)); }
+      w.append(entry(c));
     });
-    if (scene) sceneChoices(ctx, w, scene);
   }
-  function detail(w, rec) {
+  function detail(w, c) {
     const back = el('button', 'back', t('calls.back'));
     back.onclick = close;
     const head = el('div', 'who-head');
-    head.append(avatar(peerName(rec), 'big'), el('h4', '', peerName(rec)),
-      el('p', 'hint', `${dateLabel(rec.time)} ${hm(rec.time)}`), el('p', 'hint', rec.head ? t(rec.head) : ''));
-    w.append(back, head);
-    rec.lines.forEach(({ k, who }) => {
+    head.append(avatar(callName(c), 'big'), el('h4', '', callName(c)), el('p', 'number', c.number || ''),
+      el('p', 'hint', `${dateLabel(c.at)} ${hm(c.at)}`), el('p', 'hint', c.head ? t(c.head) : ''));
+    w.append(back, sendable(ctx, head, c.id));
+    (c.lines || []).forEach(({ k, who }) => {
       const e = el('span', 'rl');
       if (who) {
         if (who === 'me') e.classList.add('me');
-        e.append(el('b', '', who === 'me' ? t('calls.me') : peerName(rec)), document.createTextNode(t(k)));
+        e.append(el('b', '', who === 'me' ? t('calls.me') : callName(c)), document.createTextNode(t(k)));
       } else { e.classList.add('nv'); e.textContent = t(k); }
       w.append(e);
     });
-    if (rec.contact) {
-      const memo = el('button', 'mb', `${t('calls.memo')} ${peerName(rec)}`);
-      memo.onclick = () => { state.openContact = rec.contact; ctx.show('contacts'); };
+    if (c.contact) {
+      const memo = el('button', 'mb', `${t('calls.memo')} ${callName(c)}`);
+      memo.onclick = () => { state.openContact = c.contact; ctx.show('contacts'); };
       w.append(memo);
     }
   }

@@ -5,23 +5,12 @@ import { hm, dateLabel } from '../phone/clock.js';
 import { icon } from '../phone/icons.js';
 import { unread } from '../phone/notify.js';
 
-const APPS = {
-  doyun: [
-    { id: 'calls', c: '#188038', dock: 1 },
-    { id: 'contacts', c: '#1a73e8', dock: 1 },
-    { id: 'settings', c: '#5f6368', dock: 1 },
-  ],
-  temp: [
-    { id: 'calls', c: '#188038', dock: 1 },
-    { id: 'sms', c: '#1a73e8', stub: 1, dock: 1 },
-    { id: 'web', c: '#e37400', stub: 1, dock: 1 },
-    { id: 'contacts', c: '#1a73e8', dock: 1 },
-    { id: 'photos', c: '#d93025', stub: 1 },
-    { id: 'maps', c: '#188038', stub: 1 },
-    { id: 'vmail', c: '#8e24aa' },
-    { id: 'settings', c: '#5f6368' },
-    { id: 'homeeye', c: '#5f6368', after: 'web' },   // 인터넷 기록을 본 뒤에 눈에 띈다
-  ],
+// 어떤 앱이 깔려 있는지는 data/phone.json, 색과 자리는 여기.
+const LOOK = {
+  calls: { c: '#188038', dock: 1 }, sms: { c: '#1a73e8', dock: 1 }, web: { c: '#e37400', dock: 1 },
+  contacts: { c: '#1a73e8', dock: 1 }, photos: { c: '#d93025' }, memo: { c: '#f9ab00' },
+  vmail: { c: '#8e24aa' }, settings: { c: '#5f6368' },
+  homeeye: { c: '#5f6368', after: 'boot' },   // 집에서 다시 켰을 때 눈에 띈다
 };
 
 export function homeApp(ctx) {
@@ -30,8 +19,7 @@ export function homeApp(ctx) {
   function open(a) {
     const next = game.openApp(a.id);
     if (next) { ctx.show('game'); ctx.go(next); return; }
-    if (state.node?.app?.id === a.id) { ctx.show(a.id); return; }
-    if (a.stub || a.id === 'vmail' || a.id === 'homeeye') { state.stubApp = a.id; ctx.show('stub'); return; }
+    state.thread = state.memo = state.album = state.openCall = null;
     ctx.show(a.id);
   }
   function appButton(a) {
@@ -40,7 +28,7 @@ export function homeApp(ctx) {
     ic.style.background = a.c;
     b.append(ic, el('span', '', t('app.' + a.id)));
     const u = unread(game);
-    const badge = a.id === 'calls' ? u.missed : a.id === 'vmail' ? u.vmail : 0;
+    const badge = { calls: u.missed, vmail: u.vmail, sms: u.sms }[a.id];
     if (badge) b.append(el('span', 'badge', badge));
     const targets = state.node ? game.openTargets(state.node) : [];
     if (targets.length === 1 && targets[0] === a.id) b.classList.add('hot');
@@ -55,10 +43,10 @@ export function homeApp(ctx) {
     const chip = $('ongoing');
     chip.textContent = t('home.ongoing');
     chip.onclick = () => ctx.show(ctx.sceneView());
-    chip.style.display = ctx.sceneView() === 'home' ? 'none' : '';   // 돌아갈 장면 화면이 없다
+    chip.style.display = ctx.sceneView() === 'game' ? '' : 'none';   // 이야기 화면에서 벗어났을 때만
     $('grid').innerHTML = '';
     $('dock').innerHTML = '';
-    const list = (APPS[game.phone] || APPS.temp).filter(a => !a.after || game.s.seen[a.after]);
+    const list = game.list('apps').map(id => ({ id, ...LOOK[id] })).filter(a => !a.after || game.s.seen[a.after]);
     list.forEach(a => $(a.dock ? 'dock' : 'grid').append(appButton(a)));
   }
   return { render };

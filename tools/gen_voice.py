@@ -28,6 +28,9 @@ def main():
             for n in d["nodes"].values():
                 for l in n.get("lines", []):
                     if l.get("v"): lines[l["v"]] = l
+    for phone in json.load(open(f"{web}/data/phone.json")).values():    # 음성사서함은 폰 데이터에 있다
+        for m in phone.get("vmail", []):
+            if m.get("v"): lines[m["v"]] = m
     os.makedirs(out, exist_ok=True)
     ok = fail = chars = 0
     for vid, l in lines.items():

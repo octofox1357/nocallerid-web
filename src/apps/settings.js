@@ -2,7 +2,6 @@
 import { $, el } from '../phone/dom.js';
 import { icon } from '../phone/icons.js';
 import { t } from '../i18n/i18n.js';
-import { sceneFor, sceneLines, sceneChoices, pick } from './scene.js';
 import { soundOn, setSound } from '../audio/sfx.js';
 
 const ICONS = { wifi: 'wifi', air: 'plane', data: 'data', loc: 'pin' };
@@ -33,9 +32,7 @@ export function settingsApp(ctx) {
     w.innerHTML = '';
     const n = state.node;
     if (!n) return;
-    const scene = sceneFor(ctx, 'settings');
-    if (scene) sceneLines(w, scene);
-    const choices = scene ? game.visibleChoices(scene) : [];
+    const choices = n.app?.id === 'settings' ? game.visibleChoices(n) : [];
     const toggle = key => {
       const done = isDone(n, key);
       const on = key === 'air' ? done : !done;
@@ -44,7 +41,7 @@ export function settingsApp(ctx) {
       if (on) r.classList.add('on');
       r.append(el('i'));
       const c = choices.find(x => x.toggle === key);
-      if (c) r.onclick = pick(ctx, c);
+      if (c) r.onclick = () => ctx.go(game.choose(c.i));
       else r.disabled = true;
       return r;
     };
@@ -63,7 +60,6 @@ export function settingsApp(ctx) {
       ...group('set.group.sound', sound),
       ...group('set.group.phone', about),
     );
-    if (scene) sceneChoices(ctx, w, scene);
     w.append(el('p', 'hint', t('settings.hint')), restart);
   }
   return { render };

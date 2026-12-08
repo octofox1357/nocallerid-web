@@ -1,13 +1,18 @@
-// 장면 그래프 엔진 (DOM 없음). 시간제한·타이머 기능은 의도적으로 없다.
+// 장면 그래프 + 폰 내용 엔진 (DOM 없음). 시간제한·타이머 기능은 의도적으로 없다.
+const LISTS = ['vmail', 'photos', 'web', 'memo', 'calls'];
+
 export class Game {
-  constructor(episodes, saved, startEp = 'ep1') {
+  constructor(episodes, phones, saved, startEp = 'ep1') {
     this.eps = episodes;                 // { ep1: {start, nodes}, ... }
+    this.phones = phones;                // { temp: {...}, doyun: {...} } 폰에 늘 들어 있는 것
     this.startEp = startEp;
     this.s = saved || this.fresh();
     this.phone = 'temp';                 // 지금 손에 든 폰. 저장하지 않는다.
+    this.index = indexItems(phones);
   }
   fresh() {
-    return { ep: this.startEp, node: null, flags: {}, notes: {}, seen: {} };
+    // opened: 열어 본 항목 → 앱, log: 대화별 새로 생긴 말, read: 대화별 읽은 수, misses: 장면별 틀린 보내기
+    return { ep: this.startEp, node: null, flags: {}, notes: {}, seen: {}, opened: {}, log: {}, read: {}, misses: {} };
   }
   reset() { this.s = this.fresh(); }
   node(id = this.s.node) { return this.eps[this.s.ep].nodes[id]; }
@@ -15,6 +20,7 @@ export class Game {
   enter(id) {
     const n = this.node(id);
     if (!n) throw new Error('no node ' + id);
+    if (!this.s.seen[id]) (n.post || []).forEach(p => this.say(p.thread, { k: p.k }, n.time));
     this.s.node = id;
     this.s.seen[id] = true;
     return n;
@@ -33,9 +39,11 @@ export class Game {
   goBack() { return this.enter(this.node().back); }   // 실패 디브리프 → 이전 장면
   note(cid, text) { this.s.notes[cid] = text; }
 
-  // 홈에서 앱을 눌렀을 때, 그 앱을 여는 선택지(open)가 있으면 고른다. 없으면 null.
+  // 홈에서 앱을 눌렀을 때, 그 앱을 여는 선택지(open)가 있으면 고른다. '*' 는 그 밖의 모든 앱. 없으면 null.
   openApp(appId) {
-    const c = this.s.node && this.visibleChoices().find(x => x.open === appId);
+    if (!this.s.node) return null;
+    const cs = this.visibleChoices();
+    const c = cs.find(x => x.open === appId) || cs.find(x => x.open === '*');
     return c ? this.choose(c.i) : null;
   }
   // 장면의 앱에서 홈·뒤로로 나갈 때, 나가기 선택지(leave)가 있으면 고른다.
@@ -44,40 +52,123 @@ export class Game {
     return c ? this.choose(c.i) : null;
   }
   // 장면이 기다리는 앱들.
-  openTargets(n) { return [...new Set(this.visibleChoices(n).filter(c => c.open).map(c => c.open))]; }
-  // 지문 없이 앱만 기다리는 장면은 이야기 화면 없이 홈 화면에서 진행한다.
+  openTargets(n) { return [...new Set(this.visibleChoices(n).filter(c => c.open && c.open !== '*').map(c => c.open))]; }
+  // 조사 장면(explore)과 앱만 기다리는 장면은 이야기 화면 없이 폰에서 진행한다.
   waitsAtHome(n) {
-    return !!n && !n.app && !n.call && !n.ring && !(n.lines || []).length && this.openTargets(n).length > 0;
+    return !!n && !n.app && !n.call && !n.ring && (n.type === 'explore' || (!(n.lines || []).length && this.openTargets(n).length > 0));
   }
   // 장면에서 보여 줄 폰. 폰을 쓰지 않는 이야기 장면은 직전 폰을 그대로 둔다.
   phoneOf(n) {
-    const usesPhone = n.call || n.app || n.ring || (n.choices || []).some(c => c.open);
+    const usesPhone = n.call || n.app || n.ring || n.type === 'explore' || (n.choices || []).some(c => c.open);
     if (n.phone || usesPhone) this.phone = n.phone || 'temp';
     return this.phone;
   }
   // 장면에서 차례로 낼 소리: 줄에 sfx 가 있으면 그 자리에서 효과음, v 가 있으면 음성.
   cues(n) { return (n.lines || []).flatMap(l => [...(l.sfx ? [{ sfx: l.sfx }] : []), ...(l.v ? [l.v] : [])]); }
 
-  // 통화 녹취와 연락처는 저장하지 않고, 방문한 장면(seen: 첫 방문 순서)에서 계산한다.
+  // ───── 폰 내용 ─────
+  list(app) { return this.phones[this.phone]?.[app] || []; }
+  item(id) {
+    if (id.startsWith('rec_')) {
+      const rec = this.recs[id.slice(4)];
+      return rec ? { id, app: 'calls', ...rec } : null;
+    }
+    return this.index[id] || null;
+  }
+  // 대화: 원래 있던 말 + 진행하며 생긴 말. 말이 하나도 없는 대화는 목록에 없다.
+  threads() {
+    return this.list('threads').map(th => this.thread(th.id)).filter(th => th.msgs.length)
+      .sort((a, b) => b.msgs.at(-1).at.localeCompare(a.msgs.at(-1).at));
+  }
+  thread(id) {
+    const def = this.list('threads').find(th => th.id === id);
+    if (!def) return null;
+    const stored = def.msgs.filter(m => !m.after || this.s.seen[m.after]);
+    return { ...def, msgs: [...stored, ...(this.s.log[id] || [])] };
+  }
+  say(thread, msg, at) { (this.s.log[thread] ||= []).push({ ...msg, at }); }
+  unreadIn(th) {
+    // 읽은 적 없는 대화: unread 면 전부, 아니면 진행하며 새로 온 것만
+    const old = this.list('threads').find(x => x.id === th.id).msgs.filter(m => !m.after).length;
+    return th.msgs.slice(this.s.read[th.id] ?? (th.unread ? 0 : old)).filter(m => !m.me).length;
+  }
+  markRead(id) { this.s.read[id] = this.thread(id).msgs.length; }
+
+  // 항목을 열어 봤다. 조사 장면의 조건이 차면 다음 장면으로 넘어가 그 장면을 돌려준다.
+  open(id) {
+    const it = this.item(id);
+    if (it && this.phone === 'temp') this.s.opened[id] = it.app;
+    const n = this.s.node && this.node();
+    return n?.until && this.enough(n.until) ? this.enter(n.to) : null;
+  }
+  enough(until) {
+    const apps = Object.values(this.s.opened);
+    const vm = apps.filter(a => a === 'vmail').length;
+    return (vm >= until.vmail && apps.length - vm >= until.other) || apps.length >= until.any;   // any: 사서함을 건너뛰어도 막히지 않게
+  }
+
+  // ───── 보내기(추리) ─────
+  asking() { return this.phone === 'temp' && this.s.node ? this.node().ask || null : null; }
+  canSend(id) { const a = this.asking(); return !!a && this.item(id)?.thread !== a.thread; }
+  // 맞든 틀리든 조작은 같고 상대의 답만 다르다. 맞으면 다음 장면을 돌려준다.
+  send(id) {
+    const a = this.asking(), time = this.node().time;
+    this.say(a.thread, { item: id, me: true }, time);
+    if (a.accept.includes(id)) {
+      if (a.yes) this.say(a.thread, { k: a.yes }, time);
+      if (a.f) this.s.flags[a.f] = true;
+      return this.enter(a.to);
+    }
+    const app = this.item(id).app;
+    const no = (a.no || []).find(r => r.ids?.includes(id) || r.app === app);
+    this.say(a.thread, { k: no ? no.k : a.other }, time);
+    const miss = this.s.misses[this.s.node] = (this.s.misses[this.s.node] || 0) + 1;
+    const hint = a.hints?.[miss - 2];    // 두 번째로 틀린 때부터 점점 좁혀 준다
+    if (hint) this.say(a.thread, { k: hint }, time);
+    return null;
+  }
+  // 대화창의 답장 선택지.
+  reply(i) {
+    const n = this.node(), c = n.choices[i];
+    this.say(c.reply, { k: c.k, me: true }, n.time);
+    return this.choose(i);
+  }
+
+  // 통화 녹취는 저장하지 않고, 방문한 장면(seen: 첫 방문 순서)에서 계산한다.
   // 장면 ID 는 에피소드끼리 겹치지 않아야 한다 (validate.mjs 검사).
   get recs() { return this.derived().recs; }
-  get contacts() { return this.derived().contacts; }
+  get contacts() {
+    const ids = [...this.list('contacts'), ...(this.phone === 'temp' ? Object.keys(this.derived().contacts) : [])];
+    return Object.fromEntries(ids.map(c => [c, true]));
+  }
   derived() {
     const seen = this.s.seen, ids = Object.keys(seen);
     if (this.memo?.seen === seen && this.memo.size === ids.length) return this.memo;
     const recs = {}, contacts = {};
     for (const id of ids) {
       const n = Object.values(this.eps).find(e => e.nodes[id])?.nodes[id];
-      if (!n) continue;                  // 데이터에서 사라진 장면은 건너뛴다
-      (n.contacts || []).forEach(c => { contacts[c] = true; });
-      const r = n.rec;
+      const r = n?.rec;                  // 데이터에서 사라진 장면은 건너뛴다
       if (!r) continue;
-      const o = recs[r.id] ||= { lines: [], contact: null, head: null, missed: false, time: n.time };
+      const o = recs[r.id] ||= { lines: [], contact: null, head: null, number: null, missed: false, at: n.time };
       if (r.contact) { o.contact = r.contact; contacts[r.contact] = true; }
       if (r.head) o.head = r.head;
+      if (r.number) o.number = r.number;
       if (r.missed) o.missed = true;
       o.lines.push(...r.lines);
     }
     return this.memo = { seen, size: ids.length, recs, contacts };
   }
+}
+
+// 모든 항목을 id 로 찾을 수 있게: 목록 항목, 대화, 대화 속 문자.
+function indexItems(phones) {
+  const index = {};
+  for (const data of Object.values(phones)) {
+    LISTS.forEach(app => (data[app] || []).forEach(x => { index[x.id] = { ...x, app }; }));
+    (data.threads || []).forEach(th => {
+      index[th.id] = { id: th.id, app: 'sms' };
+      th.msgs.forEach(m => { index[m.id] = { ...m, app: 'sms', thread: th.id }; });
+    });
+  }
+  return index;
 }

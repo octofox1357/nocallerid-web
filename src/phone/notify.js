@@ -4,13 +4,13 @@ import { icon } from './icons.js';
 import { t } from '../i18n/i18n.js';
 import { sfx, buzz } from '../audio/sfx.js';
 
-export const VOICEMAILS = 12;
-
 export function unread(game) {
   const onTemp = game.phone === 'temp';
+  const on = !!game.s.node;            // 시작하기 전 잠금 화면에는 아무것도 없다
   return {
-    missed: onTemp ? Object.values(game.recs).filter(r => r.missed).length : 0,
-    vmail: onTemp && game.s.seen.vm0 && !game.s.seen.vm ? VOICEMAILS : 0,
+    missed: on && onTemp ? Object.values(game.recs).filter(r => r.missed).length : 0,
+    vmail: on ? game.list('vmail').filter(m => !game.s.opened[m.id]).length : 0,
+    sms: on ? game.threads().reduce((sum, th) => sum + game.unreadIn(th), 0) : 0,
   };
 }
 
@@ -25,13 +25,13 @@ export function card(app, text, when) {
 }
 
 // 배너는 CSS 애니메이션이 끝나면 스스로 사라진다 (타이머 없음). stay 는 누를 때까지 남는다.
-export function showBanner(notify, onTap) {
+export function showBanner(notify, onTap, mayStay = true) {
   const box = $('banner');
   box.replaceChildren();
   if (!notify) return;
   const c = card(notify.app, t(notify.text), t('notify.now'));
   c.onclick = () => { c.remove(); onTap?.(); };
-  if (notify.stay) c.classList.add('stay');
+  if (notify.stay && mayStay) c.classList.add('stay');
   else c.addEventListener('animationend', () => c.remove());
   box.append(c);
   sfx('notification');

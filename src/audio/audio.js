@@ -17,7 +17,7 @@ export function playQueue(items, lang = 'ko', onDone) {
     if (effect && !soundOn()) { next(i + 1); return; }
     const a = new Audio(effect ? `assets/sfx/${effect}.wav` : `assets/voice/${lang}/${id}.mp3`);
     cur = a;
-    if (id) { a.dataset.id = id; a.ontimeupdate = () => tell(id, a, true); }
+    if (id) { a.dataset.id = id; a.ontimeupdate = () => { if (cur === a) tell(id, a, true); }; }
     a.onended = () => { if (id) tell(id, a, false); next(i + 1); };
     a.onerror = () => next(i + 1);
     a.play().catch(() => {});

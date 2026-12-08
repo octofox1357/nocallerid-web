@@ -1,47 +1,70 @@
-// 음성사서함: 대사 줄은 카드로. 음성이 있으면 재생 버튼·진행 막대·길이, 아래에 받아쓰기.
-import { el } from '../phone/dom.js';
+// 음성사서함: 메시지 카드. 재생(또는 글로 보기)을 누르면 받아쓰기가 펼쳐지고 들은 것으로 남는다.
+import { $, el } from '../phone/dom.js';
 import { icon } from '../phone/icons.js';
 import { t, lang } from '../i18n/i18n.js';
 import { playVoice, stop, watch } from '../audio/audio.js';
-import { sceneLine, sceneChoices } from './scene.js';
+import { dayTime } from '../phone/clock.js';
+import { sendable } from '../phone/share.js';
 
 const clock = s => (Number.isFinite(s) ? `0:${String(Math.round(s)).padStart(2, '0')}` : '–:––');
 
-function player(l) {
-  const card = el('div', 'vm');
-  // 음성이 없는 메시지(도윤 본인)는 받아쓰기만 보여 준다
-  if (!l.v) {
-    card.append(el('b', '', t('who.' + l.who)), el('p', '', t(l.k)));
-    return { card };
-  }
-  const button = el('button', 'vm-play');
-  const bar = el('i'), track = el('span', 'vm-track'), time = el('small', '', clock(NaN));
-  button.setAttribute('aria-label', t('vmail.play'));
-  button.append(icon('play'));
-  track.append(bar);
-  const head = el('div', 'vm-head');
-  head.append(button, track, time);
-  card.append(el('b', '', t('who.' + l.who)), head, el('p', '', t(l.k)));
-  const probe = new Audio(`assets/voice/${lang}/${l.v}.mp3`);
-  probe.preload = 'metadata';
-  probe.onloadedmetadata = () => { time.textContent = clock(probe.duration); };
-  const set = ({ at, length, playing }) => {
-    bar.style.width = playing && length ? `${(at / length) * 100}%` : '0';
-    button.replaceChildren(icon(playing ? 'pause' : 'play'));
-    card.classList.toggle('playing', playing);
-  };
-  button.onclick = () => (card.classList.contains('playing') ? stop() : playVoice(l.v, lang));
-  return { card, id: l.v, set };
-}
+export function vmailApp(ctx) {
+  const { game } = ctx;
 
-export function renderVmail(ctx, w, n) {
-  const players = [];
-  (n.lines || []).forEach(l => {
-    if (l.kind !== 'say') { w.append(sceneLine(l)); return; }
-    const p = player(l);
-    players.push(p);
-    w.append(p.card);
-  });
-  watch(state => players.find(p => p.id === state.id)?.set(state));
-  sceneChoices(ctx, w, n);
+  function card(m) {
+    const box = el('div', 'vm');
+    const heard = () => !!game.s.opened[m.id];
+    const text = el('p', '', t(m.k));
+    text.hidden = !heard();
+    const who = el('b', '', t(m.from));
+    who.append(el('small', '', dayTime(m.at)));
+    box.append(who);
+    if (!heard()) box.classList.add('new');
+    const reveal = () => {
+      text.hidden = false;
+      box.classList.remove('new');
+      ctx.opened(m.id);
+    };
+    sendable(ctx, box, m.id);
+
+    // 음성이 없는 메시지(도윤·숨소리)는 받아쓰기만 연다
+    if (!m.v) {
+      const read = el('button', 'mb', t('vmail.read'));
+      read.onclick = () => { read.remove(); reveal(); };
+      box.append(...(heard() ? [] : [read]), text);
+      return { box };
+    }
+    const button = el('button', 'vm-play');
+    button.setAttribute('aria-label', t('vmail.play'));
+    button.append(icon('play'));
+    const bar = el('i'), track = el('span', 'vm-track'), time = el('small', '', clock(NaN));
+    track.append(bar);
+    const head = el('div', 'vm-head');
+    head.append(button, track, time);
+    box.append(head, text);
+    const probe = new Audio(`assets/voice/${lang}/${m.v}.mp3`);
+    probe.preload = 'metadata';
+    probe.onloadedmetadata = () => { time.textContent = clock(probe.duration); };
+    const set = ({ at, length, playing }) => {
+      bar.style.width = playing && length ? `${(at / length) * 100}%` : '0';
+      button.replaceChildren(icon(playing ? 'pause' : 'play'));
+      box.classList.toggle('playing', playing);
+    };
+    button.onclick = () => {
+      if (box.classList.contains('playing')) { stop(); return; }
+      playVoice(m.v, lang);
+      reveal();
+    };
+    return { box, id: m.v, set };
+  }
+
+  return {
+    render() {
+      $('vmail').querySelector('.bar b').textContent = t('app.vmail');
+      const w = $('vmail').querySelector('.body');
+      const cards = game.list('vmail').map(card);
+      w.replaceChildren(...cards.map(c => c.box));
+      watch(state => cards.find(c => c.id === state.id)?.set?.(state));
+    },
+  };
 }

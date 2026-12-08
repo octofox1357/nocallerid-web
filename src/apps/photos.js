@@ -1,46 +1,60 @@
-// 사진 앱: 격자, 크게 보기, 사진 정보. 격자에는 날짜를 넣지 않는다(촬영일이 비밀번호 단서).
+// 사진 앱: 최근 항목과 최근 삭제된 항목. 날짜·장소는 크게 열어야 보인다(촬영일이 비밀번호 단서).
 import { $, el } from '../phone/dom.js';
 import { icon } from '../phone/icons.js';
 import { t } from '../i18n/i18n.js';
-import { sceneLines, sceneChoices, pick } from './scene.js';
+import { dateLabel, hm } from '../phone/clock.js';
+import { sendable, photoImg } from '../phone/share.js';
 
-const picture = (img, name) => {
-  const i = el('img');
-  i.src = `assets/img/photos/${img}.jpg`;
-  i.alt = name;
-  return i;
-};
+export function photosApp(ctx) {
+  const { game, state } = ctx;
+  const closeBox = () => $('photos').querySelector('.lightbox')?.remove();
 
-function lightbox(item) {
-  const box = el('div', 'lightbox');
-  box.append(picture(item.img, t(item.k)), el('p', '', t(item.k)), el('small', '', t('photos.close')));
-  box.onclick = () => box.remove();
-  $('photos').append(box);
-}
-
-export function renderPhotos(ctx, w, n) {
-  $('photos').querySelectorAll('.lightbox').forEach(e => e.remove());
-  const { photo, grid } = n.app;
-  if (photo) {
-    const big = el('button', 'photo-big');
-    big.append(picture(photo.img, t(photo.k)));
-    big.onclick = () => lightbox(photo);
-    w.append(big);
+  function lightbox(p) {
+    closeBox();
+    const box = el('div', 'lightbox');
+    const d = new Date(p.at);
+    box.append(photoImg(p), el('p', '', `${d.getFullYear()}. ${dateLabel(p.at)} ${hm(p.at)}`), el('p', '', t(p.k)));
+    if (p.note) box.append(el('p', 'memo', t(p.note)));
+    box.append(el('small', '', t('photos.close')));
+    box.onclick = closeBox;
+    sendable(ctx, box, p.id);
+    $('photos').append(box);
+    ctx.opened(p.id);
   }
-  sceneLines(w, n);
-  if (grid) {
-    const choices = ctx.game.visibleChoices(n);
+  function grid(list) {
     const g = el('div', 'grid3');
-    grid.forEach(item => {
-      const c = item.to && choices.find(x => x.to === item.to);
-      const b = el('button', c ? 'tile pickable' : 'tile');
-      b.append(picture(item.img, t(item.k)), el('span', '', t(item.k)));
-      b.onclick = c ? pick(ctx, c) : () => lightbox(item);
-      g.append(b);
+    list.forEach(p => {
+      const b = el('button', 'tile');
+      b.append(photoImg(p));
+      b.onclick = () => lightbox(p);
+      g.append(sendable(ctx, b, p.id));
     });
-    w.append(g);
+    return g;
   }
-  sceneChoices(ctx, w, n);
-  // "최근 삭제된 항목" 같은 폴더 행에는 휴지통 아이콘
-  if (!grid && !photo) w.querySelectorAll('.rc.row').forEach(r => r.prepend(icon('trash', 'lead')));
+  function render() {
+    closeBox();
+    $('photos').querySelector('.bar b').textContent = t('app.photos');
+    const w = $('photos').querySelector('.body');
+    const all = game.list('photos'), deleted = all.filter(p => p.deleted);
+    if (state.album === 'deleted') {
+      const back = el('button', 'back', t('photos.back'));
+      back.onclick = () => { state.album = null; render(); };
+      w.replaceChildren(back, el('p', 'hint', t('photos.expire')), grid(deleted));
+      return;
+    }
+    const row = el('button', 'rc row');
+    row.append(icon('trash', 'lead'), el('span', 'grow', t('photos.deleted')), el('small', '', deleted.length), icon('chevron', 'chev'));
+    row.onclick = () => { state.album = 'deleted'; render(); };
+    w.replaceChildren(el('p', 'sgroup-t', t('photos.recent')), grid(all.filter(p => !p.deleted)), row);
+  }
+  return {
+    render,
+    back() {
+      if ($('photos').querySelector('.lightbox')) { closeBox(); return true; }
+      if (!state.album) return false;
+      state.album = null;
+      render();
+      return true;
+    },
+  };
 }

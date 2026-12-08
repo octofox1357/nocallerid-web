@@ -10,7 +10,8 @@ export function contactsApp(ctx) {
   function card(id) {
     const d = el('div', 'ct');
     d.id = 'ct_' + id;
-    const calls = Object.values(game.recs).filter(r => r.contact === id && r.head).map(r => t(r.head)).join(' / ');
+    const calls = [...game.list('calls'), ...(game.phone === 'temp' ? Object.values(game.recs) : [])]
+      .filter(r => r.contact === id && r.head).map(r => t(r.head)).join(' / ');
     const h = el('h4');
     const text = el('span', 'grow');
     text.append(document.createTextNode(t('contact.' + id) + (game.s.notes[id] ? ' 📝' : '')), el('br'), el('small', '', calls || t('contacts.nocalls')));

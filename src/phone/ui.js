@@ -11,57 +11,95 @@ import { homeApp } from '../apps/home.js';
 import { callsApp } from '../apps/calls.js';
 import { contactsApp } from '../apps/contacts.js';
 import { settingsApp } from '../apps/settings.js';
-import { sceneApp, stubApp } from '../apps/appview.js';
+import { vmailApp } from '../apps/vmail.js';
+import { photosApp } from '../apps/photos.js';
+import { webApp } from '../apps/web.js';
+import { memoApp } from '../apps/memo.js';
+import { messagesApp } from '../apps/messages.js';
+import { homeEyeApp } from '../apps/homeeye.js';
+import { hideSheet } from './share.js';
 import { createCallPanel } from './callpanel.js';
 import { sfx, buzz } from '../audio/sfx.js';
 
 export function mountUI(game, store) {
   const sceneView = () => ctx.state.node?.app?.id || (game.waitsAtHome(ctx.state.node) ? 'home' : 'game');
-  const router = createRouter(sceneView, view => {
+  // 그 화면에서 나가는 것이 이야기 진행이면 처리하고 true
+  function leave(view) {
     if (view !== ctx.state.node?.app?.id) return false;
     const next = game.leaveApp();
     if (next) { router.show('game'); go(next); }
     return !!next;
-  });
+  }
+  const router = createRouter(sceneView, leave);
   // 모듈끼리는 ctx 로만 주고받는다. state 는 저장하지 않는 화면 상태.
   const ctx = {
     game, store,
-    state: { node: null, openCall: null, openContact: null, stubApp: 'sms' },
+    state: { node: null, openCall: null, openContact: null, thread: null, memo: null, album: null },
     show: router.show,
     view: router.current,
     sceneView,
+    leave,
     go,
     restart,
+    // 항목을 열어 봤다. 조사 조건이 차면 보던 화면을 둔 채 다음 장면(알림)이 온다.
+    opened(id) {
+      const next = game.open(id);
+      store.save(game.s);
+      if (next) go(next, { quiet: true });
+    },
+    reply(i) { go(game.reply(i), { quiet: true }); },
+    send(id) {
+      ctx.state.thread = game.asking().thread;
+      sfx('notification');
+      const next = game.send(id);
+      if (next) go(next);
+      else { store.save(game.s); router.show('sms'); }
+    },
   };
   const panel = createCallPanel(ctx);
   const call = createCallScreen(ctx);
-  const home = homeApp(ctx);
 
-  router.add('home', home);
+  router.add('home', homeApp(ctx));
   router.add('game');
-  ['vmail', 'photos', 'web', 'homeeye'].forEach(id => router.add(id, sceneApp(ctx, id)));
+  router.add('vmail', vmailApp(ctx));
+  router.add('photos', photosApp(ctx));
+  router.add('web', webApp(ctx));
+  router.add('memo', memoApp(ctx));
+  router.add('sms', messagesApp(ctx));
+  router.add('homeeye', homeEyeApp(ctx));
   router.add('calls', callsApp(ctx));
   router.add('contacts', contactsApp(ctx));
   router.add('settings', settingsApp(ctx));
-  router.add('stub', stubApp(ctx));
 
-  function go(n) {
+  // 알림을 누르면 그 앱이 열린다. 이야기 화면에 있는 동안의 알림은 보기만 한다.
+  function openNotice(n) {
+    const next = game.openApp(n.notify.app);
+    if (next) { router.show('game'); go(next); return; }
+    if (sceneView() === 'game') return;
+    ctx.state.thread = n.notify.thread || null;
+    router.show(n.notify.app);
+  }
+
+  // quiet: 폰을 보고 있는 중에 이야기가 넘어간 것. 재생 중인 소리와 보던 화면을 건드리지 않는다.
+  function go(n, { quiet } = {}) {
     $('phone').dataset.phone = game.phoneOf(n);
-    stopVoice();
+    if (!quiet) stopVoice();
     stopRing();
+    hideSheet();
     if (!(n.call && ctx.state.node?.call)) call.clear();   // 통화만 이어서 쌓는다
-    ctx.state.openCall = null;
+    if (!quiet) ctx.state.openCall = null;
+    if (n.app?.thread) ctx.state.thread = n.app.thread;
     if (n.call && !ctx.state.node?.call) sfx('callConnect');
     hideRing();
     ctx.state.node = n;
     store.save(game.s);
     renderStatus(game, n);
-    // 알림을 누르면 그 앱이 열린다
-    showBanner(n.notify, () => { const next = game.openApp(n.notify.app); if (next) { router.show('game'); go(next); } });
     // 폰을 써야 하는 장면에서는 홈 버튼이 은은하게 깜박인다
     $('nh').classList.toggle('cue', game.visibleChoices(n).some(c => c.open || c.leave));
     panel.render(n);
-    call.render(n);
+    call.render(n, quiet);
+    // 화면을 바꾼 뒤에 띄운다. 앱을 보는 중이면 화면을 계속 가리지 않는다.
+    showBanner(n.notify, () => openNotice(n), ['home', 'game'].includes(router.current()));
   }
   function restart() {
     game.reset();
