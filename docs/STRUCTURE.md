@@ -40,7 +40,7 @@
 - 폰 화면이 보여 줄 수 있는 일(벨, 끊김, 거절, 연결 실패, 알림, 스위치 상태)은 지문으로 쓰지 않고 화면으로 보여 준다.
 - 버튼은 고를 것이 있거나 입으로 하는 말에만. 선택지 플래그: open(그 앱을 직접 누른다), leave(앱에서 나가면), linger(leave 와 함께: 대화창을 보고 있으면 5초 뒤 저절로), tap(이야기 화면을 누르면), auto(통화가 끝나면 자동). 장면의 remoteEnd 는 상대가 말을 마치면 끊는다.
 - 장면 줄 kind 는 아래 "줄 종류" 다섯 가지뿐이다. 선택지 {k,to,once?,need?,f?,open?,toggle?,code?,reply?,say?,hangup?}. 선택지에 정답·실패 암시 문구 금지(validate.mjs 가 검사).
-- 실패 연쇄: 2~3 단계 scene(선택지 2개, 둘 다 같은 다음 단계) → type=fail(how/why/back).
+- 실패 연쇄: 2~3 단계 scene(눌러 넘김, 수신 화면은 버튼 하나) → type=fail(how/why/back). 무엇을 골라도 같은 결과인 선택지는 어디에도 두지 않는다.
 - 통화 녹취: 장면의 rec {id, contact, head, lines[], missed}. lines[] 는 {k, who?}: who 는 me(나) 또는 peer(상대), 말이 아닌 줄은 생략. 녹취는 저장하지 않고 방문한 장면에서 계산하므로(연락처는 phone.json + rec.contact) 장면 ID 는 에피소드끼리 겹치면 안 된다.
 - 음성: assets/voice/ko/<v>.mp3. 감정 지시 data/voice_direction.json, 화자-보이스 data/voice_cast.json.
 - 시간제한 없음: 코드에 타이머 금지(validate.mjs 검사). setInterval 은 src/phone/clock.js(시계·통화 시간)와 src/audio/audio.js(벨 진동)만 예외.

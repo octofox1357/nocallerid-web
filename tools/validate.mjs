@@ -134,7 +134,7 @@ for (const f of eps) {
     }
   }
   Object.keys(readJSON(`locales/ko/${d.id}.json`)).forEach(k => { if (!used.has(k)) warn(`${d.id} 안 쓰는 문구: ${k}`); });
-  // 실패 연쇄: 실패 장면으로 가는 선택지는 2~3단계 뒤에 디브리프 + 각 단계 선택지 2개, 모두 다음 단계로
+  // 실패 연쇄: 실패 장면으로 가는 선택지는 2~3단계 뒤에 디브리프. 각 단계는 선택지 1개(고를 것이 없으면 버튼을 두지 않는다)
   const seenChain = new Set();
   for (const [id, n] of Object.entries(N)) {
     for (const c of n.choices || []) {
@@ -146,11 +146,10 @@ for (const f of eps) {
           seenChain.add(c.to);
           let steps = 1, cur = c.to, ok = true;
           while (true) {
-            const cn = N[cur]; if (!cn || cn.choices?.length !== 2) { ok = false; break; }
-            const nx = new Set(cn.choices.map(x => x.to)); if (nx.size !== 1) { ok = false; break; }
-            const nxt = [...nx][0]; if (N[nxt]?.type === 'fail') break; steps++; cur = nxt;
+            const cn = N[cur]; if (!cn || cn.choices?.length !== 1 || !(cn.choices[0].tap || cn.ring)) { ok = false; break; }
+            const nxt = cn.choices[0].to; if (N[nxt]?.type === 'fail') break; steps++; cur = nxt;
           }
-          if (!ok) err(`${d.id} 연쇄 ${c.to}: 단계마다 선택지 2개가 모두 같은 다음 단계로 가야 함`);
+          if (!ok) err(`${d.id} 연쇄 ${c.to}: 단계마다 눌러 넘기는 선택지 하나(수신 화면은 버튼 하나)만 둔다`);
           if (steps < 2 || steps > 3) err(`${d.id} 연쇄 ${c.to}: ${steps}단계 (2~3단계여야 함)`);
         }
       }

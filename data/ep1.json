@@ -303,29 +303,6 @@
     {
      "k": "ep1.call1.c0",
      "to": "p1"
-    },
-    {
-     "k": "ep1.call1.c1",
-     "to": "p0"
-    }
-   ],
-   "ring": {
-    "name": "ring.police",
-    "a": 0,
-    "d": 1,
-    "m": null
-   },
-   "time": "2026-11-14T16:20",
-   "batt": 14,
-   "charging": true
-  },
-  "p0": {
-   "type": "scene",
-   "lines": [],
-   "choices": [
-    {
-     "k": "ep1.p0.c0",
-     "to": "p1"
     }
    ],
    "ring": {
@@ -367,14 +344,6 @@
     {
      "k": "ep1.p1.c1",
      "to": "p2b"
-    },
-    {
-     "k": "ep1.p1.c2",
-     "to": "p2c",
-     "hangup": {
-      "name": "ring.police",
-      "dur": "0:23"
-     }
     }
    ],
    "rec": {
@@ -446,25 +415,6 @@
    "batt": 14,
    "charging": true,
    "peer": "ring.police"
-  },
-  "p2c": {
-   "type": "scene",
-   "lines": [],
-   "choices": [
-    {
-     "k": "ep1.p2c.c0",
-     "to": "p1"
-    }
-   ],
-   "ring": {
-    "name": "ring.police",
-    "a": 0,
-    "d": null,
-    "m": null
-   },
-   "time": "2026-11-14T16:20",
-   "batt": 14,
-   "charging": true
   },
   "p2": {
    "type": "scene",
@@ -743,11 +693,8 @@
    "choices": [
     {
      "k": "ep1.f1.c0",
-     "to": "f1_1"
-    },
-    {
-     "k": "ep1.f1.c1",
-     "to": "f1_1"
+     "to": "f1_1",
+     "tap": true
     }
    ],
    "time": "2026-11-14T16:45",
@@ -770,15 +717,8 @@
    "choices": [
     {
      "k": "ep1.f1_1.c0",
-     "to": "f1_2"
-    },
-    {
-     "k": "ep1.f1_1.c1",
      "to": "f1_2",
-     "hangup": {
-      "name": "ring.112",
-      "label": "hangup.nolink"
-     }
+     "tap": true
     }
    ],
    "time": "2026-11-14T16:45",
@@ -796,11 +736,8 @@
    "choices": [
     {
      "k": "ep1.f1_2.c0",
-     "to": "f1_f"
-    },
-    {
-     "k": "ep1.f1_2.c1",
-     "to": "f1_f"
+     "to": "f1_f",
+     "tap": true
     }
    ],
    "time": "2026-11-14T16:45",
@@ -827,11 +764,8 @@
    "choices": [
     {
      "k": "ep1.f2.c0",
-     "to": "f2_1"
-    },
-    {
-     "k": "ep1.f2.c1",
-     "to": "f2_1"
+     "to": "f2_1",
+     "tap": true
     }
    ],
    "time": "2026-11-14T16:45",
@@ -849,11 +783,8 @@
    "choices": [
     {
      "k": "ep1.f2_1.c0",
-     "to": "f2_f"
-    },
-    {
-     "k": "ep1.f2_1.c1",
-     "to": "f2_f"
+     "to": "f2_f",
+     "tap": true
     }
    ],
    "time": "2026-11-14T16:45",
@@ -978,15 +909,8 @@
      "hangup": {
       "name": "ring.stranger",
       "dur": "0:05"
-     }
-    },
-    {
-     "k": "ep1.f3.c1",
-     "to": "f3_1",
-     "hangup": {
-      "name": "ring.stranger",
-      "dur": "0:05"
-     }
+     },
+     "tap": true
     }
    ],
    "call": true,
@@ -1009,11 +933,8 @@
    "choices": [
     {
      "k": "ep1.f3_1.c0",
-     "to": "f3_f"
-    },
-    {
-     "k": "ep1.f3_1.c1",
-     "to": "f3_f"
+     "to": "f3_f",
+     "tap": true
     }
    ],
    "time": "2026-11-14T16:48",
@@ -1034,10 +955,6 @@
     {
      "k": "ep1.f4.c0",
      "to": "f4_1"
-    },
-    {
-     "k": "ep1.f4.c1",
-     "to": "f4_1"
     }
    ],
    "time": "2026-11-14T16:48",
@@ -1046,8 +963,7 @@
     "name": "ring.stranger",
     "a": null,
     "d": 0,
-    "m": 1,
-    "ml": "ep1.f4.c1"
+    "m": null
    }
   },
   "f4_1": {
@@ -1056,11 +972,8 @@
    "choices": [
     {
      "k": "ep1.f4_1.c0",
-     "to": "f4_f"
-    },
-    {
-     "k": "ep1.f4_1.c1",
-     "to": "f4_f"
+     "to": "f4_f",
+     "tap": true
     }
    ],
    "time": "2026-11-14T16:48",
@@ -1186,11 +1099,8 @@
    "choices": [
     {
      "k": "ep1.fset.c0",
-     "to": "fset_1"
-    },
-    {
-     "k": "ep1.fset.c1",
-     "to": "fset_1"
+     "to": "fset_1",
+     "tap": true
     }
    ],
    "time": "2026-11-14T17:30",
@@ -1207,11 +1117,8 @@
    "choices": [
     {
      "k": "ep1.fset_1.c0",
-     "to": "fset_f"
-    },
-    {
-     "k": "ep1.fset_1.c1",
-     "to": "fset_f"
+     "to": "fset_f",
+     "tap": true
     }
    ],
    "time": "2026-11-14T17:30",
@@ -1270,11 +1177,6 @@
      "k": "ep1.set3.c0",
      "to": "he",
      "toggle": "wifi"
-    },
-    {
-     "k": "ep1.set3.c1",
-     "to": "he",
-     "toggle": "data"
     }
    ],
    "app": {
