@@ -3,7 +3,8 @@ import { $ } from './dom.js';
 import { stop as stopVoice } from '../audio/audio.js';
 
 // sceneView: 지금 장면이 있는 화면 (통화·이야기 화면 또는 앱)
-export function createRouter(sceneView) {
+// leave(화면): 그 화면에서 나가는 것이 이야기 진행이면 처리하고 true.
+export function createRouter(sceneView, leave) {
   const views = {};                    // id → { render?, back? }. back 이 true 면 화면 안에서 처리한 것.
   let current = 'game';
   const show = id => {
@@ -12,9 +13,14 @@ export function createRouter(sceneView) {
     Object.keys(views).forEach(x => $(x).classList.toggle('on', x === id));
     views[id].render?.();
   };
-  $('nh').onclick = () => show('home');
+  const goHome = () => { if (!leave(current)) show('home'); };
+  $('nh').onclick = goHome;
   $('nr').onclick = () => show(sceneView());
-  $('nb').onclick = () => { if (!views[current].back?.()) show(current === 'home' ? sceneView() : 'home'); };
+  $('nb').onclick = () => {
+    if (views[current].back?.()) return;
+    if (current === 'home') show(sceneView());
+    else goHome();
+  };
   return {
     add: (id, view = {}) => { views[id] = view; },
     has: id => Object.hasOwn(views, id),

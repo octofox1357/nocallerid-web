@@ -17,7 +17,12 @@ import { sfx, buzz } from '../audio/sfx.js';
 
 export function mountUI(game, store) {
   const sceneView = () => ctx.state.node?.app?.id || 'game';
-  const router = createRouter(sceneView);
+  const router = createRouter(sceneView, view => {
+    if (view !== ctx.state.node?.app?.id) return false;
+    const next = game.leaveApp();
+    if (next) { router.show('game'); go(next); }
+    return !!next;
+  });
   // 모듈끼리는 ctx 로만 주고받는다. state 는 저장하지 않는 화면 상태.
   const ctx = {
     game, store,
@@ -51,7 +56,10 @@ export function mountUI(game, store) {
     ctx.state.node = n;
     store.save(game.s);
     renderStatus(game, n);
-    showBanner(n.notify);
+    // 알림을 누르면 그 앱이 열린다
+    showBanner(n.notify, () => { const next = game.openApp(n.notify.app); if (next) { router.show('game'); go(next); } });
+    // 폰을 써야 하는 장면에서는 홈 버튼이 은은하게 깜박인다
+    $('nh').classList.toggle('cue', game.visibleChoices(n).some(c => c.open || c.leave));
     panel.render(n);
     call.render(n);
   }

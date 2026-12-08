@@ -40,7 +40,6 @@
  "app.web": "인터넷",
  "app.maps": "지도",
  "app.vmail": "음성사서함",
- "hint.home": "홈 화면으로",
  "vmail.title": "음성사서함",
  "fmt.date": "{m}월 {d}일 ({w})",
  "call.hd": "HD Voice {t}",
@@ -53,7 +52,6 @@
  "nav.recents": "recents",
  "nav.home": "home",
  "nav.back": "back",
- "hint.app": "홈 화면에서 {app} 앱을 눌러 보자.",
  "app.homeeye": "HomeEye",
  "homeeye.wrong": "비밀번호가 틀렸습니다.",
  "setting.loc": "위치 서비스",
@@ -85,5 +83,13 @@
  "set.group.phone": "휴대전화",
  "set.sound": "효과음",
  "set.about": "휴대전화 정보",
- "call.keypad.close": "키패드 닫기"
+ "call.keypad.close": "키패드 닫기",
+ "notify.recorded": "통화 녹취가 저장되었습니다",
+ "hangup.declined": "거절함",
+ "hangup.nolink": "연결할 수 없음",
+ "ring.112": "112",
+ "vmail.next": "다음 메시지",
+ "vmail.list": "사서함 목록",
+ "photos.deleted": "최근 삭제된 항목",
+ "homeeye.hint": "비밀번호 힌트"
 }

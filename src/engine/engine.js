@@ -38,6 +38,11 @@ export class Game {
     const c = this.s.node && this.visibleChoices().find(x => x.open === appId);
     return c ? this.choose(c.i) : null;
   }
+  // 장면의 앱에서 홈·뒤로로 나갈 때, 나가기 선택지(leave)가 있으면 고른다.
+  leaveApp() {
+    const c = this.s.node && this.visibleChoices().find(x => x.leave);
+    return c ? this.choose(c.i) : null;
+  }
   // 장면이 기다리는 앱들.
   openTargets(n) { return [...new Set(this.visibleChoices(n).filter(c => c.open).map(c => c.open))]; }
   // 장면에서 보여 줄 폰. 폰을 쓰지 않는 이야기 장면은 직전 폰을 그대로 둔다.

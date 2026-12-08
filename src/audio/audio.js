@@ -6,11 +6,13 @@ let watcher = null;                      // 재생 상태를 화면(음성사서
 export const watch = fn => { watcher = fn; };
 const tell = (id, a, playing) => watcher?.({ id, at: a.currentTime, length: a.duration, playing });
 export function stop() { token++; if (cur) { cur.pause(); tell(cur.dataset.id, cur, false); cur = null; } }
-export function playQueue(items, lang = 'ko') {
+// onDone 은 끝까지 재생됐을 때만 부른다(중간에 멈추면 부르지 않는다).
+export function playQueue(items, lang = 'ko', onDone) {
   stop();
   const my = token;
   const next = i => {
-    if (my !== token || i >= items.length) return;
+    if (my !== token) return;
+    if (i >= items.length) { onDone?.(); return; }
     const effect = items[i].sfx, id = effect ? undefined : items[i];
     if (effect && !soundOn()) { next(i + 1); return; }
     const a = new Audio(effect ? `assets/sfx/${effect}.wav` : `assets/voice/${lang}/${id}.mp3`);

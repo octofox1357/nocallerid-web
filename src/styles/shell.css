@@ -111,7 +111,7 @@ body:has(#game.on:not(.pov)) #phone[data-phone] #nav{background:var(--call-nav)}
 
 /* 잠금 화면 */
 #lock{justify-content:flex-start;padding:90px 18px 0}
-#phone[data-phone=temp] #lock{background:linear-gradient(rgba(20,6,16,.55),rgba(20,6,16,.75)),url(../../assets/img/harin_selfie.jpg) center/cover no-repeat,#2a1722}
+#phone[data-phone=temp] #lock{background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.42)),url(../../assets/img/harin_selfie.jpg) center/cover no-repeat,#2a1722}
 #phone[data-phone=doyun] #lock{background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.65)),url(../../assets/img/couple_selfie.jpg) center/cover no-repeat,#0d1b2e}
 #ln{width:100%;margin-top:34px;display:flex;flex-direction:column;gap:8px}
 #lq{position:absolute;left:26px;right:26px;bottom:26px;display:flex;justify-content:space-between}
@@ -150,3 +150,14 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 /* 폰 화면에는 스크롤바가 늘 떠 있지 않다 */
 #phone,#phone *{scrollbar-width:none}
 #phone ::-webkit-scrollbar{display:none}
+
+/* 이야기 알림은 읽을 때까지 남는다 */
+#banner .ncard.stay{animation:bannerin .4s ease}
+@keyframes bannerin{from{transform:translateY(-140%);opacity:0}}
+/* 폰을 직접 써야 하는 순간 */
+#nh.cue{animation:cue 1.4s ease-in-out infinite;color:var(--ac)}
+#phone:has(#home.on) #nh.cue{animation:none;color:inherit}
+@keyframes cue{50%{opacity:.25;transform:scale(1.25)}}
+
+/* 밝은 배경화면 위의 흰 글씨 */
+#phone[data-phone=temp] #wt,#phone[data-phone=temp] #wd,#phone[data-phone=temp] .app-i span:not(.badge){text-shadow:0 1px 3px rgba(60,20,40,.75),0 0 12px rgba(60,20,40,.45)}

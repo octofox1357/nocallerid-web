@@ -34,7 +34,7 @@ for (const f of eps) {
     (n.choices || []).forEach(c => { need(c.k); if (BANNED.test(dict[c.k] || '')) err(`${d.id}.${id} 선택지에 정답·실패 암시 문구: ${dict[c.k]}`); });
     if (n.type === 'fail') { need(n.how); need(n.why); if (!N[n.back]) err(`${d.id}.${id} 복귀 장면 없음`); }
     if (n.type === 'episodeEnd') { need(n.title); need(n.body); }
-    if (n.app) [...(n.app.rows || []), ...(n.app.sub || [])].forEach(need);
+    if (n.app) [...(n.app.rows || []), ...(n.app.sub || [])].filter(Boolean).forEach(need);
     if (n.app && !APP_IDS.has(n.app.id)) err(`${d.id}.${id} 없는 앱: ${n.app.id}`);
     [...(n.app?.grid || []), ...(n.app?.photo ? [n.app.photo] : [])].forEach(p => {
       need(p.k);
@@ -43,6 +43,15 @@ for (const f of eps) {
     if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(n.time || '') || !(n.batt >= 0 && n.batt <= 100)) err(`${d.id}.${id} time(YYYY-MM-DDTHH:MM)·batt(0~100) 필요`);
     (n.lines || []).map(l => l.sfx).filter(Boolean).forEach(s => { if (!fs.existsSync(path.join(root, 'assets/sfx', s + '.wav'))) err(`${d.id}.${id} 효과음 파일 없음: ${s}`); });
     if (n.peer) need(n.peer);
+    // 버튼은 고를 것이 있거나 입으로 하는 말에만 둔다
+    const cs = n.choices || [];
+    cs.forEach(c => {
+      if ((c.tap || c.auto || c.leave) && cs.length !== 1) err(`${d.id}.${id} tap/auto/leave 는 선택지가 하나일 때만`);
+      if (c.hangup?.label) need(c.hangup.label);
+      if (c.hangup?.then) need(c.hangup.then.name);
+    });
+    if (n.type === 'scene' && !n.call && !n.app && !n.ring && cs.length === 1 && !cs[0].tap && !cs[0].open) err(`${d.id}.${id} 이야기 화면의 하나뿐인 선택지는 버튼으로 두지 않는다 (tap 또는 open)`);
+    if (n.remoteEnd && !(cs.length === 1 && cs[0].hangup)) err(`${d.id}.${id} remoteEnd 는 hangup 이 있는 선택지 하나가 필요하다`);
     // 도윤(플레이어)의 목소리는 게임 어디에서도 나오지 않는다: 통화, 사서함, 녹취, 이야기 화면 모두
     if ((n.lines || []).some(l => l.who === 'me' && l.v)) err(`${d.id}.${id} '나'(도윤)의 대사에는 음성을 넣지 않는다`);
     if (n.notify) { need(n.notify.text); if (!dict['app.' + n.notify.app]) err(`${d.id}.${id} 알림의 앱 이름 없음: ${n.notify.app}`); }

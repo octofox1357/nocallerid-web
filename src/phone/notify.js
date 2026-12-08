@@ -24,14 +24,15 @@ export function card(app, text, when) {
   return d;
 }
 
-// 배너는 CSS 애니메이션이 끝나면 스스로 사라진다 (타이머 없음).
-export function showBanner(notify) {
+// 배너는 CSS 애니메이션이 끝나면 스스로 사라진다 (타이머 없음). stay 는 누를 때까지 남는다.
+export function showBanner(notify, onTap) {
   const box = $('banner');
   box.replaceChildren();
   if (!notify) return;
   const c = card(notify.app, t(notify.text), t('notify.now'));
-  c.onclick = () => c.remove();
-  c.addEventListener('animationend', () => c.remove());
+  c.onclick = () => { c.remove(); onTap?.(); };
+  if (notify.stay) c.classList.add('stay');
+  else c.addEventListener('animationend', () => c.remove());
   box.append(c);
   sfx('notification');
   buzz([40, 60, 40]);

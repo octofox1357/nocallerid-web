@@ -13,6 +13,8 @@
 - 통화 장면의 peer 는 화면에 뜨는 상대 이름(발신 표시). 없으면 화자 이름.
 - 통화 중 '나'의 대사는 자막만(v 없음). 내가 남긴 녹음을 재생하는 것(음성사서함)은 음성이 있다.
 - **도윤의 목소리는 어디에서도 나오지 않는다.** `who: "me"` 줄에는 v 를 넣지 않고, 목소리도 만들지 않는다(validate.mjs 가 검사).
+- 폰 화면이 보여 줄 수 있는 일(벨, 끊김, 거절, 연결 실패, 알림, 스위치 상태)은 지문으로 쓰지 않고 화면으로 보여 준다.
+- 버튼은 고를 것이 있거나 입으로 하는 말에만. 선택지 플래그: open(그 앱을 직접 누른다), leave(앱에서 나가면), tap(이야기 화면을 누르면), auto(통화가 끝나면 자동). 장면의 remoteEnd 는 상대가 말을 마치면 끊는다.
 - 장면 줄 kind = narr | sys | say(who, v=음성 ID). 선택지 {k,to,once?,need?,f?,open?,toggle?,tile?,code?,say?,hangup?}. 선택지에 정답·실패 암시 문구 금지(validate.mjs 가 검사).
 - 실패 연쇄: 2~3 단계 scene(선택지 2개, 둘 다 같은 다음 단계) → type=fail(how/why/back).
 - 통화 녹취: 장면의 rec {id, contact, head, lines[], missed}. lines[] 는 {k, who?}: who 는 me(나) 또는 peer(상대), 말이 아닌 줄은 생략. 녹취와 연락처(장면의 contacts[], rec.contact)는 저장하지 않고 방문한 장면에서 계산하므로 장면 ID 는 에피소드끼리 겹치면 안 된다.

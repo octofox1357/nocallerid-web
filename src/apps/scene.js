@@ -18,13 +18,8 @@ export const sceneLines = (w, n) => (n.lines || []).forEach(l => w.append(sceneL
 
 // toggle·code·tile 선택지는 각 앱이 자기 모양으로 그린다. 나머지는 목록 행.
 export function sceneChoices(ctx, w, n) {
-  ctx.game.visibleChoices(n).filter(c => !c.toggle && !c.code && !c.tile).forEach(c => {
-    if (c.open) {                      // 다른 앱으로: 홈으로 나가서 그 앱을 직접 누른다
-      const b = el('button', 'go', t(c.k));
-      b.onclick = () => ctx.show('home');
-      w.append(b);
-      return;
-    }
+  // open(다른 앱)·leave(앱에서 나가기)는 폰을 직접 눌러서 하므로 그리지 않는다
+  ctx.game.visibleChoices(n).filter(c => !c.toggle && !c.code && !c.tile && !c.open && !c.leave).forEach(c => {
     const row = el('button', 'rc row');
     const text = el('span', 'grow');
     text.append(el('h4', '', t(n.app.rows?.[c.i] || c.k)));

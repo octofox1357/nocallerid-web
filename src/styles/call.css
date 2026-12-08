@@ -62,3 +62,8 @@
 #game.pov .fail b{color:#f28b82}
 #game.pov #choices{padding:10px 40px 22px;max-height:46%}
 #game.pov .ch{background:transparent;border:1px solid #5f6368;color:#cfd2d6}
+
+/* 눌러서 넘기는 표시 */
+#game.pov:has(.tapcue){cursor:pointer}
+.tapcue{display:flex;justify-content:center;padding:6px 0;color:#9aa0a6;animation:cue 1.6s ease-in-out infinite}
+.tapcue svg{width:22px;height:22px;transform:rotate(90deg)}

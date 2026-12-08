@@ -1,13 +1,17 @@
 // 통화 중 화면: 게임이 진행되는 곳. 장면 하나를 받아 그린다.
 import { $, el } from './dom.js';
 import { t, lang } from '../i18n/i18n.js';
-import { playVoice, playQueue } from '../audio/audio.js';
+import { icon } from './icons.js';
+import { playQueue } from '../audio/audio.js';
 import { createCallTimer } from './clock.js';
 import { showRing, showHangup } from './overlays.js';
 
 export function createCallScreen(ctx) {
   const { game } = ctx;
   const log = $('log'), box = $('choices');
+  let onTap = null;      // 이야기 화면을 누르면 넘어가는 장면
+  let onSpoken = null;   // 상대가 말을 마치면 끊는 통화
+  $('game').addEventListener('click', e => { if (!e.target.closest('button, .say')) onTap?.(); });
 
   const status = () => t('call.hd', { t: timer.text() });
   const timer = createCallTimer(() => { if (timer.running() && !$('game').classList.contains('pov')) $('gstat').textContent = status(); });
@@ -36,7 +40,7 @@ export function createCallScreen(ctx) {
       if (l.kind !== 'say') { log.append(el('p', l.kind === 'sys' ? 'l sys' : 'l', t(l.k))); return; }
       const p = bubble(l.who === 'me' ? 'l say me' : 'l say', l.who, t(l.k));
       if (l.v) {
-        p.onclick = () => playVoice(l.v, lang);
+        p.onclick = () => playQueue([l.v], lang, onSpoken);
         p.title = t('voice.replay');
       }
       log.append(p);
@@ -75,28 +79,55 @@ export function createCallScreen(ctx) {
     log.append(el('p', 'l sys', t(n.title)), el('p', 'l', t(n.body)));
     buttons([{ label: t('end.restart'), pick: ctx.restart }]);
   }
-  const speak = n => { const q = game.cues(n); if (q.length) playQueue(q, lang); };
+  const speak = n => { const q = game.cues(n); if (q.length) playQueue(q, lang, onSpoken); };
+
+  // 버튼은 고를 것이 있거나 입으로 하는 말에만. tap 은 화면을 눌러 넘기고, auto 는 통화가 알아서 끝난다.
+  function offer(choices, toItem) {
+    const tap = choices.find(c => c.tap);
+    if (tap) {
+      onTap = () => { onTap = null; toItem(tap).pick(); };
+      const cue = el('div', 'tapcue');
+      cue.append(icon('chevron'));
+      box.replaceChildren(cue);
+      return;
+    }
+    buttons(choices.filter(c => !c.auto).map(toItem));
+  }
+  // 상대가 끊으면 통화 종료 화면. 그 뒤에는 이야기 화면에서 이어 간다.
+  function remoteEnd() {
+    onSpoken = null;
+    const choices = game.visibleChoices(ctx.state.node);
+    showHangup(choices[0].hangup, () => {
+      if (choices[0].auto) { advance(choices[0].i); return; }
+      timer.reset();
+      $('game').classList.add('pov');
+      $('gstat').textContent = '';
+      $('gname').textContent = t('pov.label');
+      $('av').textContent = '';
+      offer(choices, c => ({ label: t(c.k), pick: () => advance(c.i) }));
+    });
+  }
 
   function scene(n) {
     lines(n);
-    if (n.ring) { showRing(n, game.visibleChoices(n), advance); speak(n); return; }
-    speak(n);
-    const targets = game.openTargets(n);
-    if (!targets.length) {
-      if (n.type !== 'end') buttons(game.visibleChoices(n).map(choiceItem));
+    const choices = game.visibleChoices(n);
+    if (n.ring) {
+      showRing(n, choices, i => choiceItem(choices.find(c => c.i === i)).pick());
+      speak(n);
       return;
     }
-    // 앱을 기다리는 장면: 버튼은 홈으로 갈 뿐이고, 앱은 직접 누른다.
-    // 갈 곳이 둘 이상이면(함정이 있으면) 어느 앱인지 알려 주지 않는다.
-    const single = targets.length === 1;
-    if (single) log.append(el('p', 'l sys', t('hint.app', { app: t('app.' + targets[0]) })));
-    const label = single ? t(game.visibleChoices(n)[0].k) : t('hint.home');
-    buttons([{ label, pick: () => ctx.show('home') }]);
+    if (n.remoteEnd) onSpoken = remoteEnd;
+    speak(n);
+    // 앱을 기다리는 장면: 버튼 없이, 폰을 직접 눌러서 간다.
+    if (game.openTargets(n).length || n.type === 'end') return;
+    // 상대가 끊는 통화에서 tap 은 끊긴 뒤의 일이다
+    offer(n.remoteEnd ? choices.filter(c => !c.tap) : choices, choiceItem);
   }
 
   function render(n) {
     header(n);
     box.innerHTML = '';
+    onTap = onSpoken = null;
     if (n.app) { ctx.show(n.app.id); speak(n); return; }
     if (ctx.view() !== 'game') ctx.show('game');
     if (n.type === 'fail') fail(n);

@@ -34,7 +34,7 @@ export function renderPhotos(ctx, w, n) {
     grid.forEach(item => {
       const c = item.to && choices.find(x => x.to === item.to);
       const b = el('button', c ? 'tile pickable' : 'tile');
-      b.append(picture(item.img, t(item.k)), el('span', '', t(c ? c.k : item.k)));
+      b.append(picture(item.img, t(item.k)), el('span', '', t(item.k)));
       b.onclick = c ? pick(ctx, c) : () => lightbox(item);
       g.append(b);
     });
