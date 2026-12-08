@@ -9,15 +9,18 @@ import { homeApp } from '../apps/home.js';
 import { callsApp } from '../apps/calls.js';
 import { contactsApp } from '../apps/contacts.js';
 import { settingsApp, stubApp } from '../apps/settings.js';
+import { sceneApp } from '../apps/appview.js';
 
 export function mountUI(game, store) {
-  const router = createRouter();
+  const sceneView = () => ctx.state.node?.app?.id || 'game';
+  const router = createRouter(sceneView);
   // 모듈끼리는 ctx 로만 주고받는다. state 는 저장하지 않는 화면 상태.
   const ctx = {
     game, store,
     state: { node: null, openCall: null, openContact: null, stubName: '' },
     show: router.show,
     view: router.current,
+    sceneView,
     go,
     restart,
   };
@@ -26,7 +29,7 @@ export function mountUI(game, store) {
 
   router.add('home', home);
   router.add('game');
-  router.add('vmail');                  // 내용은 장면이 그린다 (call.js → apps/vmail.js)
+  ['vmail', 'photos', 'web', 'homeeye'].forEach(id => router.add(id, sceneApp(ctx, id)));
   router.add('calls', callsApp(ctx));
   router.add('contacts', contactsApp(ctx));
   router.add('settings', settingsApp(ctx));
@@ -36,7 +39,8 @@ export function mountUI(game, store) {
     $('phone').dataset.phone = game.phoneOf(n);
     stopVoice();
     stopRing();
-    if (n.pov || ctx.state.node?.pov) call.clear();
+    if (!(n.call && ctx.state.node?.call)) call.clear();   // 통화만 이어서 쌓는다
+    ctx.state.openCall = null;
     hideRing();
     ctx.state.node = n;
     store.save(game.s);

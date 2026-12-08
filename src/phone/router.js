@@ -2,7 +2,8 @@
 import { $ } from './dom.js';
 import { stop as stopVoice } from '../audio/audio.js';
 
-export function createRouter() {
+// sceneView: 지금 장면이 있는 화면 (통화·이야기 화면 또는 앱)
+export function createRouter(sceneView) {
   const views = {};                    // id → { render?, back? }. back 이 true 면 화면 안에서 처리한 것.
   let current = 'game';
   const show = id => {
@@ -12,8 +13,8 @@ export function createRouter() {
     views[id].render?.();
   };
   $('nh').onclick = () => show('home');
-  $('nr').onclick = () => show('game');
-  $('nb').onclick = () => { if (!views[current].back?.()) show(current === 'home' ? 'game' : 'home'); };
+  $('nr').onclick = () => show(sceneView());
+  $('nb').onclick = () => { if (!views[current].back?.()) show(current === 'home' ? sceneView() : 'home'); };
   return {
     add: (id, view = {}) => { views[id] = view; },
     has: id => Object.hasOwn(views, id),

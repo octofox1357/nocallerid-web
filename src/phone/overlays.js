@@ -1,5 +1,5 @@
 // 전체 화면 덮개: 잠금, 전화 수신, 통화 종료.
-import { $ } from './dom.js';
+import { $, el } from './dom.js';
 import { t } from '../i18n/i18n.js';
 import { ring, stopRing, stop as stopVoice } from '../audio/audio.js';
 import { hm, dateLabel } from './clock.js';
@@ -30,8 +30,8 @@ export const hideRing = () => $('incoming').classList.remove('on');
 export function showRing(n, choices, onPick) {
   const r = n.ring;
   const pick = i => { if (!choices.some(c => c.i === i)) return; hideRing(); stopRing(); onPick(i); };
-  const caption = (n.lines || []).find(l => l.kind === 'sys' || l.kind === 'narr');
-  $('rcap').textContent = caption ? t(caption.k) : '';
+  const caption = (n.lines || []).filter(l => l.kind === 'sys' || l.kind === 'narr');
+  $('rcap').replaceChildren(...caption.map(l => el('div', '', t(l.k))));
   $('rname').textContent = t(r.name);
   $('rstat').textContent = t('ring.incoming');
   $('ral').textContent = t('ring.answer');

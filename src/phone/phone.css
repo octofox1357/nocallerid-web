@@ -195,3 +195,27 @@ body:has(#phone[data-phone=temp] #game.on:not(.pov)) #nav{background:#2a1722}
 #phone[data-phone=temp] #game:not(.pov) #gpanel{background:rgba(255,255,255,.18)}
 body:has(#phone[data-phone=doyun] #game.on:not(.pov)) #nav{background:#2f6f8a}
 body:has(#phone[data-phone=temp] #game.on:not(.pov)) #nav{background:#8e4a73}
+
+/* 이야기 화면: 긴 글은 위에서부터 읽는다 */
+#game.pov #log{justify-content:safe center}
+#game.pov .fail{background:#3b1b1a;font-style:normal;font-family:inherit;font-size:1em;padding:16px;text-align:left}
+/* 앱 화면 속 장면 */
+.note{margin:8px 0;padding:10px 16px;border-radius:18px;background:var(--surf2);font-size:.9em}
+button.rc{display:flex;width:100%;border:0;font:inherit;text-align:left}
+.go{display:block;width:100%;margin:12px 0;padding:13px;border:1px solid var(--line);border-radius:24px;background:none;color:var(--ac)}
+.sw{align-items:center;gap:10px}.sw span{flex:1}.sw:disabled{color:var(--fg);cursor:default}
+.sw i{flex:none;width:40px;height:22px;border-radius:11px;background:#c4c7cc;position:relative}
+.sw i::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff}
+.sw.on i{background:var(--ac)}.sw.on i::after{left:20px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+.tile{aspect-ratio:1;display:flex;align-items:flex-end;padding:12px;border:0;border-radius:18px;background:linear-gradient(150deg,#d9c2d0,#8f7088);color:#fff;text-align:left;font-size:.88em}
+.pin{text-align:center;font-size:26px;letter-spacing:14px;margin:14px 0 4px}
+.pinmsg{text-align:center;color:var(--red);min-height:1.6em;margin:0}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:270px;margin:6px auto 12px}
+.key{height:56px;border:0;border-radius:28px;background:#fff;font-size:22px}.key:disabled{background:none}
+#rcap div+div{margin-top:6px}
+/* 이야기 화면은 어느 폰을 들었든 같은 모습 */
+#phone #game.pov .l.say,#phone #game.pov .l.sys{background:none;width:auto;max-width:100%;margin-left:0;margin-right:0}
+#phone #game.pov .l.say .who{text-align:center;color:#9aa0a6}
+#phone #game.pov #choices{background:transparent}
+#phone #game.pov .ch{background:transparent}

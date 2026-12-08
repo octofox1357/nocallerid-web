@@ -10,6 +10,7 @@ const warn = m => { warns++; console.log('warn ', m); };
 const BANNED = /\((정답|실패|기본)|정답|오답|함정|실패하는|\[기본/;   // 선택지에 쓰면 안 되는 표시
 
 const owner = {};
+const APP_IDS = new Set(['vmail', 'calls', 'settings', 'photos', 'web', 'homeeye']);
 for (const f of eps) {
   const d = loadEp(f.replace('.json', ''));
   const N = d.nodes;
@@ -33,7 +34,16 @@ for (const f of eps) {
     (n.choices || []).forEach(c => { need(c.k); if (BANNED.test(dict[c.k] || '')) err(`${d.id}.${id} 선택지에 정답·실패 암시 문구: ${dict[c.k]}`); });
     if (n.type === 'fail') { need(n.how); need(n.why); if (!N[n.back]) err(`${d.id}.${id} 복귀 장면 없음`); }
     if (n.type === 'episodeEnd') { need(n.title); need(n.body); }
-    if (n.app) [...n.app.rows, ...n.app.sub].forEach(need);
+    if (n.app) [...(n.app.rows || []), ...(n.app.sub || [])].forEach(need);
+    if (n.app && !APP_IDS.has(n.app.id)) err(`${d.id}.${id} 없는 앱: ${n.app.id}`);
+    // 플레이 방식 규칙
+    if (n.pov !== undefined || n.await !== undefined) err(`${d.id}.${id} pov/await 는 쓰지 않는다 (call, app, 선택지 open)`);
+    if (n.call && (n.app || n.ring)) err(`${d.id}.${id} 통화 장면은 app/ring 과 함께 쓸 수 없다`);
+    (n.choices || []).forEach(c => {
+      if (c.cont !== undefined) err(`${d.id}.${id} cont 는 쓰지 않는다 (버튼은 항상 문구를 보여 준다)`);
+      if (c.open && !APP_IDS.has(c.open)) err(`${d.id}.${id} 없는 앱: ${c.open}`);
+      if (n.call && !N[c.to]?.call && !c.hangup) err(`${d.id}.${id} → ${c.to}: 통화가 끝나는 선택지에는 hangup 이 필요하다`);
+    });
     if (n.ring) need(n.ring.name);
     (n.choices || []).forEach(c => { if (c.hangup) need(c.hangup.name); });
     (n.contacts || []).forEach(c => need('contact.' + c));

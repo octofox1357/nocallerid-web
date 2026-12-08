@@ -33,13 +33,17 @@ export class Game {
   goBack() { return this.enter(this.node().back); }   // 실패 디브리프 → 이전 장면
   note(cid, text) { this.s.notes[cid] = text; }
 
-  // 장면이 홈 화면의 앱을 열기를 기다리는 중이면 다음 장면으로 넘어간다. 아니면 null.
+  // 홈에서 앱을 눌렀을 때, 그 앱을 여는 선택지(open)가 있으면 고른다. 없으면 null.
   openApp(appId) {
-    return this.s.node && this.node().await?.app === appId ? this.choose(0) : null;
+    const c = this.s.node && this.visibleChoices().find(x => x.open === appId);
+    return c ? this.choose(c.i) : null;
   }
-  // 장면에서 보여 줄 폰. 시선(pov) 장면은 직전 폰을 그대로 둔다.
+  // 장면이 기다리는 앱들.
+  openTargets(n) { return [...new Set(this.visibleChoices(n).filter(c => c.open).map(c => c.open))]; }
+  // 장면에서 보여 줄 폰. 폰을 쓰지 않는 이야기 장면은 직전 폰을 그대로 둔다.
   phoneOf(n) {
-    if (!n.pov) this.phone = n.phone || 'temp';
+    const usesPhone = n.call || n.app || n.ring || (n.choices || []).some(c => c.open);
+    if (n.phone || usesPhone) this.phone = n.phone || 'temp';
     return this.phone;
   }
   voiceIds(n) { return (n.lines || []).filter(l => l.v).map(l => l.v); }

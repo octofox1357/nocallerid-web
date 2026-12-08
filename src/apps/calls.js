@@ -1,6 +1,7 @@
 // 전화 앱: 통화 기록과 녹취.
 import { $, el } from '../phone/dom.js';
 import { t } from '../i18n/i18n.js';
+import { sceneFor, sceneLines, sceneChoices } from './scene.js';
 
 export function callsApp(ctx) {
   const { game, state } = ctx;
@@ -13,9 +14,11 @@ export function callsApp(ctx) {
     w.innerHTML = '';
     if (state.openCall && game.recs[state.openCall]) { detail(w, game.recs[state.openCall]); return; }
     state.openCall = null;
-    w.append(el('p', 'hint', t('calls.hint')));
+    const scene = sceneFor(ctx, 'calls');
+    if (scene) sceneLines(w, scene);
+    else w.append(el('p', 'hint', t('calls.hint')));
     const ids = Object.keys(game.recs);
-    if (!ids.length) { w.append(el('p', 'hint', t('calls.empty'))); return; }
+    if (!ids.length) w.append(el('p', 'hint', t('calls.empty')));
     ids.reverse().forEach(id => {
       const rec = game.recs[id];
       const d = el('div', rec.missed ? 'rc miss' : 'rc');
@@ -23,6 +26,7 @@ export function callsApp(ctx) {
       d.onclick = () => { state.openCall = id; render(); };
       w.append(d);
     });
+    if (scene) sceneChoices(ctx, w, scene);
   }
   function detail(w, rec) {
     const back = el('button', 'back', t('calls.back'));

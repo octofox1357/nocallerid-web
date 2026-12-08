@@ -17,12 +17,10 @@
    "choices": [
     {
      "k": "ep1.s.c0",
-     "to": "mw",
-     "cont": true
+     "to": "mw"
     }
    ],
-   "phone": "doyun",
-   "pov": true
+   "phone": "doyun"
   },
   "mw": {
    "type": "scene",
@@ -52,12 +50,10 @@
     {
      "k": "ep1.mw.c0",
      "to": "pv1",
-     "cp": 1,
-     "cont": true
+     "cp": 1
     }
    ],
-   "phone": "doyun",
-   "pov": true
+   "phone": "doyun"
   },
   "vm0": {
    "type": "scene",
@@ -78,12 +74,10 @@
    "choices": [
     {
      "k": "ep1.vm0.c0",
-     "to": "vm"
+     "to": "vm",
+     "open": "vmail"
     }
-   ],
-   "await": {
-    "app": "vmail"
-   }
+   ]
   },
   "vm": {
    "type": "scene",
@@ -148,7 +142,10 @@
      "k": "ep1.v1.c0",
      "to": "v2"
     }
-   ]
+   ],
+   "app": {
+    "id": "vmail"
+   }
   },
   "vmom": {
    "type": "scene",
@@ -169,7 +166,10 @@
      "k": "ep1.vmom.c0",
      "to": "vm"
     }
-   ]
+   ],
+   "app": {
+    "id": "vmail"
+   }
   },
   "vme": {
    "type": "scene",
@@ -190,7 +190,10 @@
      "k": "ep1.vme.c0",
      "to": "vm"
     }
-   ]
+   ],
+   "app": {
+    "id": "vmail"
+   }
   },
   "v2": {
    "type": "scene",
@@ -223,7 +226,10 @@
      "k": "ep1.v2.c0",
      "to": "v13"
     }
-   ]
+   ],
+   "app": {
+    "id": "vmail"
+   }
   },
   "v13": {
    "type": "scene",
@@ -250,10 +256,12 @@
    "choices": [
     {
      "k": "ep1.v13.c0",
-     "to": "rec",
-     "cont": true
+     "to": "rec"
     }
-   ]
+   ],
+   "app": {
+    "id": "vmail"
+   }
   },
   "rec": {
    "type": "scene",
@@ -266,8 +274,7 @@
    "choices": [
     {
      "k": "ep1.rec.c0",
-     "to": "call1",
-     "cont": true
+     "to": "call1"
     }
    ]
   },
@@ -362,7 +369,8 @@
     ],
     "contact": "pol",
     "head": "rec.c1.head"
-   }
+   },
+   "call": true
   },
   "p0": {
    "type": "scene",
@@ -428,8 +436,7 @@
      "hangup": {
       "name": "ring.unknown",
       "dur": "4:12"
-     },
-     "cont": true
+     }
     }
    ],
    "rec": {
@@ -455,7 +462,8 @@
       "who": "peer"
      }
     ]
-   }
+   },
+   "call": true
   },
   "p2b": {
    "type": "scene",
@@ -495,7 +503,8 @@
       "who": "peer"
      }
     ]
-   }
+   },
+   "call": true
   },
   "p2c": {
    "type": "scene",
@@ -543,7 +552,10 @@
      "k": "ep1.log.c1",
      "to": "pv3"
     }
-   ]
+   ],
+   "app": {
+    "id": "calls"
+   }
   },
   "log2": {
    "type": "scene",
@@ -560,10 +572,12 @@
    "choices": [
     {
      "k": "ep1.log2.c0",
-     "to": "pv3",
-     "cont": true
+     "to": "pv3"
     }
-   ]
+   ],
+   "app": {
+    "id": "calls"
+   }
   },
   "bell": {
    "type": "scene",
@@ -615,8 +629,7 @@
      "hangup": {
       "name": "ring.blocked",
       "dur": "0:07"
-     },
-     "cont": true
+     }
     }
    ],
    "rec": {
@@ -635,7 +648,8 @@
     ],
     "contact": "unk",
     "head": "rec.c2.head"
-   }
+   },
+   "call": true
   },
   "door": {
    "type": "scene",
@@ -740,8 +754,7 @@
    "choices": [
     {
      "k": "ep1.safe.c0",
-     "to": "pv4",
-     "cont": true
+     "to": "pv4"
     }
    ]
   },
@@ -885,13 +898,22 @@
    "choices": [
     {
      "k": "ep1.f3.c0",
-     "to": "f3_1"
+     "to": "f3_1",
+     "hangup": {
+      "name": "ring.stranger",
+      "dur": "0:05"
+     }
     },
     {
      "k": "ep1.f3.c1",
-     "to": "f3_1"
+     "to": "f3_1",
+     "hangup": {
+      "name": "ring.stranger",
+      "dur": "0:05"
+     }
     }
-   ]
+   ],
+   "call": true
   },
   "f4": {
    "type": "scene",
@@ -945,8 +967,7 @@
    "choices": [
     {
      "k": "ep1.mute.c0",
-     "to": "end",
-     "cont": true
+     "to": "end"
     }
    ],
    "rec": {
@@ -1118,7 +1139,7 @@
    "choices": [
     {
      "k": "ep1.home.c0",
-     "to": "set1"
+     "to": "boot"
     }
    ]
   },
@@ -1175,13 +1196,14 @@
    "choices": [
     {
      "k": "ep1.set1.c0",
-     "to": "set2"
-    },
-    {
-     "k": "ep1.set1.c1",
-     "to": "fset"
+     "to": "set2",
+     "toggle": "loc"
     }
-   ]
+   ],
+   "app": {
+    "id": "settings",
+    "done": []
+   }
   },
   "ft_f": {
    "type": "fail",
@@ -1206,9 +1228,16 @@
    "choices": [
     {
      "k": "ep1.set2.c0",
-     "to": "set3"
+     "to": "set3",
+     "toggle": "air"
     }
-   ]
+   ],
+   "app": {
+    "id": "settings",
+    "done": [
+     "loc"
+    ]
+   }
   },
   "fset": {
    "type": "scene",
@@ -1240,13 +1269,22 @@
    "choices": [
     {
      "k": "ep1.set3.c0",
-     "to": "pho"
+     "to": "pho",
+     "toggle": "wifi"
     },
     {
      "k": "ep1.set3.c1",
-     "to": "pho"
+     "to": "pho",
+     "toggle": "data"
     }
-   ]
+   ],
+   "app": {
+    "id": "settings",
+    "done": [
+     "loc",
+     "air"
+    ]
+   }
   },
   "fset_1": {
    "type": "scene",
@@ -1288,13 +1326,16 @@
      "k": "ep1.pho.c0",
      "to": "pho2"
     }
-   ]
+   ],
+   "app": {
+    "id": "photos"
+   }
   },
   "fset_f": {
    "type": "fail",
    "how": "ep1.fset_f.how",
    "why": "ep1.fset_f.why",
-   "back": "set1"
+   "back": "boot"
   },
   "pho2": {
    "type": "scene",
@@ -1319,13 +1360,18 @@
    "choices": [
     {
      "k": "ep1.pho2.c0",
-     "to": "pho3"
+     "to": "pho3",
+     "tile": true
     },
     {
      "k": "ep1.pho2.c1",
-     "to": "pho4"
+     "to": "pho4",
+     "tile": true
     }
-   ]
+   ],
+   "app": {
+    "id": "photos"
+   }
   },
   "pho3": {
    "type": "scene",
@@ -1351,9 +1397,13 @@
     },
     {
      "k": "ep1.pho3.c1",
-     "to": "web"
+     "to": "web",
+     "open": "web"
     }
-   ]
+   ],
+   "app": {
+    "id": "photos"
+   }
   },
   "pho4": {
    "type": "scene",
@@ -1370,9 +1420,13 @@
    "choices": [
     {
      "k": "ep1.pho4.c0",
-     "to": "web"
+     "to": "web",
+     "open": "web"
     }
-   ]
+   ],
+   "app": {
+    "id": "photos"
+   }
   },
   "web": {
    "type": "scene",
@@ -1429,9 +1483,13 @@
    "choices": [
     {
      "k": "ep1.web.c0",
-     "to": "he"
+     "to": "he",
+     "open": "homeeye"
     }
-   ]
+   ],
+   "app": {
+    "id": "web"
+   }
   },
   "he": {
    "type": "scene",
@@ -1452,17 +1510,27 @@
    "choices": [
     {
      "k": "ep1.he.c0",
-     "to": "hef"
+     "to": "hef",
+     "code": "0719"
     },
     {
      "k": "ep1.he.c1",
-     "to": "hef2"
+     "to": "hef2",
+     "code": "0412"
     },
     {
      "k": "ep1.he.c2",
      "to": "hehint"
+    },
+    {
+     "k": "ep1.hehint.c1",
+     "to": "e2start",
+     "code": "1204"
     }
-   ]
+   ],
+   "app": {
+    "id": "homeeye"
+   }
   },
   "hef": {
    "type": "scene",
@@ -1483,9 +1551,18 @@
     },
     {
      "k": "ep1.hef.c1",
-     "to": "hef2"
+     "to": "hef2",
+     "code": "0412"
+    },
+    {
+     "k": "ep1.hehint.c1",
+     "to": "e2start",
+     "code": "1204"
     }
-   ]
+   ],
+   "app": {
+    "id": "homeeye"
+   }
   },
   "hef2": {
    "type": "scene",
@@ -1499,8 +1576,16 @@
     {
      "k": "ep1.hef2.c0",
      "to": "hehint"
+    },
+    {
+     "k": "ep1.hehint.c1",
+     "to": "e2start",
+     "code": "1204"
     }
-   ]
+   ],
+   "app": {
+    "id": "homeeye"
+   }
   },
   "hehint": {
    "type": "scene",
@@ -1517,17 +1602,23 @@
    "choices": [
     {
      "k": "ep1.hehint.c0",
-     "to": "hef"
+     "to": "hef",
+     "code": "0719"
     },
     {
      "k": "ep1.hehint.c1",
-     "to": "e2start"
+     "to": "e2start",
+     "code": "1204"
     },
     {
      "k": "ep1.hehint.c2",
-     "to": "hef2"
+     "to": "hef2",
+     "code": "0412"
     }
-   ]
+   ],
+   "app": {
+    "id": "homeeye"
+   }
   },
   "e2start": {
    "type": "episodeEnd",
@@ -1548,13 +1639,14 @@
    "choices": [
     {
      "k": "ep1.pre.c1",
-     "to": "prb"
+     "to": "prb",
+     "say": true
     }
-   ]
+   ],
+   "call": true
   },
   "pv1": {
    "type": "scene",
-   "pov": true,
    "lines": [
     {
      "k": "ep1.pv1.0",
@@ -1572,14 +1664,12 @@
    "choices": [
     {
      "k": "ep1.pov.c0",
-     "to": "vm0",
-     "cont": true
+     "to": "vm0"
     }
    ]
   },
   "pv2": {
    "type": "scene",
-   "pov": true,
    "lines": [
     {
      "k": "ep1.pv2.0",
@@ -1592,15 +1682,14 @@
    ],
    "choices": [
     {
-     "k": "ep1.pov.c0",
+     "k": "ep1.pv2.c0",
      "to": "log",
-     "cont": true
+     "open": "calls"
     }
    ]
   },
   "pv3": {
    "type": "scene",
-   "pov": true,
    "lines": [
     {
      "k": "ep1.pv3.0",
@@ -1614,14 +1703,12 @@
    "choices": [
     {
      "k": "ep1.pov.c0",
-     "to": "bell",
-     "cont": true
+     "to": "bell"
     }
    ]
   },
   "pv4": {
    "type": "scene",
-   "pov": true,
    "lines": [
     {
      "k": "ep1.pv4.0",
@@ -1635,8 +1722,7 @@
    "choices": [
     {
      "k": "ep1.pov.c0",
-     "to": "ring",
-     "cont": true
+     "to": "ring"
     }
    ]
   },
@@ -1656,11 +1742,9 @@
    "choices": [
     {
      "k": "ep1.pre00.c0",
-     "to": "pre0",
-     "cont": true
+     "to": "pre0"
     }
-   ],
-   "pov": true
+   ]
   },
   "pre0": {
    "type": "scene",
@@ -1698,9 +1782,11 @@
    "choices": [
     {
      "k": "ep1.prb.c0",
-     "to": "prc"
+     "to": "prc",
+     "say": true
     }
-   ]
+   ],
+   "call": true
   },
   "prc": {
    "type": "scene",
@@ -1720,9 +1806,11 @@
      "hangup": {
       "name": "ring.harin",
       "dur": "1:42"
-     }
+     },
+     "say": true
     }
-   ]
+   ],
+   "call": true
   },
   "prd": {
    "type": "scene",
@@ -1736,11 +1824,30 @@
    "choices": [
     {
      "k": "ep1.pre.c0",
-     "to": "s",
-     "cont": true
+     "to": "s"
+    }
+   ]
+  },
+  "boot": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep1.boot.0",
+     "kind": "narr"
     }
    ],
-   "pov": true
+   "choices": [
+    {
+     "k": "ep1.boot.c0",
+     "to": "set1",
+     "open": "settings"
+    },
+    {
+     "k": "ep1.set1.c1",
+     "to": "fset",
+     "open": "photos"
+    }
+   ]
   }
  }
 }

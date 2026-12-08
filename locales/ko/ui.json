@@ -43,9 +43,7 @@
  "app.vmail": "음성사서함",
  "stub.body": "지금은 열어 볼 이유가 없다.",
  "hint.home": "홈 화면으로",
- "hint.vmail": "홈 화면에서 음성사서함 앱을 눌러 보자.",
  "vmail.title": "음성사서함",
- "hint.cont": "계속",
  "fmt.date": "{m}월 {d}일",
  "call.hd": "HD Voice {t}",
  "call.btn.record": "녹음",
@@ -56,5 +54,14 @@
  "call.btn.keypad": "키패드",
  "nav.recents": "recents",
  "nav.home": "home",
- "nav.back": "back"
+ "nav.back": "back",
+ "hint.app": "홈 화면에서 {app} 앱을 눌러 보자.",
+ "app.homeeye": "HomeEye",
+ "homeeye.wrong": "비밀번호가 틀렸습니다.",
+ "setting.loc": "위치 서비스",
+ "setting.air": "비행기 모드",
+ "setting.wifi": "와이파이 · 블루투스",
+ "setting.data": "모바일 데이터",
+ "setting.on": "켬",
+ "setting.off": "끔"
 }

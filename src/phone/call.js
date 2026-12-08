@@ -4,7 +4,6 @@ import { t, lang } from '../i18n/i18n.js';
 import { playVoice, playQueue } from '../audio/audio.js';
 import { createCallTimer } from './clock.js';
 import { showRing, showHangup } from './overlays.js';
-import { renderVmail } from '../apps/vmail.js';
 
 export function createCallScreen(ctx) {
   const { game } = ctx;
@@ -14,10 +13,10 @@ export function createCallScreen(ctx) {
   const timer = createCallTimer(() => { if (timer.running() && !$('game').classList.contains('pov')) $('gstat').textContent = status(); });
 
   function header(n) {
-    if (n.pov || n.ring) timer.reset();
-    else timer.start();
-    $('game').classList.toggle('pov', !!n.pov);
-    if (n.pov) { $('gstat').textContent = ''; $('gname').textContent = t('pov.label'); $('av').textContent = ''; return; }
+    if (n.call) timer.start();
+    else timer.reset();
+    $('game').classList.toggle('pov', !n.call);     // 통화가 아니면 이야기 화면
+    if (!n.call) { $('gstat').textContent = ''; $('gname').textContent = t('pov.label'); $('av').textContent = ''; return; }
     const speaker = [...(n.lines || [])].reverse().find(l => l.kind === 'say' && l.who !== 'me');
     const name = speaker ? t('who.' + speaker.who) : t('phone.' + (n.phone || 'temp'));
     $('gname').textContent = name;
@@ -41,25 +40,25 @@ export function createCallScreen(ctx) {
     });
   }
 
-  // items: { label, cont?, pick() }. cont 는 "계속"처럼 내 말로 남기지 않는 버튼.
+  // items: { label, say?, pick() }. say 는 입 밖에 낸 말이라 "나" 말풍선으로 남긴다.
   function buttons(items) {
     box.innerHTML = '';
     items.forEach(item => {
       const b = el('button', 'ch', item.label);
       b.onclick = () => {
         box.innerHTML = '';
-        if (!item.cont) log.append(bubble('l say me pick', 'me', item.label));
+        if (item.say) log.append(bubble('l say me pick', 'me', item.label));
         item.pick();
       };
       box.append(b);
     });
   }
   const advance = i => ctx.go(game.choose(i));
-  const sceneChoices = n => game.visibleChoices(n).map(c => ({
-    label: c.cont ? t('hint.cont') : t(c.k),
-    cont: c.cont,
+  const choiceItem = c => ({
+    label: t(c.k),
+    say: c.say,
     pick: () => (c.hangup ? showHangup(c.hangup, () => advance(c.i)) : advance(c.i)),
-  }));
+  });
 
   function fail(n) {
     const d = el('div', 'fail l');
@@ -73,26 +72,34 @@ export function createCallScreen(ctx) {
     log.append(el('p', 'l sys', t(n.title)), el('p', 'l', t(n.body)));
     buttons([{ label: t('end.restart'), pick: ctx.restart }]);
   }
+  const speak = n => { const v = game.voiceIds(n); if (v.length) playQueue(v, lang); };
+
   function scene(n) {
     lines(n);
     if (n.ring) { showRing(n, game.visibleChoices(n), advance); return; }
-    const voices = game.voiceIds(n);
-    if (voices.length && ctx.view() === 'game') playQueue(voices, lang);
-    if (n.await) {
-      log.append(el('p', 'l sys', t('hint.vmail')));
-      buttons([{ label: t('hint.home'), pick: () => ctx.show('home') }]);
-    } else if (n.type !== 'end') buttons(sceneChoices(n));
+    speak(n);
+    const targets = game.openTargets(n);
+    if (!targets.length) {
+      if (n.type !== 'end') buttons(game.visibleChoices(n).map(choiceItem));
+      return;
+    }
+    // 앱을 기다리는 장면: 버튼은 홈으로 갈 뿐이고, 앱은 직접 누른다.
+    // 갈 곳이 둘 이상이면(함정이 있으면) 어느 앱인지 알려 주지 않는다.
+    const single = targets.length === 1;
+    if (single) log.append(el('p', 'l sys', t('hint.app', { app: t('app.' + targets[0]) })));
+    const label = single ? t(game.visibleChoices(n)[0].k) : t('hint.home');
+    buttons([{ label, pick: () => ctx.show('home') }]);
   }
 
   function render(n) {
     header(n);
     box.innerHTML = '';
-    if (n.app) { renderVmail(ctx, n); ctx.show('vmail'); return; }
-    if (ctx.view() === 'vmail') ctx.show('game');
+    if (n.app) { ctx.show(n.app.id); speak(n); return; }
+    if (ctx.view() !== 'game') ctx.show('game');
     if (n.type === 'fail') fail(n);
     else if (n.type === 'episodeEnd') episodeEnd(n);
     else scene(n);
-    log.scrollTop = log.scrollHeight;
+    log.scrollTop = n.call ? log.scrollHeight : 0;
   }
 
   return { render, clear: () => { log.innerHTML = ''; } };
