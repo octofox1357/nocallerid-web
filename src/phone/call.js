@@ -32,12 +32,12 @@ export function createCallScreen(ctx) {
   // 말풍선: 화자 이름 + 대사
   const bubble = (cls, who, text) => {
     const p = el('p', cls);
-    p.append(el('span', 'who', t('who.' + who)), document.createTextNode(text));
+    p.append(el('span', 'who', t('who.' + who)), el('span', 'words', text));
     return p;
   };
   function lines(n) {
     (n.lines || []).forEach(l => {
-      if (l.kind !== 'say') { log.append(el('p', l.kind === 'sys' ? 'l sys' : 'l', t(l.k))); return; }
+      if (l.kind !== 'say') { log.append(el('p', 'l ' + l.kind, t(l.k))); return; }
       const p = bubble(l.who === 'me' ? 'l say me' : 'l say', l.who, t(l.k));
       if (l.v) {
         p.onclick = () => playQueue([l.v], lang, onSpoken);
@@ -76,7 +76,7 @@ export function createCallScreen(ctx) {
     buttons([{ label: t('fail.back'), pick: () => ctx.go(game.goBack()) }]);
   }
   function episodeEnd(n) {
-    log.append(el('p', 'l sys', t(n.title)), el('p', 'l', t(n.body)));
+    log.append(el('p', 'l caption', t(n.title)), el('p', 'l narr', t(n.body)));
     buttons([{ label: t('end.restart'), pick: ctx.restart }]);
   }
   const speak = n => { const q = game.cues(n); if (q.length) playQueue(q, lang, onSpoken); };
@@ -129,6 +129,7 @@ export function createCallScreen(ctx) {
     box.innerHTML = '';
     onTap = onSpoken = null;
     if (n.app) { ctx.show(n.app.id); speak(n); return; }
+    if (game.waitsAtHome(n)) { ctx.show('home'); return; }
     if (ctx.view() !== 'game') ctx.show('game');
     if (n.type === 'fail') fail(n);
     else if (n.type === 'episodeEnd') episodeEnd(n);

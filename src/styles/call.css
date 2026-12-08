@@ -8,6 +8,9 @@
 .l{margin:0 0 .7em}
 @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
 .who{display:block;font-size:.72em;font-weight:500}
+/* 줄 종류(caption·sound·narr·say)마다 모양이 하나다. 효과음은 어디서나 대괄호. */
+.l.sound::before,#rcap .sound::before{content:'[ '}
+.l.sound::after,#rcap .sound::after{content:' ]'}
 #choices{flex:none;overflow-y:auto}
 #choices:empty{display:none}
 .ch{display:block;width:100%;text-align:center;border:0;border-radius:26px;padding:14px 18px;margin:7px 0}
@@ -19,8 +22,9 @@
 #game:not(.pov) #gname{font-size:30px;font-weight:300}
 #game:not(.pov) #log{padding:6px 14px 14px}
 #game:not(.pov) .l{animation:in .35s;color:#e6f1f5}
-#game:not(.pov) p.l:not(.say):not(.sys){padding:0 4px}
-#game:not(.pov) .l.sys{background:rgba(0,0,0,.22);border-radius:12px;padding:10px 14px;font-size:.88em}
+#game:not(.pov) p.l:not(.say){padding:0 4px}
+#game:not(.pov) .l.caption,#game:not(.pov) .l.sound{text-align:center;font-size:.85em;color:#cfe8f2}
+#game:not(.pov) .l.caption{letter-spacing:2px}
 #game:not(.pov) .l.say{width:fit-content;max-width:86%;background:rgba(255,255,255,.2);color:#fff;backdrop-filter:blur(6px);border-radius:20px 20px 20px 4px;padding:8px 14px}
 #game:not(.pov) .l.say .who{color:#cfe8f2}
 #game:not(.pov) .l.me{background:rgba(255,255,255,.34);margin-left:auto;border-radius:20px 20px 4px 20px}
@@ -56,7 +60,11 @@
 #game.pov #gname{font-size:13px;letter-spacing:6px;color:#9aa0a6;margin-top:14px}
 #game.pov #log{display:flex;flex-direction:column;justify-content:safe center;padding:10px 30px}
 #game.pov .l{color:#e8eaed;font-size:1.12em;line-height:1.9;font-family:"Noto Serif KR",serif;font-style:italic;text-align:center;margin:0 0 1.1em;padding:0;animation:in 1.2s}
-#game.pov .l.sys{font-style:normal;font-family:inherit;font-size:.85em;letter-spacing:2px;color:#9aa0a6}
+#game.pov .l.caption{font-style:normal;font-family:inherit;font-size:.85em;letter-spacing:2px;color:#9aa0a6}
+#game.pov .l.sound{font-style:normal;font-family:inherit;font-size:.95em;color:#bdc1c6}
+#game.pov .l.say{font-style:normal}
+#game.pov .say .words::before{content:'“'}
+#game.pov .say .words::after{content:'”'}
 #game.pov .l .who{color:#9aa0a6;text-align:center}
 #game.pov .fail{background:#3b1b1a;border-radius:16px;font-style:normal;font-family:inherit;font-size:1em;padding:16px;text-align:left}
 #game.pov .fail b{color:#f28b82}

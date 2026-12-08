@@ -16,7 +16,7 @@ import { createCallPanel } from './callpanel.js';
 import { sfx, buzz } from '../audio/sfx.js';
 
 export function mountUI(game, store) {
-  const sceneView = () => ctx.state.node?.app?.id || 'game';
+  const sceneView = () => ctx.state.node?.app?.id || (game.waitsAtHome(ctx.state.node) ? 'home' : 'game');
   const router = createRouter(sceneView, view => {
     if (view !== ctx.state.node?.app?.id) return false;
     const next = game.leaveApp();

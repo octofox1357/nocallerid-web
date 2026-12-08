@@ -8,7 +8,7 @@ export const sceneFor = (ctx, appId) => (ctx.state.node?.app?.id === appId ? ctx
 export const pick = (ctx, c) => () => ctx.go(ctx.game.choose(c.i));
 
 export function sceneLine(l) {
-  if (l.kind !== 'say') return el('p', l.kind === 'sys' ? 'note' : 'hint', t(l.k));
+  if (l.kind !== 'say') return el('p', l.kind === 'screen' ? 'note' : 'hint', t(l.k));
   const e = el('span', l.who === 'me' ? 'rl me' : 'rl');
   e.append(el('b', '', t('who.' + l.who)), document.createTextNode(t(l.k)));
   if (l.v) e.onclick = () => playVoice(l.v, lang);

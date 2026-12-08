@@ -8,6 +8,8 @@ let errors = 0, warns = 0;
 const err = m => { errors++; console.log('ERROR', m); };
 const warn = m => { warns++; console.log('warn ', m); };
 const BANNED = /\((정답|실패|기본)|정답|오답|함정|실패하는|\[기본/;   // 선택지에 쓰면 안 되는 표시
+const KINDS = new Set(['caption', 'sound', 'narr', 'say', 'screen']);
+const VOICE_PREFIX = /^[^"“.]{0,12}목소리\s*[:：]/;                    // 말을 지문으로 적은 모양
 
 const owner = {};
 const APP_IDS = new Set(['vmail', 'calls', 'settings', 'photos', 'web', 'homeeye']);
@@ -43,6 +45,15 @@ for (const f of eps) {
     if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(n.time || '') || !(n.batt >= 0 && n.batt <= 100)) err(`${d.id}.${id} time(YYYY-MM-DDTHH:MM)·batt(0~100) 필요`);
     (n.lines || []).map(l => l.sfx).filter(Boolean).forEach(s => { if (!fs.existsSync(path.join(root, 'assets/sfx', s + '.wav'))) err(`${d.id}.${id} 효과음 파일 없음: ${s}`); });
     if (n.peer) need(n.peer);
+    // 줄 종류마다 화면 모양이 하나다 (docs/STRUCTURE.md)
+    (n.lines || []).forEach((l, i) => {
+      const at = `${d.id}.${id} ${l.k}`;
+      if (!KINDS.has(l.kind)) err(`${at} 없는 줄 종류: ${l.kind}`);
+      if (l.kind === 'screen' && !n.app) err(`${at} screen 은 앱 장면에서만`);
+      if (l.kind === 'caption' && i !== 0) err(`${at} caption 은 장면의 첫 줄에만`);
+      if (l.kind === 'say') { if (!dict['who.' + l.who]) err(`${at} say 에는 who 와 그 이름 문구가 필요하다`); }
+      else if (VOICE_PREFIX.test(dict[l.k] || '')) err(`${at} 사람이 한 말은 say 로 적는다`);
+    });
     // 버튼은 고를 것이 있거나 입으로 하는 말에만 둔다
     const cs = n.choices || [];
     cs.forEach(c => {

@@ -55,6 +55,7 @@ export function homeApp(ctx) {
     const chip = $('ongoing');
     chip.textContent = t('home.ongoing');
     chip.onclick = () => ctx.show(ctx.sceneView());
+    chip.style.display = ctx.sceneView() === 'home' ? 'none' : '';   // 돌아갈 장면 화면이 없다
     $('grid').innerHTML = '';
     $('dock').innerHTML = '';
     const list = (APPS[game.phone] || APPS.temp).filter(a => !a.after || game.s.seen[a.after]);

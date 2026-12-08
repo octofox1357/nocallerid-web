@@ -48,8 +48,8 @@ export const hideRing = () => { $('incoming').classList.remove('on'); $('side').
 export function showRing(n, choices, onPick) {
   const r = n.ring;
   const pick = i => { if (!choices.some(c => c.i === i)) return; hideRing(); stopRing(); onPick(i); };
-  const caption = (n.lines || []).filter(l => l.kind === 'sys' || l.kind === 'narr');
-  $('rcap').replaceChildren(...caption.map(l => el('div', '', t(l.k))));
+  const above = (n.lines || []).filter(l => l.kind !== 'say');
+  $('rcap').replaceChildren(...above.map(l => el('div', l.kind, t(l.k))));
   $('rname').textContent = t(r.name);
   $('rav').textContent = initial(r.name);
   $('rstat').textContent = t('ring.incoming');
