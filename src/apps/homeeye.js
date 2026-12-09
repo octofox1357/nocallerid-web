@@ -65,7 +65,11 @@ export function homeEyeApp(ctx) {
       const online = !!n?.wifi;
       const status = online ? 'homeeye.connected' : clips || choices.length ? 'homeeye.offline' : 'homeeye.online';
       w.replaceChildren(el('p', 'note', t(status)));
-      if (clips) { w.append(...clips.map(c => clipCard(c, online))); return; }
+      if (clips) {
+        if (online) w.append(el('p', 'hint', t('homeeye.stopped')));     // 오늘 일은 왜 안 찍혔는지
+        w.append(...clips.map(c => clipCard(c, online)));
+        return;
+      }
       w.append(el('p', 'note', t('homeeye.clips')));
       if (!choices.length) return;
       let typed = '';

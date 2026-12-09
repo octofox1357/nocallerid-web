@@ -87,7 +87,7 @@
      "to": "chat0",
      "hangup": {
       "name": "ring.harin",
-      "dur": "1:42"
+      "dur": "0:31"
      },
      "say": true
     }
@@ -141,6 +141,10 @@
     {
      "k": "ep1.s.0",
      "kind": "caption"
+    },
+    {
+     "k": "ep1.s.why",
+     "kind": "narr"
     },
     {
      "k": "ep1.s.1",
@@ -468,7 +472,7 @@
      "to": "after",
      "hangup": {
       "name": "ring.police",
-      "dur": "4:12"
+      "dur": "0:58"
      },
      "auto": true
     }
@@ -625,6 +629,11 @@
      "kind": "say",
      "who": "woman",
      "v": "ep1_fv_0d"
+    },
+    {
+     "k": "ep1.fv.1",
+     "kind": "say",
+     "who": "me"
     }
    ],
    "choices": [
@@ -648,6 +657,10 @@
      {
       "k": "ep1.fv.r0",
       "who": "peer"
+     },
+     {
+      "k": "ep1.fv.r1",
+      "who": "me"
      }
     ],
     "contact": "unk",
@@ -752,7 +765,6 @@
    "call": true,
    "peer": "ring.police",
    "time": "2026-11-14T16:46",
-   "charging": true,
    "batt": 21
   },
   "doorlie": {
@@ -793,7 +805,6 @@
    "call": true,
    "peer": "ring.police",
    "time": "2026-11-14T16:46",
-   "charging": true,
    "batt": 21
   },
   "f1": {
@@ -821,7 +832,6 @@
    "call": true,
    "peer": "ring.police",
    "time": "2026-11-14T16:46",
-   "charging": true,
    "batt": 21
   },
   "f1_1": {
@@ -851,15 +861,13 @@
     }
    ],
    "time": "2026-11-14T16:46",
-   "charging": true,
    "batt": 21
   },
   "f1_f": {
    "type": "fail",
    "back": "door",
    "time": "2026-11-14T16:46",
-   "batt": 21,
-   "charging": true
+   "batt": 21
   },
   "f2": {
    "type": "scene",
@@ -877,8 +885,7 @@
     }
    ],
    "time": "2026-11-14T16:46",
-   "batt": 21,
-   "charging": true
+   "batt": 21
   },
   "f2_1": {
    "type": "scene",
@@ -896,15 +903,13 @@
     }
    ],
    "time": "2026-11-14T16:46",
-   "batt": 21,
-   "charging": true
+   "batt": 21
   },
   "f2_f": {
    "type": "fail",
    "back": "door",
    "time": "2026-11-14T16:46",
-   "batt": 21,
-   "charging": true
+   "batt": 21
   },
   "safe": {
    "type": "scene",
@@ -952,7 +957,6 @@
     }
    ],
    "time": "2026-11-14T16:47",
-   "charging": true,
    "batt": 21
   },
   "ring": {
@@ -993,7 +997,7 @@
     "m": 2
    },
    "time": "2026-11-14T16:48",
-   "batt": 24
+   "batt": 20
   },
   "f3": {
    "type": "scene",
@@ -1020,7 +1024,7 @@
    ],
    "call": true,
    "time": "2026-11-14T16:48",
-   "batt": 24
+   "batt": 20
   },
   "f3_1": {
    "type": "scene",
@@ -1044,13 +1048,13 @@
     }
    ],
    "time": "2026-11-14T16:48",
-   "batt": 24
+   "batt": 20
   },
   "f3_f": {
    "type": "fail",
    "back": "ring",
    "time": "2026-11-14T16:48",
-   "batt": 24
+   "batt": 20
   },
   "f4": {
    "type": "scene",
@@ -1062,7 +1066,7 @@
     }
    ],
    "time": "2026-11-14T16:48",
-   "batt": 24,
+   "batt": 20,
    "ring": {
     "name": "ring.stranger",
     "a": null,
@@ -1087,13 +1091,13 @@
     }
    ],
    "time": "2026-11-14T16:48",
-   "batt": 24
+   "batt": 20
   },
   "f4_f": {
    "type": "fail",
    "back": "ring",
    "time": "2026-11-14T16:48",
-   "batt": 24
+   "batt": 20
   },
   "mute": {
    "type": "scene",
@@ -1133,7 +1137,7 @@
     "name": "ring.stranger"
    },
    "time": "2026-11-14T16:48",
-   "batt": 24,
+   "batt": 20,
    "notify": {
     "app": "calls",
     "text": "rec.c3.head"

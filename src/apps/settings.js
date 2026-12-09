@@ -35,7 +35,7 @@ export function settingsApp(ctx) {
     const choices = n.app?.id === 'settings' ? game.visibleChoices(n) : [];
     const toggle = key => {
       const done = isDone(n, key);
-      const on = key === 'air' ? done : !done;
+      const on = key === 'air' ? done : !done && !(key === 'data' && isDone(n, 'air'));
       const r = row(ICONS[key], t('setting.' + key), t(on ? 'setting.on' : 'setting.off'));
       r.classList.add('sw');
       if (on) r.classList.add('on');

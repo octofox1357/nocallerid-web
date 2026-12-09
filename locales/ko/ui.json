@@ -94,7 +94,7 @@
  "share.cancel": "취소",
  "share.vmail": "음성 메시지",
  "share.memo": "메모",
- "homeeye.clips": "저장된 영상 3개 · 현관 / 거실 / 문 앞 복도 · 10/3 밤",
+ "homeeye.clips": "저장된 영상 3개 · 문 앞 복도 / 현관 / 안쪽 복도 · 10/4 밤",
  "homeeye.offline": "서버에 연결할 수 없습니다.",
  "homeeye.online": "서버에 연결하는 중",
  "homeeye.connected": "서버에 연결됨",
@@ -105,5 +105,6 @@
  "vmail.read": "글로 보기",
  "coach.hold": "길게 눌러 {name}에게 보내기",
  "coach.what": "사진 · 녹음 · 검색 기록 · 문자",
- "fail.wiped": "사진, 메시지, 통화 기록을 지우는 중"
+ "fail.wiped": "사진, 메시지, 통화 기록을 지우는 중",
+ "homeeye.stopped": "녹화 꺼짐 · 10/4 22:39 이후 저장된 영상 없음"
 }
