@@ -66,7 +66,7 @@ export function settingsApp(ctx) {
       ...group('set.group.sound', sound),
       ...group('set.group.phone', about),
     );
-    w.append(el('p', 'hint', t('settings.hint')), restart);
+    w.append(el('p', 'hint settings-end', t('settings.hint')), restart);
   }
   return { render };
 }

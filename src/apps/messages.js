@@ -29,7 +29,9 @@ export function messagesApp(ctx) {
   function conversation(w, th) {
     const back = el('button', 'back', t('sms.back'));
     back.onclick = () => { if (leaving()) { ctx.leave('sms'); return; } state.thread = null; render(); };
-    w.append(back, el('p', 'threadname', t(th.name)));
+    const head = el('div', 'thead');
+    head.append(back, el('p', 'threadname', t(th.name)));
+    w.append(head);
     let date = '';
     th.msgs.forEach(m => {
       if (day(m.at) !== date) { date = day(m.at); w.append(el('p', 'daysep', date)); }

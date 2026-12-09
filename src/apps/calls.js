@@ -45,7 +45,7 @@ export function callsApp(ctx) {
     w.innerHTML = '';
     phoneTabs(ctx, 'calls');
     const list = all(), open = list.find(c => c.id === state.openCall);
-    if (open) { detail(w, open); return; }
+    if (open) { $('calls').querySelector('.tabs')?.remove(); detail(w, open); return; }
     state.openCall = null;
     if (!list.length) w.append(el('p', 'hint', t('calls.empty')));
     let date = '';
@@ -59,8 +59,11 @@ export function callsApp(ctx) {
     const back = el('button', 'back', t('calls.back'));
     back.onclick = close;
     const head = el('div', 'who-head');
-    head.append(avatar(callName(c), 'big'), el('h4', '', callName(c)), el('p', 'number', c.number || ''),
-      el('p', 'hint', `${dateLabel(c.at)} ${hm(c.at)}`), el('p', 'hint', c.head ? t(c.head) : ''));
+    const info = el('div', 'grow');
+    info.append(el('h4', '', callName(c)),
+      el('p', 'hint', [c.number, `${dateLabel(c.at)} ${hm(c.at)}`].filter(Boolean).join(' · ')),
+      el('p', 'hint', c.head ? t(c.head) : ''));
+    head.append(avatar(callName(c)), info);
     w.append(back, sendable(ctx, head, c.id));
     (c.lines || []).forEach(({ k, who }) => {
       const e = el('span', 'rl');

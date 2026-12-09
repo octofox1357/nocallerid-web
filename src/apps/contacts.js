@@ -2,6 +2,7 @@
 import { $, el } from '../phone/dom.js';
 import { t } from '../i18n/i18n.js';
 import { avatar } from '../phone/avatar.js';
+import { icon } from '../phone/icons.js';
 import { phoneTabs } from './calls.js';
 
 export function contactsApp(ctx) {
@@ -14,7 +15,7 @@ export function contactsApp(ctx) {
       .filter(r => r.contact === id && r.head).map(r => t(r.head)).join(' / ');
     const h = el('h4');
     const text = el('span', 'grow');
-    text.append(document.createTextNode(t('contact.' + id) + (game.s.notes[id] ? ' 📝' : '')), el('br'), el('small', '', calls || t('contacts.nocalls')));
+    text.append(document.createTextNode(t('contact.' + id)), ...(game.s.notes[id] ? [icon('memo', 'note-i')] : []), el('br'), el('small', '', calls || t('contacts.nocalls')));
     h.className = 'row';
     h.append(avatar(t('contact.' + id)), text);
     const body = el('div');

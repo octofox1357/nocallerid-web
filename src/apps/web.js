@@ -12,7 +12,7 @@ export function webApp(ctx) {
       $('web').querySelector('.bar b').textContent = t('app.web');
       const w = $('web').querySelector('.body');
       const bar = el('div', 'urlbar');
-      bar.append(icon('search'), el('span', '', t('web.title')));
+      bar.append(el('span', '', t('web.title')));
       w.replaceChildren(bar);
       let date = '', list = null;
       const entries = game.list('web');
