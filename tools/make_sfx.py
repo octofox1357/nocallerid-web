@@ -65,6 +65,23 @@ def breath():
     return noise * env
 
 
+def drawer():
+    x = t(1.3)
+    slide = lowpass(rng.standard_normal(len(x)), 1800) * np.where(x < 0.45, np.sin(np.pi * x / 0.45), 0)
+    slide += lowpass(rng.standard_normal(len(x)), 1800) * np.where((x > 0.75) & (x < 1.1), np.sin(np.pi * (x - 0.75) / 0.35), 0)
+    knock = np.where(x > 1.1, np.sin(2 * np.pi * 130 * x) * np.exp(-30 * np.clip(x - 1.1, 0, None)), 0)
+    return slide + 0.5 * knock
+
+
+def wheels():
+    x = t(2.4)
+    roll = lowpass(rng.standard_normal(len(x)), 500) * 3
+    for at in np.arange(0.15, 2.2, 0.17):           # 마루 틈마다 덜컥
+        i = int(SR * at)
+        roll[i:i + 900] += rng.standard_normal(900) * np.exp(-np.arange(900) / 160) * 0.8
+    return roll * np.sin(np.pi * x / x[-1]) ** 0.6
+
+
 def save(name, x, peak):
     x = x / np.max(np.abs(x)) * peak
     with wave.open(str(OUT / f'{name}.wav'), 'wb') as w:
@@ -79,3 +96,5 @@ if __name__ == '__main__':
     save('microwave', microwave(), 0.8)
     save('ironDoor', iron_door(), 0.5)
     save('breath', breath(), 0.6)
+    save('drawer', drawer(), 0.5)
+    save('wheels', wheels(), 0.5)

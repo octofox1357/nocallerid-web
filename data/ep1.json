@@ -598,13 +598,8 @@
     {
      "k": "ep1.fv.0",
      "kind": "say",
-     "who": "x2",
-     "v": "ep1_fv_0"
-    },
-    {
-     "k": "ep1.fv.1",
-     "kind": "sound",
-     "sfx": "ironDoor"
+     "who": "woman",
+     "v": "ep1_fv_0b"
     }
    ],
    "choices": [
@@ -619,7 +614,7 @@
        "label": "hangup.nolink"
       }
      },
-     "tap": true
+     "auto": true
     }
    ],
    "rec": {
@@ -628,12 +623,6 @@
      {
       "k": "ep1.fv.r0",
       "who": "peer"
-     },
-     {
-      "k": "ep1.fv.r1"
-     },
-     {
-      "k": "ep1.fv.r2"
      }
     ],
     "contact": "unk",
@@ -643,7 +632,8 @@
    "time": "2026-11-14T16:45",
    "batt": 21,
    "charging": true,
-   "remoteEnd": true
+   "remoteEnd": true,
+   "peer": "ring.blocked"
   },
   "door": {
    "type": "scene",
@@ -816,13 +806,13 @@
      "k": "ep1.safe.1",
      "kind": "say",
      "who": "x3",
-     "v": "ep1_safe_1"
+     "v": "ep1_safe_1b"
     },
     {
      "k": "ep1.safe.2",
      "kind": "say",
-     "who": "man",
-     "v": "ep1_safe_2"
+     "who": "x3",
+     "v": "ep1_safe_2b"
     },
     {
      "k": "ep1.safe.3",
@@ -1008,15 +998,20 @@
    "type": "scene",
    "lines": [
     {
+     "k": "ep1.mute.1",
+     "kind": "sound",
+     "sfx": "drawer"
+    },
+    {
      "k": "ep1.mute.2",
      "kind": "sound",
-     "sfx": "breath"
+     "sfx": "wheels"
     },
     {
      "k": "ep1.mute.3",
      "kind": "say",
      "who": "man",
-     "v": "ep1_mute_3"
+     "v": "ep1_mute_3b"
     },
     {
      "k": "ep1.mute.4",

@@ -124,5 +124,25 @@
   "v": "man",
   "tags": "[friendly] [calm]",
   "fx": "line_noise"
+ },
+ "ep1_fv_0b": {
+  "v": "harin",
+  "tags": "[calm] [quiet]",
+  "fx": "clone"
+ },
+ "ep1_safe_1b": {
+  "v": "man",
+  "tags": "[casual]",
+  "fx": "door"
+ },
+ "ep1_safe_2b": {
+  "v": "man",
+  "tags": "[friendly] [calm]",
+  "fx": "door"
+ },
+ "ep1_mute_3b": {
+  "v": "man",
+  "tags": "[casual] [quiet]",
+  "fx": "door"
  }
 }
