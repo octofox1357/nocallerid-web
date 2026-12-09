@@ -665,31 +665,130 @@
     {
      "k": "ep1.door.1",
      "kind": "narr"
-    },
-    {
-     "k": "ep1.door.2",
-     "kind": "say",
-     "who": "man",
-     "v": "ep1_door_2"
     }
    ],
    "choices": [
     {
      "k": "ep1.door.c0",
-     "to": "f1"
-    },
-    {
-     "k": "ep1.door.c1",
-     "to": "safe"
-    },
-    {
-     "k": "ep1.door.c2",
-     "to": "f2"
+     "to": "doorring",
+     "tap": true
     }
    ],
    "time": "2026-11-14T16:45",
-   "batt": 21,
-   "charging": true
+   "charging": true,
+   "batt": 21
+  },
+  "doorring": {
+   "type": "scene",
+   "lines": [],
+   "choices": [
+    {
+     "k": "ep1.doorring.c0",
+     "to": "doorcall"
+    }
+   ],
+   "ring": {
+    "name": "ring.police",
+    "a": 0,
+    "d": null,
+    "m": null
+   },
+   "time": "2026-11-14T16:46",
+   "charging": true,
+   "batt": 21
+  },
+  "doorcall": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep1.doorcall.0",
+     "kind": "narr"
+    },
+    {
+     "k": "ep1.doorcall.1",
+     "kind": "say",
+     "who": "man",
+     "v": "ep1_doorcall_1"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.doorcall.c0",
+     "to": "doorlie",
+     "say": true
+    },
+    {
+     "k": "ep1.doorcall.c1",
+     "to": "f1",
+     "say": true
+    },
+    {
+     "k": "ep1.doorcall.c2",
+     "to": "f2",
+     "hangup": {
+      "name": "ring.police",
+      "dur": "0:09"
+     }
+    }
+   ],
+   "rec": {
+    "id": "c4",
+    "lines": [
+     {
+      "k": "ep1.doorcall.r0",
+      "who": "peer"
+     }
+    ],
+    "contact": "pol",
+    "head": "rec.c4.head",
+    "number": "010-0417-2093"
+   },
+   "call": true,
+   "peer": "ring.police",
+   "time": "2026-11-14T16:46",
+   "charging": true,
+   "batt": 21
+  },
+  "doorlie": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep1.doorlie.0",
+     "kind": "say",
+     "who": "man",
+     "v": "ep1_doorlie_0"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.doorlie.c0",
+     "to": "safe",
+     "hangup": {
+      "name": "ring.police",
+      "dur": "0:19"
+     },
+     "auto": true
+    }
+   ],
+   "rec": {
+    "id": "c4",
+    "lines": [
+     {
+      "k": "ep1.doorlie.r0",
+      "who": "me"
+     },
+     {
+      "k": "ep1.doorlie.r1",
+      "who": "peer"
+     }
+    ]
+   },
+   "remoteEnd": true,
+   "call": true,
+   "peer": "ring.police",
+   "time": "2026-11-14T16:46",
+   "charging": true,
+   "batt": 21
   },
   "f1": {
    "type": "scene",
@@ -697,71 +796,62 @@
     {
      "k": "ep1.f1.0",
      "kind": "say",
-     "who": "intercom"
-    },
-    {
-     "k": "ep1.f1.1",
-     "kind": "narr"
+     "who": "man",
+     "v": "ep1_f1_0"
     }
    ],
    "choices": [
     {
      "k": "ep1.f1.c0",
      "to": "f1_1",
-     "tap": true
+     "tap": true,
+     "hangup": {
+      "name": "ring.police",
+      "dur": "0:15"
+     }
     }
    ],
-   "time": "2026-11-14T16:45",
-   "batt": 21,
-   "charging": true
+   "remoteEnd": true,
+   "call": true,
+   "peer": "ring.police",
+   "time": "2026-11-14T16:46",
+   "charging": true,
+   "batt": 21
   },
   "f1_1": {
    "type": "scene",
    "lines": [
     {
      "k": "ep1.f1_1.0",
-     "kind": "say",
-     "who": "x3"
+     "kind": "sound",
+     "sfx": "doorFail"
     },
     {
      "k": "ep1.f1_1.1",
-     "kind": "narr"
+     "kind": "sound",
+     "sfx": "doorFail"
+    },
+    {
+     "k": "ep1.f1_1.2",
+     "kind": "sound",
+     "sfx": "doorOpen"
     }
    ],
    "choices": [
     {
      "k": "ep1.f1_1.c0",
-     "to": "f1_2",
-     "tap": true
-    }
-   ],
-   "time": "2026-11-14T16:45",
-   "batt": 21,
-   "charging": true
-  },
-  "f1_2": {
-   "type": "scene",
-   "lines": [
-    {
-     "k": "ep1.f1_2.0",
-     "kind": "narr"
-    }
-   ],
-   "choices": [
-    {
-     "k": "ep1.f1_2.c0",
      "to": "f1_f",
      "tap": true
     }
    ],
-   "time": "2026-11-14T16:45",
-   "batt": 21,
-   "charging": true
+   "time": "2026-11-14T16:46",
+   "charging": true,
+   "batt": 21
   },
   "f1_f": {
    "type": "fail",
    "back": "door",
-   "time": "2026-11-14T16:45",
+   "time": "2026-11-14T16:46",
    "batt": 21,
    "charging": true
   },
@@ -780,7 +870,7 @@
      "tap": true
     }
    ],
-   "time": "2026-11-14T16:45",
+   "time": "2026-11-14T16:46",
    "batt": 21,
    "charging": true
   },
@@ -799,14 +889,14 @@
      "tap": true
     }
    ],
-   "time": "2026-11-14T16:45",
+   "time": "2026-11-14T16:46",
    "batt": 21,
    "charging": true
   },
   "f2_f": {
    "type": "fail",
    "back": "door",
-   "time": "2026-11-14T16:45",
+   "time": "2026-11-14T16:46",
    "batt": 21,
    "charging": true
   },
@@ -815,19 +905,17 @@
    "lines": [
     {
      "k": "ep1.safe.0",
-     "kind": "narr"
+     "kind": "sound",
+     "sfx": "footsteps"
     },
     {
      "k": "ep1.safe.1",
-     "kind": "say",
-     "who": "x3",
-     "v": "ep1_safe_1b"
+     "kind": "narr"
     },
     {
      "k": "ep1.safe.2",
-     "kind": "say",
-     "who": "x3",
-     "v": "ep1_safe_2b"
+     "kind": "sound",
+     "sfx": "doorFail"
     },
     {
      "k": "ep1.safe.3",
@@ -836,13 +924,18 @@
     },
     {
      "k": "ep1.safe.4",
+     "kind": "narr"
+    },
+    {
+     "k": "ep1.safe.5",
      "kind": "sound",
-     "sfx": "doorFail"
+     "sfx": "doorOpen"
     },
     {
      "k": "ep1.safe.6",
-     "kind": "sound",
-     "sfx": "doorOpen"
+     "kind": "say",
+     "who": "man",
+     "v": "ep1_safe_6"
     }
    ],
    "choices": [
@@ -852,9 +945,9 @@
      "tap": true
     }
    ],
-   "time": "2026-11-14T16:45",
-   "batt": 21,
-   "charging": true
+   "time": "2026-11-14T16:47",
+   "charging": true,
+   "batt": 21
   },
   "ring": {
    "type": "scene",
@@ -972,7 +1065,13 @@
   },
   "f4_1": {
    "type": "scene",
-   "lines": [],
+   "lines": [
+    {
+     "k": "ep1.f4_1.0",
+     "kind": "sound",
+     "sfx": "footsteps"
+    }
+   ],
    "choices": [
     {
      "k": "ep1.f4_1.c0",
@@ -981,19 +1080,7 @@
     }
    ],
    "time": "2026-11-14T16:48",
-   "batt": 24,
-   "notify": {
-    "app": "sms",
-    "text": "ep1.f4_1.msg",
-    "stay": true,
-    "thread": "stranger"
-   },
-   "post": [
-    {
-     "thread": "stranger",
-     "k": "ep1.f4_1.msg"
-    }
-   ]
+   "batt": 24
   },
   "f4_f": {
    "type": "fail",
@@ -1035,7 +1122,8 @@
      }
     ],
     "head": "rec.c3.head",
-    "missed": true
+    "missed": true,
+    "name": "ring.stranger"
    },
    "time": "2026-11-14T16:48",
    "batt": 24,

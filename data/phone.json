@@ -284,11 +284,6 @@
     ]
    },
    {
-    "id": "stranger",
-    "name": "ring.blocked",
-    "msgs": []
-   },
-   {
     "id": "jp",
     "name": "ph.num.jp",
     "msgs": []

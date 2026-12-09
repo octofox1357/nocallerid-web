@@ -190,6 +190,7 @@ export class Game {
       const o = recs[r.id] ||= { lines: [], contact: null, head: null, number: null, missed: false, at: n.time };
       if (r.contact) { o.contact = r.contact; contacts[r.contact] = true; }
       if (r.head) o.head = r.head;
+      if (r.name) o.name = r.name;
       if (r.number) o.number = r.number;
       if (r.missed) o.missed = true;
       o.lines.push(...r.lines);
