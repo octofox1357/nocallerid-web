@@ -372,7 +372,8 @@
     },
     {
      "k": "ep1.p1.c1",
-     "to": "p2b"
+     "to": "p2b",
+     "f": "probed"
     },
     {
      "k": "ep1.p1.c2",
@@ -431,7 +432,8 @@
     },
     {
      "k": "ep1.p1h.c1",
-     "to": "p2b"
+     "to": "p2b",
+     "f": "probed"
     }
    ],
    "rec": {
@@ -515,7 +517,8 @@
     },
     {
      "k": "ep1.p2.c1",
-     "to": "p2s"
+     "to": "p2s",
+     "f": "probed"
     }
    ],
    "rec": {
@@ -747,7 +750,38 @@
      "kind": "say",
      "who": "woman",
      "v": "ep1_fv_0d"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.fv.c1",
+     "to": "fvy"
     },
+    {
+     "k": "ep1.fv.c2",
+     "to": "fvt"
+    }
+   ],
+   "rec": {
+    "id": "c2",
+    "lines": [
+     {
+      "k": "ep1.fv.r0",
+      "who": "peer"
+     }
+    ],
+    "contact": "unk",
+    "head": "rec.c2.head"
+   },
+   "call": true,
+   "time": "2026-11-14T16:45",
+   "batt": 21,
+   "charging": true,
+   "peer": "ring.blocked"
+  },
+  "fvy": {
+   "type": "scene",
+   "lines": [
     {
      "k": "ep1.fv.1",
      "kind": "say",
@@ -773,23 +807,66 @@
     "id": "c2",
     "lines": [
      {
-      "k": "ep1.fv.r0",
-      "who": "peer"
-     },
-     {
       "k": "ep1.fv.r1",
       "who": "me"
      }
-    ],
-    "contact": "unk",
-    "head": "rec.c2.head"
+    ]
    },
-   "call": true,
-   "time": "2026-11-14T16:45",
-   "batt": 21,
-   "charging": true,
    "remoteEnd": true,
-   "peer": "ring.blocked"
+   "call": true,
+   "peer": "ring.blocked",
+   "time": "2026-11-14T16:45",
+   "batt": 21
+  },
+  "fvt": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep1.fvt.0",
+     "kind": "say",
+     "who": "me"
+    },
+    {
+     "k": "ep1.fvt.1",
+     "kind": "say",
+     "who": "woman",
+     "v": "ep1_fvt_1"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.fv.c0",
+     "to": "door",
+     "hangup": {
+      "name": "ring.blocked",
+      "dur": "0:14",
+      "then": {
+       "name": "ring.blocked",
+       "label": "hangup.nolink"
+      }
+     },
+     "auto": true
+    }
+   ],
+   "rec": {
+    "id": "c2",
+    "head": "rec.c2t.head",
+    "lines": [
+     {
+      "k": "ep1.fvt.r0",
+      "who": "me"
+     },
+     {
+      "k": "ep1.fvt.r1",
+      "who": "peer"
+     }
+    ]
+   },
+   "remoteEnd": true,
+   "call": true,
+   "peer": "ring.blocked",
+   "time": "2026-11-14T16:45",
+   "batt": 21
   },
   "door": {
    "type": "scene",
@@ -811,7 +888,8 @@
     },
     {
      "k": "ep1.door.c1",
-     "to": "doorear"
+     "to": "doorear",
+     "f": "ear"
     }
    ],
    "time": "2026-11-14T16:45",
@@ -917,7 +995,19 @@
      "k": "ep1.doorcall.1",
      "kind": "say",
      "who": "man",
-     "v": "ep1_doorcall_1b"
+     "v": "ep1_doorcall_1b",
+     "not": [
+      "probed"
+     ]
+    },
+    {
+     "k": "ep1.doorcall.1p",
+     "kind": "say",
+     "who": "man",
+     "v": "ep1_doorcall_1p",
+     "need": [
+      "probed"
+     ]
     }
    ],
    "choices": [
@@ -949,7 +1039,17 @@
     "lines": [
      {
       "k": "ep1.doorcall.r0",
-      "who": "peer"
+      "who": "peer",
+      "not": [
+       "probed"
+      ]
+     },
+     {
+      "k": "ep1.doorcall.r0p",
+      "who": "peer",
+      "need": [
+       "probed"
+      ]
      }
     ],
     "contact": "pol",
@@ -1138,6 +1238,13 @@
   "safe": {
    "type": "scene",
    "lines": [
+    {
+     "k": "ep1.safe.ear",
+     "kind": "sound",
+     "need": [
+      "ear"
+     ]
+    },
     {
      "k": "ep1.safe.0",
      "kind": "sound",
@@ -1753,7 +1860,49 @@
    "batt": 19,
    "noloc": true,
    "air": true,
-   "wifi": true
+   "wifi": true,
+   "tally": [
+    {
+     "k": "ep1.t.cake",
+     "seen": "told1"
+    },
+    {
+     "k": "ep1.t.repair",
+     "seen": "told2w"
+    },
+    {
+     "k": "ep1.t.affil",
+     "seen": "p2b"
+    },
+    {
+     "k": "ep1.t.bring",
+     "seen": "p2s"
+    },
+    {
+     "k": "ep1.t.where",
+     "seen": "p1h"
+    },
+    {
+     "k": "ep1.t.knob",
+     "seen": "doorear"
+    },
+    {
+     "k": "ep1.t.verify",
+     "seen": "doorverify"
+    },
+    {
+     "k": "ep1.t.gom",
+     "seen": "fvt"
+    },
+    {
+     "k": "ep1.t.cams",
+     "watch": [
+      "cam_door",
+      "cam_entry",
+      "cam_living"
+     ]
+    }
+   ]
   }
  }
 }

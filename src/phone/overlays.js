@@ -46,10 +46,10 @@ export function showHangup(h, next) {
 export const hideRing = () => { $('incoming').classList.remove('on'); $('side').onclick = null; $('device').classList.remove('ringing'); };
 
 // n.ring 의 a(받기)·d(거절)·m(무음)은 선택지 번호다. onPick 에 그 번호를 넘긴다.
-export function showRing(n, choices, onPick) {
+export function showRing(n, choices, onPick, lines = n.lines || []) {
   const r = n.ring;
   const pick = i => { if (!choices.some(c => c.i === i)) return; hideRing(); stopRing(); onPick(i); };
-  const above = (n.lines || []).filter(l => l.kind !== 'say');
+  const above = lines.filter(l => l.kind !== 'say');
   $('rcap').replaceChildren(...above.map(l => el('div', l.kind, t(l.k))));
   $('rname').textContent = t(r.name);
   $('rav').textContent = initial(r.name);

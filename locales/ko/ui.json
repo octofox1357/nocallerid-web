@@ -105,5 +105,7 @@
  "coach.hold": "길게 눌러 {name}에게 보내기",
  "coach.what": "사진 · 메모 · 녹음 · 검색 기록 · 문자",
  "fail.wiped": "사진, 메시지, 통화 기록을 지우는 중",
- "homeeye.stopped": "녹화 꺼짐 · 10/4 22:39 이후 저장된 영상 없음"
+ "homeeye.stopped": "녹화 꺼짐 · 10/4 22:39 이후 저장된 영상 없음",
+ "end.tally": "눈썰미 {n} / {m}",
+ "end.tally.none": "— — —"
 }

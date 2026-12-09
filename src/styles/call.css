@@ -67,6 +67,10 @@
 #game.pov .l.sound::before,#game.pov .l.sound::after{content:none}
 #game.pov .l.say{padding-left:12px;border-left:2px solid #e8eaed}
 #game.pov .l.say.me{border-left-color:#5f6368}
+#game.pov .l.tally-h{margin-top:2.2em}
+#game.pov .l.tally{font-family:inherit;font-size:.86em;line-height:1.55;margin:0 0 .6em;padding-left:12px;border-left:1px solid #33363a;color:#7d838a}
+#game.pov .l.tally.on{color:#d6d8db;border-left-color:#c0392b}
+#game.pov .l.tally.off{color:#4b4f54;letter-spacing:2px}
 #game.pov .say .words::before{content:'“'}
 #game.pov .say .words::after{content:'”'}
 #game.pov .l .who{color:#7d838a;text-align:left;margin-bottom:2px}

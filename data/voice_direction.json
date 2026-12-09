@@ -264,5 +264,15 @@
   "v": "man",
   "tags": "[casual] [evasive]",
   "fx": "line_noise"
+ },
+ "ep1_fvt_1": {
+  "v": "harin",
+  "tags": "[calm] [quiet]",
+  "fx": "clone"
+ },
+ "ep1_doorcall_1p": {
+  "v": "man",
+  "tags": "[casual] [annoyed]",
+  "fx": "line_noise"
  }
 }

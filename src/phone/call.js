@@ -26,7 +26,7 @@ export function createCallScreen(ctx) {
     else timer.reset();
     $('game').classList.toggle('pov', !n.call);     // 통화가 아니면 이야기 화면
     if (!n.call) { $('gstat').textContent = ''; $('gname').textContent = t('pov.label'); $('av').textContent = ''; return; }
-    const speaker = [...(n.lines || [])].reverse().find(l => l.kind === 'say' && l.who !== 'me');
+    const speaker = [...game.linesOf(n)].reverse().find(l => l.kind === 'say' && l.who !== 'me');
     // peer: 폰 화면에 뜬 발신 표시(위조될 수 있다). 없으면 목소리로 안 것.
     const name = n.peer ? t(n.peer) : speaker ? t('who.' + speaker.who) : t('phone.' + (n.phone || 'temp'));
     $('gname').textContent = name;
@@ -49,7 +49,7 @@ export function createCallScreen(ctx) {
     }
     log.append(p);
   }
-  const lines = n => (n.lines || []).forEach(line);
+  const lines = n => game.linesOf(n).forEach(line);
 
   // 글만 있는 줄은 읽을 만큼의 애니메이션이 끝나면 넘어간다 (타이머 없음)
   function beat(text, done) {
@@ -60,7 +60,7 @@ export function createCallScreen(ctx) {
   }
   // 한 줄씩: 줄의 소리가 끝나면 다음 줄. 다 보이면 then().
   function reveal(n, then) {
-    const list = n.lines || [], me = seq = { i: -1 };
+    const list = game.linesOf(n), me = seq = { i: -1 };
     const next = () => {
       if (seq !== me) return;
       log.querySelector('.beat')?.remove();
@@ -106,6 +106,12 @@ export function createCallScreen(ctx) {
   }
   function episodeEnd(n) {
     log.append(el('p', 'l caption', t(n.title)), el('p', 'l narr', t(n.body)));
+    const tally = game.tallyOf(n);
+    if (tally.length) {
+      const got = tally.filter(c => c.done).length;
+      log.append(el('p', 'l caption tally-h', t('end.tally', { n: got, m: tally.length })));
+      tally.forEach(c => log.append(el('p', 'l tally ' + (c.done ? 'on' : 'off'), c.done ? t(c.k) : t('end.tally.none'))));
+    }
     buttons([{ label: t('end.restart'), pick: ctx.restart }]);
   }
   const speak = n => { const q = game.cues(n); if (q.length) playQueue(q, lang, onSpoken); };
@@ -141,7 +147,7 @@ export function createCallScreen(ctx) {
     const choices = game.visibleChoices(n);
     if (n.ring) {
       lines(n);
-      showRing(n, choices, i => choiceItem(choices.find(c => c.i === i)).pick());
+      showRing(n, choices, i => choiceItem(choices.find(c => c.i === i)).pick(), game.linesOf(n));
       speak(n);
       return;
     }
@@ -151,7 +157,7 @@ export function createCallScreen(ctx) {
       offer(n.remoteEnd ? choices.filter(c => !c.tap) : choices, choiceItem);
     };
     // 처음 보는 장면은 한 줄씩, 본 장면은 한 번에
-    if (!game.revisit && (n.lines || []).length) {
+    if (!game.revisit && game.linesOf(n).length) {
       reveal(n, () => { act(); if (n.remoteEnd) remoteEnd(); log.scrollTop = n.call ? log.scrollHeight : log.scrollTop; });
       return;
     }

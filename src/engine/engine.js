@@ -29,6 +29,11 @@ export class Game {
   }
   start() { return this.enter(this.eps[this.s.ep].start); }
 
+  // 장면의 줄. need 의 플래그가 다 있고 not 의 플래그가 하나도 없을 때만 보인다(앞서 한 일이 메아리친다).
+  shows(l) { return !(l.need && !l.need.every(k => this.s.flags[k])) && !(l.not && l.not.some(k => this.s.flags[k])); }
+  linesOf(n = this.node()) { return (n?.lines || []).filter(l => this.shows(l)); }
+  // 1화 끝의 눈썰미: 장면(seen)을 겪었거나 영상(watch)을 다 봤으면 잡아낸 것
+  tallyOf(n) { return (n.tally || []).map(c => ({ k: c.k, done: c.seen ? !!this.s.seen[c.seen] : c.watch.every(id => this.s.watched?.[id]) })); }
   visibleChoices(n = this.node()) {
     return (n.choices || []).map((c, i) => ({ ...c, i }))
       .filter(c => !(c.once && this.s.flags[c.once]) && !(c.need && !c.need.every(k => this.s.flags[k])));
@@ -52,6 +57,8 @@ export class Game {
       }
     }
     after.forEach(x => delete this.s.seen[x]);
+    // 지워진 구간으로 들어가는 선택지가 세운 플래그도 함께 되돌린다 (자기 자신으로 돌아오는 선택지는 그대로)
+    [id, ...after].forEach(x => (this.node(x).choices || []).forEach(c => { if (c.f && after.has(c.to)) delete this.s.flags[c.f]; }));
     Object.entries(this.s.log).forEach(([thread, msgs]) => {
       this.s.log[thread] = msgs.filter(m => !after.has(m.from));
       if (this.s.log[thread].length < msgs.length) delete this.s.read[thread];
@@ -91,7 +98,7 @@ export class Game {
   openTargets(n) { return [...new Set(this.visibleChoices(n).filter(c => c.open && c.open !== '*').map(c => c.open))]; }
   // 조사 장면(explore)과 앱만 기다리는 장면은 이야기 화면 없이 폰에서 진행한다.
   waitsAtHome(n) {
-    return !!n && !n.app && !n.call && !n.ring && (n.type === 'explore' || (!(n.lines || []).length && this.openTargets(n).length > 0));
+    return !!n && !n.app && !n.call && !n.ring && (n.type === 'explore' || (!this.linesOf(n).length && this.openTargets(n).length > 0));
   }
   // 장면에 들어설 때 띄울 알림. need 의 플래그가 다 있을 때만.
   noticeOf(n) { return n.notify?.need?.some(k => !this.s.flags[k]) ? null : n.notify; }
@@ -102,7 +109,7 @@ export class Game {
     return this.phone;
   }
   // 장면에서 차례로 낼 소리: 줄에 sfx 가 있으면 그 자리에서 효과음, v 가 있으면 음성.
-  cues(n) { return (n.lines || []).flatMap(l => [...(l.sfx ? [{ sfx: l.sfx }] : []), ...(l.v ? [l.v] : [])]); }
+  cues(n) { return this.linesOf(n).flatMap(l => [...(l.sfx ? [{ sfx: l.sfx }] : []), ...(l.v ? [l.v] : [])]); }
 
   // ───── 폰 내용 ─────
   list(app) { return this.phones[this.phone]?.[app] || []; }
@@ -193,7 +200,7 @@ export class Game {
       if (r.name) o.name = r.name;
       if (r.number) o.number = r.number;
       if (r.missed) o.missed = true;
-      o.lines.push(...r.lines);
+      o.lines.push(...r.lines.filter(l => this.shows(l)));
     }
     return this.memo = { seen, size: ids.length, recs };
   }

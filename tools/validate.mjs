@@ -134,6 +134,17 @@ for (const f of eps) {
       if (n.rec.contact) need('contact.' + n.rec.contact);
     }
   }
+  // 줄의 need/not 플래그는 어딘가에서 세워지는 것이어야 하고, 1화 끝 결산은 실제 장면·영상을 가리켜야 한다
+  const setFlags = new Set(Object.values(N).flatMap(m => (m.choices || []).map(c => c.f).filter(Boolean)));
+  const clipIds = new Set(Object.values(N).flatMap(m => (m.clips || []).map(c => c.id)));
+  for (const [id, n] of Object.entries(N)) {
+    [...(n.lines || []), ...(n.rec?.lines || [])].forEach(l => [...(l.need || []), ...(l.not || [])].forEach(f => { if (!setFlags.has(f)) err(`${d.id}.${id} ${l.k} 없는 플래그: ${f}`); }));
+    (n.tally || []).forEach(c => {
+      need(c.k);
+      if (c.seen ? !N[c.seen] : !(c.watch || []).length) err(`${d.id}.${id} 결산 항목 ${c.k}: seen 장면 또는 watch 가 필요하다`);
+      (c.watch || []).forEach(w => { if (!clipIds.has(w)) err(`${d.id}.${id} 결산의 없는 영상: ${w}`); });
+    });
+  }
   Object.keys(readJSON(`locales/ko/${d.id}.json`)).forEach(k => { if (!used.has(k)) warn(`${d.id} 안 쓰는 문구: ${k}`); });
   // 실패 연쇄: 실패 장면으로 가는 선택지는 2~3단계 뒤에 디브리프. 각 단계는 선택지 1개(고를 것이 없으면 버튼을 두지 않는다)
   const seenChain = new Set();
