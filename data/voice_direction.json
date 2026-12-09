@@ -86,13 +86,13 @@
  "ep1_rec_a": {
   "v": "harin",
   "tags": "[calm] [casual]",
-  "fx": "line_noise",
+  "fx": "clone",
   "long_tags": ""
  },
  "ep1_rec_b": {
   "v": "harin",
   "tags": "[hesitant] [quiet]",
-  "fx": "line_noise",
+  "fx": "clone",
   "long_tags": ""
  },
  "ep1_rec_3b": {
@@ -144,5 +144,10 @@
   "v": "man",
   "tags": "[casual] [quiet]",
   "fx": "door"
+ },
+ "ep1_vorder_0": {
+  "v": "caller",
+  "tags": "[casual]",
+  "fx": "none"
  }
 }

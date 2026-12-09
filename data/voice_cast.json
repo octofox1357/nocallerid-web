@@ -20,6 +20,11 @@
    "id": "kZXuLalkoacs8aXwNWml",
    "name": "어머니_중년_NCID",
    "note": "Voice Design v4(60대 초반 걸걸한 중년)"
+  },
+  "caller": {
+   "id": "iP95p4xoKVk53GoZ742B",
+   "name": "Chris (stock)",
+   "note": "배달 주문 사서함의 남자. 재석과 다른 목소리여야 한다."
   }
  },
  "stability": {
