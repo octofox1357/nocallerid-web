@@ -1352,7 +1352,8 @@
     {
      "id": "cam_door",
      "name": "ep1.cam.door",
-     "at": "2026-10-04T22:38"
+     "at": "2026-10-04T22:38",
+     "sfx": "footsteps"
     },
     {
      "id": "cam_entry",
@@ -1440,7 +1441,8 @@
     {
      "id": "cam_door",
      "name": "ep1.cam.door",
-     "at": "2026-10-04T22:38"
+     "at": "2026-10-04T22:38",
+     "sfx": "footsteps"
     },
     {
      "id": "cam_entry",

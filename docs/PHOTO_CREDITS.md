@@ -23,4 +23,6 @@ no logos, no watermark, no readable signs." 장면별 문장을 이 앞에 붙�
 
 ## 영상
 
-`assets/video/cam_{door,entry,living}` 은 iOS판 DoorView 클립(`dv_e2_door_keypad`, `dv_e3_door_open`, `dv_door_walk_in`)을 H.264 로 변환한 것이다. 얼굴·간판·주소가 보이지 않는다.
+`assets/video/cam_door`(계단 센서등)와 `cam_entry`(현관문이 열림)는 iOS판 DoorView 클립(`dv_e2_stairs_lights`, `dv_e3_door_open`)을 H.264 로 변환한 것이다. 얼굴·간판·주소가 보이지 않는다.
+
+`cam_living`(주방)은 Higgsfield 이미지 두 장으로 만들었다: Nano Banana Pro, 1K, 3:4, 2026-12-09, 장당 2크레딧. 두 번째 장은 첫 장을 레퍼런스로 붙여(업로드 없이 "레퍼런스" 버튼) 같은 주방을 유지했다. 후드를 써서 얼굴이 보이지 않고, 전자레인지는 상표가 없다. ffmpeg 로 정지 이미지를 CCTV 처럼 이어(잡음, 서서히 확대, 암전) 영상으로 만들었다. 원본 PNG 는 `build/photo_raw/cam/`.
