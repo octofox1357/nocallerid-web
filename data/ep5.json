@@ -115,6 +115,9 @@
      "k": "ep5.hint",
      "need": [
       "w31"
+     ],
+     "not": [
+      "w40"
      ]
     },
     {
@@ -122,6 +125,9 @@
      "k": "ep5.hint",
      "need": [
       "w40"
+     ],
+     "not": [
+      "w31"
      ]
     }
    ],
@@ -197,6 +203,9 @@
      "k": "ep5.hint",
      "need": [
       "w12"
+     ],
+     "not": [
+      "w40"
      ]
     },
     {
@@ -204,6 +213,9 @@
      "k": "ep5.hint",
      "need": [
       "w40"
+     ],
+     "not": [
+      "w12"
      ]
     }
    ],
@@ -279,6 +291,9 @@
      "k": "ep5.hint",
      "need": [
       "w12"
+     ],
+     "not": [
+      "w31"
      ]
     },
     {
@@ -286,6 +301,9 @@
      "k": "ep5.hint",
      "need": [
       "w31"
+     ],
+     "not": [
+      "w12"
      ]
     }
    ],
@@ -366,12 +384,12 @@
    },
    "choices": [
     {
-     "k": "ep1.bell.c0",
+     "k": "ep5.bell.c0",
      "to": "e5_call",
      "f": "jae_ans"
     },
     {
-     "k": "ep2.ring.c1",
+     "k": "ep5.ring.c1",
      "to": "e5_text",
      "hangup": {
       "name": "ring.stranger",
@@ -398,7 +416,7 @@
    ],
    "choices": [
     {
-     "k": "ep1.told.c0",
+     "k": "ep5.told.c0",
      "leave": true,
      "linger": true,
      "to": "e5_wait"
@@ -620,7 +638,7 @@
    },
    "choices": [
     {
-     "k": "ep1.call1.c0",
+     "k": "ep5.call1.c0",
      "to": "e5_site"
     }
    ],

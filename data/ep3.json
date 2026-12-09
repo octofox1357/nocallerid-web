@@ -13,11 +13,11 @@
    },
    "choices": [
     {
-     "k": "ep1.bell.c0",
+     "k": "ep3.bell.c0",
      "to": "e3_real"
     },
     {
-     "k": "ep2.ring.c1",
+     "k": "ep3.ring.c1",
      "to": "e3_text",
      "hangup": {
       "name": "ring.cop",
@@ -46,7 +46,7 @@
    ],
    "choices": [
     {
-     "k": "ep1.told.c0",
+     "k": "ep3.told.c0",
      "leave": true,
      "linger": true,
      "to": "e3_kept1"
@@ -76,7 +76,7 @@
      "f": "cop_h"
     },
     {
-     "k": "ep1.doorverify.0",
+     "k": "ep3.doorverify.0",
      "to": "e3_real_v",
      "say": true,
      "f": "cop_v",
@@ -127,7 +127,7 @@
      "say": true
     },
     {
-     "k": "ep1.doorverify.0",
+     "k": "ep3.doorverify.0",
      "to": "e3_real_v",
      "say": true,
      "f": "cop_v",
@@ -204,7 +204,7 @@
     "id": "c6",
     "lines": [
      {
-      "k": "ep1.doorverify.0",
+      "k": "ep3.doorverify.0",
       "who": "me"
      },
      {
@@ -258,7 +258,7 @@
      ]
     },
     {
-     "k": "ep1.doorverify.0",
+     "k": "ep3.doorverify.0",
      "to": "e3_real_v",
      "say": true,
      "f": "cop_v",
@@ -425,7 +425,7 @@
    ],
    "choices": [
     {
-     "k": "ep1.told.c0",
+     "k": "ep3.told.c0",
      "leave": true,
      "linger": true,
      "to": "e3_mom",
@@ -589,7 +589,7 @@
    ],
    "choices": [
     {
-     "k": "ep1.told.c0",
+     "k": "ep3.told.c0",
      "leave": true,
      "linger": true,
      "to": "e3_exit",
@@ -617,7 +617,7 @@
    ],
    "choices": [
     {
-     "k": "ep1.told.c0",
+     "k": "ep3.told.c0",
      "leave": true,
      "linger": true,
      "to": "e3_exit",
@@ -645,7 +645,7 @@
    ],
    "choices": [
     {
-     "k": "ep1.told.c0",
+     "k": "ep3.told.c0",
      "leave": true,
      "linger": true,
      "to": "e3_exit",
@@ -673,7 +673,7 @@
    ],
    "choices": [
     {
-     "k": "ep1.told.c0",
+     "k": "ep3.told.c0",
      "leave": true,
      "linger": true,
      "to": "e3_exit",
@@ -782,7 +782,7 @@
    ],
    "choices": [
     {
-     "k": "ep1.cam.done",
+     "k": "ep3.cam.done",
      "to": "e3_end",
      "watch": true
     }

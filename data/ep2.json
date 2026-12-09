@@ -23,7 +23,6 @@
      },
      {
       "any": true,
-      "f": "sent_other",
       "to": "e2_so"
      }
     ]
@@ -33,14 +32,13 @@
      "k": "ep2.reply.none",
      "to": "e2_sn",
      "reply": "jp",
-     "silent": true,
-     "f": "sent_none"
+     "silent": true
     }
    ],
    "notify": {
     "app": "sms",
     "thread": "jp",
-    "text": "ep1.ping.notice",
+    "text": "ep2.ping.notice",
     "stay": true
    },
    "time": "2026-11-14T17:34",
@@ -64,7 +62,7 @@
    ],
    "choices": [
     {
-     "k": "ep1.told.c0",
+     "k": "ep2.told.c0",
      "to": "e2_mom",
      "leave": true,
      "linger": true,
@@ -92,7 +90,7 @@
    ],
    "choices": [
     {
-     "k": "ep1.told.c0",
+     "k": "ep2.told.c0",
      "to": "e2_mom",
      "leave": true,
      "linger": true,
@@ -120,7 +118,7 @@
    ],
    "choices": [
     {
-     "k": "ep1.told.c0",
+     "k": "ep2.told.c0",
      "to": "e2_mom",
      "leave": true,
      "linger": true,
@@ -148,7 +146,7 @@
    ],
    "choices": [
     {
-     "k": "ep1.told.c0",
+     "k": "ep2.told.c0",
      "to": "e2_mom",
      "leave": true,
      "linger": true
@@ -225,7 +223,7 @@
    ],
    "choices": [
     {
-     "k": "ep1.told.c0",
+     "k": "ep2.told.c0",
      "to": "e2_ring",
      "leave": true,
      "linger": true
@@ -252,7 +250,7 @@
    ],
    "choices": [
     {
-     "k": "ep1.told.c0",
+     "k": "ep2.told.c0",
      "to": "e2_ring",
      "leave": true,
      "linger": true
@@ -279,7 +277,7 @@
    ],
    "choices": [
     {
-     "k": "ep1.told.c0",
+     "k": "ep2.told.c0",
      "to": "e2_ring",
      "leave": true,
      "linger": true
@@ -302,7 +300,7 @@
    },
    "choices": [
     {
-     "k": "ep1.bell.c0",
+     "k": "ep2.bell.c0",
      "to": "e2_call"
     },
     {
@@ -335,11 +333,10 @@
    ],
    "choices": [
     {
-     "k": "ep1.told.c0",
+     "k": "ep2.told.c0",
      "to": "e2_gap",
      "leave": true,
-     "linger": true,
-     "f": "noanswer"
+     "linger": true
     }
    ],
    "time": "2026-11-14T19:41",
@@ -433,7 +430,7 @@
    ],
    "choices": [
     {
-     "k": "ep1.fv.c0",
+     "k": "ep2.fv.c0",
      "to": "e2_gap",
      "hangup": {
       "name": "ring.police",
@@ -494,7 +491,7 @@
    ],
    "choices": [
     {
-     "k": "ep1.fv.c0",
+     "k": "ep2.fv.c0",
      "to": "e2_price",
      "hangup": {
       "name": "ring.police",
@@ -558,7 +555,7 @@
    ],
    "choices": [
     {
-     "k": "ep1.told.c0",
+     "k": "ep2.told.c0",
      "to": "e2_gap",
      "leave": true,
      "linger": true
@@ -607,11 +604,11 @@
      "seen": "e2_ok"
     },
     {
-     "k": "ep1.t.gom",
+     "k": "ep2.t.gom",
      "seen": "fvt"
     },
     {
-     "k": "ep1.t.repair",
+     "k": "ep2.t.repair",
      "seen": "told2w"
     }
    ],

@@ -13,11 +13,11 @@
    },
    "choices": [
     {
-     "k": "ep1.bell.c0",
+     "k": "ep6.bell.c0",
      "to": "e6_mim"
     },
     {
-     "k": "ep2.ring.c1",
+     "k": "ep6.ring.c1",
      "to": "e6_mtext",
      "hangup": {
       "name": "ring.stranger",
@@ -44,7 +44,7 @@
    ],
    "choices": [
     {
-     "k": "ep1.told.c0",
+     "k": "ep6.told.c0",
      "leave": true,
      "linger": true,
      "to": "e6_open"
@@ -68,7 +68,7 @@
    ],
    "choices": [
     {
-     "k": "ep1.fvt.0",
+     "k": "ep6.fvt.0",
      "to": "e6_ma",
      "say": true,
      "f": [
@@ -89,7 +89,7 @@
      "f": "late"
     },
     {
-     "k": "ep5.call.c4",
+     "k": "ep6.call.c4",
      "to": "e6_md",
      "say": true
     }
@@ -225,7 +225,7 @@
    },
    "choices": [
     {
-     "k": "ep1.call1.c0",
+     "k": "ep6.call1.c0",
      "to": "e6_site"
     }
    ],
@@ -247,7 +247,7 @@
    ],
    "choices": [
     {
-     "k": "ep5.site.c0",
+     "k": "ep6.site.c0",
      "to": "e6_cap",
      "say": true,
      "not": [
@@ -256,7 +256,7 @@
      "f": "caught"
     },
     {
-     "k": "ep5.site.c0",
+     "k": "ep6.site.c0",
      "to": "e6_cap2",
      "say": true,
      "need": [
@@ -266,7 +266,7 @@
      "f": "caught"
     },
     {
-     "k": "ep5.site.c0",
+     "k": "ep6.site.c0",
      "to": "e6_esc",
      "say": true,
      "need": [
@@ -301,7 +301,7 @@
    ],
    "choices": [
     {
-     "k": "ep5.site.c0",
+     "k": "ep6.site.c0",
      "to": "e6_har",
      "say": true
     }
@@ -330,7 +330,7 @@
    ],
    "choices": [
     {
-     "k": "ep5.site.c0",
+     "k": "ep6.site.c0",
      "to": "e6_har",
      "say": true
     }
@@ -359,7 +359,7 @@
    ],
    "choices": [
     {
-     "k": "ep5.site.c0",
+     "k": "ep6.site.c0",
      "to": "e6_har",
      "say": true
     }
