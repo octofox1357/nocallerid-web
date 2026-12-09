@@ -1,5 +1,5 @@
 // HomeEye: 저장된 영상은 네 자리 비밀번호로 잠겨 있다. 틀리면 틀렸다고만 알려 준다.
-// 장면에 clips 가 있으면 잠금이 풀린 상태라 영상 목록을 보여 준다.
+// clips 가 있는 장면에 들어간 뒤로는 잠금이 풀린 상태라 영상 목록을 보여 준다.
 import { $, el } from '../phone/dom.js';
 import { t } from '../i18n/i18n.js';
 import { buzz, sfx } from '../audio/sfx.js';
@@ -57,7 +57,9 @@ export function homeEyeApp(ctx) {
       $('homeeye').querySelector('.bar b').textContent = t('app.homeeye');
       const w = $('homeeye').querySelector('.body'), n = state.node;
       w.replaceChildren(el('p', 'note', t(n?.air ? 'homeeye.offline' : 'homeeye.online')));
-      if (n?.clips) { w.append(...n.clips.map(clipCard)); return; }
+      // 한 번 풀면 장면이 지나가도 계속 열려 있다
+      const clips = n?.clips || Object.keys(game.s.seen).map(id => game.node(id)?.clips).find(Boolean);
+      if (clips) { w.append(...clips.map(clipCard)); return; }
       w.append(el('p', 'note', t('homeeye.clips')));
       const choices = n ? game.visibleChoices(n).filter(c => c.code) : [];
       if (!choices.length) return;
