@@ -249,5 +249,20 @@
   "v": "man",
   "tags": "[friendly] [casual]",
   "fx": "line_noise"
+ },
+ "ep1_p1h_1": {
+  "v": "man",
+  "tags": "[friendly] [casual]",
+  "fx": "line_noise"
+ },
+ "ep1_p2s_1": {
+  "v": "man",
+  "tags": "[friendly] [evasive]",
+  "fx": "line_noise"
+ },
+ "ep1_doorverify_1": {
+  "v": "man",
+  "tags": "[casual] [evasive]",
+  "fx": "line_noise"
  }
 }
