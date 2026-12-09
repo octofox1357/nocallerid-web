@@ -8,7 +8,7 @@
 .l{margin:0 0 .7em}
 @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
 .who{display:block;font-size:.72em;font-weight:500}
-/* 줄 종류(caption·sound·narr·say)마다 모양이 하나다. 효과음은 어디서나 대괄호. */
+/* 줄 종류(caption·sound·narr·say)마다 모양이 하나다. 효과음은 통화 화면과 녹취에서 대괄호, 이야기 화면에서는 옆줄. */
 .l.sound::before,#rcap .sound::before{content:'[ '}
 .l.sound::after,#rcap .sound::after{content:' ]'}
 #choices{flex:none;overflow-y:auto}
@@ -53,24 +53,28 @@
 #dial .go{border-color:#5f6368;color:#fff}
 .gend svg{width:26px;height:26px;fill:#fff;stroke:none}
 
-/* 이야기 화면("도윤의 시선"): 어느 폰을 들었든 같은 모습. 긴 글은 위에서부터. */
-#game.pov{background:radial-gradient(ellipse at 50% 40%,#2a2a2e 0%,#0b0b0c 75%)}
-#game.pov #ghead{padding:14px 16px 10px}
+/* 이야기 화면("도윤의 시선"): 어느 폰을 들었든 같은 모습. 글은 위에서부터 쌓이고, 줄 종류마다 모양이 다르다.
+   한글에는 진짜 이탤릭이 없어서 기울이지 않는다. 효과음은 이 화면에서만 대괄호 대신 옆줄. */
+#game.pov{background:#0d0d0f}
+#game.pov #ghead{padding:20px 30px 0;text-align:left}
 #game.pov #gstat{font-size:13px}
-#game.pov #gname{font-size:13px;letter-spacing:6px;color:#9aa0a6;margin-top:14px}
-#game.pov #log{display:flex;flex-direction:column;justify-content:safe center;padding:10px 30px}
-#game.pov .l{color:#e8eaed;font-size:1.12em;line-height:1.9;font-family:"Noto Serif KR",serif;font-style:italic;text-align:center;margin:0 0 1.1em;padding:0;animation:in 1.2s}
-#game.pov .l.caption{font-style:normal;font-family:inherit;font-size:.85em;letter-spacing:2px;color:#9aa0a6}
-#game.pov .l.sound{font-style:normal;font-family:inherit;font-size:.95em;color:#bdc1c6}
-#game.pov .l.say{font-style:normal}
+#game.pov #gname{font-size:11px;letter-spacing:.5px;color:#6b7076}
+#game.pov #gname::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#c0392b;margin-right:8px;vertical-align:1px}
+#game.pov #log{display:flex;flex-direction:column;justify-content:flex-start;padding:26px 30px 10px}
+#game.pov .l{color:#eceae6;font-size:1.06em;line-height:1.85;font-family:"Noto Serif KR",serif;text-align:left;word-break:keep-all;margin:0 0 1.15em;padding:0;animation:in 1.2s}
+#game.pov .l.caption{font-family:inherit;font-size:.78em;line-height:1.5;letter-spacing:.5px;color:#7d838a;border-left:2px solid #c0392b;padding-left:10px;margin-bottom:1.6em}
+#game.pov .l.sound{font-family:inherit;font-size:.82em;color:#7d838a;margin:-.3em 0 1.1em;padding-left:12px;border-left:1px solid #33363a}
+#game.pov .l.sound::before,#game.pov .l.sound::after{content:none}
+#game.pov .l.say{padding-left:12px;border-left:2px solid #e8eaed}
+#game.pov .l.say.me{border-left-color:#5f6368}
 #game.pov .say .words::before{content:'“'}
 #game.pov .say .words::after{content:'”'}
-#game.pov .l .who{color:#9aa0a6;text-align:center}
-#game.pov .fail{background:#3b1b1a;border-radius:16px;font-style:normal;font-family:inherit;font-size:1em;padding:16px;text-align:left}
+#game.pov .l .who{color:#7d838a;text-align:left;margin-bottom:2px}
+#game.pov .fail{background:#3b1b1a;border-radius:16px;font-family:inherit;font-size:1em;padding:16px;border-left:0}
 #game.pov .fail b{color:#f28b82}
 #game.pov .fail .wipe{display:block;height:4px;border-radius:2px;margin-top:14px;background:linear-gradient(#f28b82,#f28b82) left/0 100% no-repeat #5a2a28;animation:wipe 4s linear forwards}
 @keyframes wipe{to{background-size:100% 100%}}
-#game.pov #choices{padding:10px 40px 22px;max-height:46%}
+#game.pov #choices{padding:10px 30px 22px;max-height:46%}
 #game.pov .ch{background:transparent;border:1px solid #5f6368;color:#cfd2d6}
 
 /* 눌러서 넘기는 표시 */
