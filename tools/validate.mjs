@@ -148,7 +148,7 @@ for (const f of eps) {
     }
   }
   // 줄의 need/not 플래그는 어딘가에서 세워지는 것이어야 하고, 1화 끝 결산은 실제 장면·영상을 가리켜야 한다
-  const setFlags = new Set([...allFlags, ...Object.values(N).flatMap(m => [...(m.choices || []).map(c => c.f), m.ask?.f].filter(Boolean))]);
+  const setFlags = new Set([...allFlags, ...Object.values(N).flatMap(m => [...(m.choices || []).flatMap(c => [].concat(c.f || [])), m.ask?.f].filter(Boolean))]);
   Object.values(N).forEach(m => setFlags.forEach(f => allFlags.add(f)));
   const clipIds = new Set(Object.values(N).flatMap(m => (m.clips || []).map(c => c.id)));
   for (const [id, n] of Object.entries(N)) {

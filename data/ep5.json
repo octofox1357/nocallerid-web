@@ -1,0 +1,766 @@
+{
+ "id": "ep5",
+ "start": "e5_report",
+ "nodes": {
+  "e5_report": {
+   "type": "explore",
+   "post": [
+    {
+     "thread": "d_cop",
+     "k": "ep5.cop.0"
+    },
+    {
+     "thread": "d_cop",
+     "k": "ep5.cop.12"
+    },
+    {
+     "thread": "d_cop",
+     "k": "ep5.cop.17"
+    },
+    {
+     "thread": "d_cop",
+     "k": "ep5.cop.31"
+    },
+    {
+     "thread": "d_cop",
+     "k": "ep5.cop.40"
+    },
+    {
+     "thread": "d_cop",
+     "k": "ep5.cop.vm",
+     "need": [
+      "kept_vm"
+     ]
+    }
+   ],
+   "notify": {
+    "app": "sms",
+    "thread": "d_cop",
+    "text": "ep5.cop.notice",
+    "stay": true
+   },
+   "until": {
+    "item": "d_cop"
+   },
+   "to": "e5_pick",
+   "time": "2026-11-15T02:05",
+   "batt": 29,
+   "phone": "doyun"
+  },
+  "e5_pick": {
+   "type": "explore",
+   "choices": [
+    {
+     "k": "ep5.pick.c12",
+     "to": "e5_n12",
+     "code": "12",
+     "thread": "d_cop",
+     "f": [
+      "w12",
+      "late"
+     ]
+    },
+    {
+     "k": "ep5.pick.c17",
+     "to": "e5_ring",
+     "code": "17",
+     "thread": "d_cop",
+     "not": [
+      "w12",
+      "w31",
+      "w40"
+     ],
+     "f": "first"
+    },
+    {
+     "k": "ep5.pick.c17",
+     "to": "e5_ring",
+     "code": "17",
+     "thread": "d_cop"
+    },
+    {
+     "k": "ep5.pick.c31",
+     "to": "e5_n31",
+     "code": "31",
+     "thread": "d_cop",
+     "f": [
+      "w31",
+      "late"
+     ]
+    },
+    {
+     "k": "ep5.pick.c40",
+     "to": "e5_n40",
+     "code": "40",
+     "thread": "d_cop",
+     "f": [
+      "w40",
+      "late"
+     ]
+    }
+   ],
+   "time": "2026-11-15T02:09",
+   "batt": 29,
+   "phone": "doyun"
+  },
+  "e5_n12": {
+   "type": "explore",
+   "post": [
+    {
+     "thread": "d_cop",
+     "k": "ep5.no12"
+    },
+    {
+     "thread": "d_cop",
+     "k": "ep5.hint",
+     "need": [
+      "w31"
+     ]
+    },
+    {
+     "thread": "d_cop",
+     "k": "ep5.hint",
+     "need": [
+      "w40"
+     ]
+    }
+   ],
+   "notify": {
+    "app": "sms",
+    "thread": "d_cop",
+    "text": "ep5.no.notice",
+    "stay": true
+   },
+   "choices": [
+    {
+     "k": "ep5.pick.c12",
+     "to": "e5_n12",
+     "code": "12",
+     "thread": "d_cop",
+     "f": [
+      "w12",
+      "late"
+     ]
+    },
+    {
+     "k": "ep5.pick.c17",
+     "to": "e5_ring",
+     "code": "17",
+     "thread": "d_cop",
+     "not": [
+      "w12",
+      "w31",
+      "w40"
+     ],
+     "f": "first"
+    },
+    {
+     "k": "ep5.pick.c17",
+     "to": "e5_ring",
+     "code": "17",
+     "thread": "d_cop"
+    },
+    {
+     "k": "ep5.pick.c31",
+     "to": "e5_n31",
+     "code": "31",
+     "thread": "d_cop",
+     "f": [
+      "w31",
+      "late"
+     ]
+    },
+    {
+     "k": "ep5.pick.c40",
+     "to": "e5_n40",
+     "code": "40",
+     "thread": "d_cop",
+     "f": [
+      "w40",
+      "late"
+     ]
+    }
+   ],
+   "time": "2026-11-15T02:30",
+   "batt": 28,
+   "phone": "doyun"
+  },
+  "e5_n31": {
+   "type": "explore",
+   "post": [
+    {
+     "thread": "d_cop",
+     "k": "ep5.no31"
+    },
+    {
+     "thread": "d_cop",
+     "k": "ep5.hint",
+     "need": [
+      "w12"
+     ]
+    },
+    {
+     "thread": "d_cop",
+     "k": "ep5.hint",
+     "need": [
+      "w40"
+     ]
+    }
+   ],
+   "notify": {
+    "app": "sms",
+    "thread": "d_cop",
+    "text": "ep5.no.notice",
+    "stay": true
+   },
+   "choices": [
+    {
+     "k": "ep5.pick.c12",
+     "to": "e5_n12",
+     "code": "12",
+     "thread": "d_cop",
+     "f": [
+      "w12",
+      "late"
+     ]
+    },
+    {
+     "k": "ep5.pick.c17",
+     "to": "e5_ring",
+     "code": "17",
+     "thread": "d_cop",
+     "not": [
+      "w12",
+      "w31",
+      "w40"
+     ],
+     "f": "first"
+    },
+    {
+     "k": "ep5.pick.c17",
+     "to": "e5_ring",
+     "code": "17",
+     "thread": "d_cop"
+    },
+    {
+     "k": "ep5.pick.c31",
+     "to": "e5_n31",
+     "code": "31",
+     "thread": "d_cop",
+     "f": [
+      "w31",
+      "late"
+     ]
+    },
+    {
+     "k": "ep5.pick.c40",
+     "to": "e5_n40",
+     "code": "40",
+     "thread": "d_cop",
+     "f": [
+      "w40",
+      "late"
+     ]
+    }
+   ],
+   "time": "2026-11-15T02:30",
+   "batt": 28,
+   "phone": "doyun"
+  },
+  "e5_n40": {
+   "type": "explore",
+   "post": [
+    {
+     "thread": "d_cop",
+     "k": "ep5.no40"
+    },
+    {
+     "thread": "d_cop",
+     "k": "ep5.hint",
+     "need": [
+      "w12"
+     ]
+    },
+    {
+     "thread": "d_cop",
+     "k": "ep5.hint",
+     "need": [
+      "w31"
+     ]
+    }
+   ],
+   "notify": {
+    "app": "sms",
+    "thread": "d_cop",
+    "text": "ep5.no.notice",
+    "stay": true
+   },
+   "choices": [
+    {
+     "k": "ep5.pick.c12",
+     "to": "e5_n12",
+     "code": "12",
+     "thread": "d_cop",
+     "f": [
+      "w12",
+      "late"
+     ]
+    },
+    {
+     "k": "ep5.pick.c17",
+     "to": "e5_ring",
+     "code": "17",
+     "thread": "d_cop",
+     "not": [
+      "w12",
+      "w31",
+      "w40"
+     ],
+     "f": "first"
+    },
+    {
+     "k": "ep5.pick.c17",
+     "to": "e5_ring",
+     "code": "17",
+     "thread": "d_cop"
+    },
+    {
+     "k": "ep5.pick.c31",
+     "to": "e5_n31",
+     "code": "31",
+     "thread": "d_cop",
+     "f": [
+      "w31",
+      "late"
+     ]
+    },
+    {
+     "k": "ep5.pick.c40",
+     "to": "e5_n40",
+     "code": "40",
+     "thread": "d_cop",
+     "f": [
+      "w40",
+      "late"
+     ]
+    }
+   ],
+   "time": "2026-11-15T02:30",
+   "batt": 28,
+   "phone": "doyun"
+  },
+  "e5_ring": {
+   "type": "scene",
+   "lines": [],
+   "post": [
+    {
+     "thread": "d_cop",
+     "k": "ep5.go"
+    }
+   ],
+   "ring": {
+    "name": "ring.stranger",
+    "a": 0,
+    "d": 1,
+    "m": null
+   },
+   "choices": [
+    {
+     "k": "ep1.bell.c0",
+     "to": "e5_call",
+     "f": "jae_ans"
+    },
+    {
+     "k": "ep2.ring.c1",
+     "to": "e5_text",
+     "hangup": {
+      "name": "ring.stranger",
+      "label": "hangup.declined"
+     }
+    }
+   ],
+   "time": "2026-11-15T02:34",
+   "batt": 28,
+   "phone": "doyun"
+  },
+  "e5_text": {
+   "type": "scene",
+   "lines": [],
+   "app": {
+    "id": "sms",
+    "thread": "d_unk"
+   },
+   "post": [
+    {
+     "thread": "d_unk",
+     "k": "ep5.jae.text"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.told.c0",
+     "leave": true,
+     "linger": true,
+     "to": "e5_wait"
+    }
+   ],
+   "time": "2026-11-15T02:36",
+   "batt": 28,
+   "phone": "doyun"
+  },
+  "e5_call": {
+   "type": "scene",
+   "call": true,
+   "peer": "ring.stranger",
+   "lines": [
+    {
+     "k": "ep5.jae.0",
+     "kind": "say",
+     "who": "man",
+     "v": "ep5_jae_0"
+    },
+    {
+     "k": "ep5.jae.p",
+     "kind": "say",
+     "who": "man",
+     "v": "ep5_jae_p",
+     "need": [
+      "probed"
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep5.call.c1",
+     "to": "e5_c1",
+     "say": true,
+     "f": "calm"
+    },
+    {
+     "k": "ep5.call.c2",
+     "to": "e5_c2",
+     "say": true,
+     "f": "late"
+    },
+    {
+     "k": "ep5.call.c3",
+     "to": "e5_c3",
+     "say": true
+    },
+    {
+     "k": "ep5.call.c4",
+     "to": "e5_c4",
+     "say": true
+    }
+   ],
+   "time": "2026-11-15T02:35",
+   "batt": 28,
+   "phone": "doyun"
+  },
+  "e5_c1": {
+   "type": "scene",
+   "call": true,
+   "peer": "ring.stranger",
+   "lines": [
+    {
+     "k": "ep5.jae.c1",
+     "kind": "say",
+     "who": "man",
+     "v": "ep5_jae_c1"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep5.call.cx",
+     "to": "e5_wait",
+     "say": true,
+     "hangup": {
+      "name": "ring.stranger",
+      "dur": "0:41"
+     },
+     "auto": true
+    }
+   ],
+   "remoteEnd": true,
+   "time": "2026-11-15T02:37",
+   "batt": 27,
+   "phone": "doyun"
+  },
+  "e5_c2": {
+   "type": "scene",
+   "call": true,
+   "peer": "ring.stranger",
+   "lines": [
+    {
+     "k": "ep5.jae.c2",
+     "kind": "say",
+     "who": "man",
+     "v": "ep5_jae_c2"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep5.call.cx",
+     "to": "e5_wait",
+     "say": true,
+     "hangup": {
+      "name": "ring.stranger",
+      "dur": "0:19"
+     },
+     "auto": true
+    }
+   ],
+   "remoteEnd": true,
+   "time": "2026-11-15T02:37",
+   "batt": 27,
+   "phone": "doyun"
+  },
+  "e5_c3": {
+   "type": "scene",
+   "call": true,
+   "peer": "ring.stranger",
+   "lines": [
+    {
+     "k": "ep5.jae.c3",
+     "kind": "say",
+     "who": "man",
+     "v": "ep5_jae_c3"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep5.call.cx",
+     "to": "e5_wait",
+     "say": true,
+     "hangup": {
+      "name": "ring.stranger",
+      "dur": "0:33"
+     },
+     "auto": true
+    }
+   ],
+   "remoteEnd": true,
+   "time": "2026-11-15T02:37",
+   "batt": 27,
+   "phone": "doyun"
+  },
+  "e5_c4": {
+   "type": "scene",
+   "call": true,
+   "peer": "ring.stranger",
+   "lines": [
+    {
+     "k": "ep5.jae.c4",
+     "kind": "say",
+     "who": "man",
+     "v": "ep5_jae_c4"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep5.call.cx",
+     "to": "e5_wait",
+     "say": true,
+     "hangup": {
+      "name": "ring.stranger",
+      "dur": "0:22"
+     },
+     "auto": true
+    }
+   ],
+   "remoteEnd": true,
+   "time": "2026-11-15T02:37",
+   "batt": 27,
+   "phone": "doyun"
+  },
+  "e5_wait": {
+   "type": "explore",
+   "post": [
+    {
+     "thread": "d_cop",
+     "k": "ep5.wait.cop"
+    },
+    {
+     "thread": "d_hmom",
+     "k": "ep5.mom.a",
+     "need": [
+      "mom_report"
+     ]
+    },
+    {
+     "thread": "d_hmom",
+     "k": "ep5.mom.b",
+     "not": [
+      "mom_report"
+     ]
+    }
+   ],
+   "notify": {
+    "app": "sms",
+    "thread": "d_cop",
+    "text": "ep5.wait.notice",
+    "stay": true
+   },
+   "until": {
+    "item": "d_cop"
+   },
+   "to": "e5_arrive",
+   "time": "2026-11-15T02:58",
+   "batt": 26,
+   "phone": "doyun"
+  },
+  "e5_arrive": {
+   "type": "scene",
+   "lines": [],
+   "ring": {
+    "name": "ring.cop",
+    "a": 0,
+    "d": null,
+    "m": null
+   },
+   "choices": [
+    {
+     "k": "ep1.call1.c0",
+     "to": "e5_site"
+    }
+   ],
+   "time": "2026-11-15T03:05",
+   "batt": 26,
+   "phone": "doyun"
+  },
+  "e5_site": {
+   "type": "scene",
+   "call": true,
+   "peer": "ring.cop",
+   "lines": [
+    {
+     "k": "ep5.site.0",
+     "kind": "say",
+     "who": "cop",
+     "v": "ep5_cop_0"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep5.site.c0",
+     "to": "e5_on",
+     "say": true,
+     "not": [
+      "late"
+     ]
+    },
+    {
+     "k": "ep5.site.c0",
+     "to": "e5_late",
+     "say": true,
+     "need": [
+      "late"
+     ]
+    }
+   ],
+   "time": "2026-11-15T03:05",
+   "batt": 26,
+   "phone": "doyun"
+  },
+  "e5_on": {
+   "type": "scene",
+   "call": true,
+   "peer": "ring.cop",
+   "lines": [
+    {
+     "k": "ep5.site.on",
+     "kind": "say",
+     "who": "cop",
+     "v": "ep5_cop_on"
+    },
+    {
+     "k": "ep5.site.end",
+     "kind": "say",
+     "who": "cop",
+     "v": "ep5_cop_end"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep5.site.cx",
+     "to": "e5_end",
+     "say": true,
+     "hangup": {
+      "name": "ring.cop",
+      "dur": "0:58"
+     },
+     "auto": true
+    }
+   ],
+   "remoteEnd": true,
+   "time": "2026-11-15T03:06",
+   "batt": 25,
+   "phone": "doyun"
+  },
+  "e5_late": {
+   "type": "scene",
+   "call": true,
+   "peer": "ring.cop",
+   "lines": [
+    {
+     "k": "ep5.site.late",
+     "kind": "say",
+     "who": "cop",
+     "v": "ep5_cop_late"
+    },
+    {
+     "k": "ep5.site.end",
+     "kind": "say",
+     "who": "cop",
+     "v": "ep5_cop_end"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep5.site.cx",
+     "to": "e5_end",
+     "say": true,
+     "hangup": {
+      "name": "ring.cop",
+      "dur": "0:58"
+     },
+     "auto": true
+    }
+   ],
+   "remoteEnd": true,
+   "time": "2026-11-15T03:06",
+   "batt": 25,
+   "phone": "doyun"
+  },
+  "e5_end": {
+   "type": "episodeEnd",
+   "title": "ep5.end.title",
+   "body": "ep5.end.body",
+   "tally": [
+    {
+     "k": "ep5.t.first",
+     "flag": "first"
+    },
+    {
+     "k": "ep5.t.ans",
+     "flag": "jae_ans"
+    },
+    {
+     "k": "ep5.t.calm",
+     "flag": "calm"
+    },
+    {
+     "k": "ep5.t.kept",
+     "flag": "kept_vm"
+    },
+    {
+     "k": "ep5.t.ontime",
+     "seen": "e5_on"
+    }
+   ],
+   "time": "2026-11-15T03:20",
+   "batt": 25,
+   "phone": "doyun"
+  }
+ }
+}

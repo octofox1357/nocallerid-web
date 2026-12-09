@@ -88,6 +88,8 @@
  "sms.back": "◂ 대화 목록",
  "sms.share": "다른 앱의 항목을 길게 누르면 보낼 수 있습니다",
  "sms.empty": "문자가 없습니다",
+ "sms.code.enter": "확인할 건물 번호를 누르세요",
+ "sms.code.none": "후보에 없는 번호입니다",
  "share.title": "{name}에게 보내기",
  "share.send": "보내기",
  "share.cancel": "취소",
@@ -112,5 +114,6 @@
  "set.group.conn": "최근 연결 기록",
  "ring.cop": "02-555-0112",
  "end.next3": "3화로",
- "end.next4": "4화로"
+ "end.next4": "4화로",
+ "end.next5": "5화로"
 }

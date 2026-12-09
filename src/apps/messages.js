@@ -4,6 +4,8 @@ import { avatar } from '../phone/avatar.js';
 import { t } from '../i18n/i18n.js';
 import { day, hm } from '../phone/clock.js';
 import { sendable, attachment } from '../phone/share.js';
+import { keys } from './homeeye.js';
+import { buzz } from '../audio/sfx.js';
 
 export function messagesApp(ctx) {
   const { game, state, store } = ctx;
@@ -48,7 +50,34 @@ export function messagesApp(ctx) {
       w.append(b);
     });
     if (game.hasSent() && game.asking()?.thread === th.id) w.append(el('p', 'sharehint', t('sms.share')));
+    codePad(w, n, th);
     linger(w, n, th);
+  }
+
+  // 이 대화창에서 번호를 입력해야 하는 장면(선택지 code + thread). 목록에 없는 번호는 그냥 틀린 입력이다.
+  function codePad(w, n, th) {
+    const codes = game.visibleChoices(n).filter(c => c.code && c.thread === th.id);
+    if (!codes.length) return;
+    const len = codes[0].code.length;
+    let typed = '';
+    const dots = el('div', 'pin'), msg = el('p', 'pinmsg');
+    const draw = () => { dots.textContent = '●'.repeat(typed.length) + '○'.repeat(len - typed.length); };
+    const press = k => {
+      msg.textContent = '';
+      dots.classList.remove('wrong');
+      typed = k === '⌫' ? typed.slice(0, -1) : typed + k;
+      if (typed.length === len) {
+        const c = codes.find(x => x.code === typed);
+        if (c) { const next = game.choose(c.i); ctx.go(next, { quiet: game.waitsAtHome(next) }); return; }
+        typed = '';
+        msg.textContent = t('sms.code.none');
+        dots.classList.add('wrong');
+        buzz(120);
+      }
+      draw();
+    };
+    draw();
+    w.append(el('p', 'sharehint', t('sms.code.enter')), dots, msg, keys(press));
   }
 
   // 읽기만 하면 되는 장면: 대화를 보고 있으면 다음 일이 알아서 온다. 화면을 만지면 처음부터 다시 잰다.

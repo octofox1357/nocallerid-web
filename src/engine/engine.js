@@ -51,7 +51,7 @@ export class Game {
   }
   choose(i) {
     const n = this.node(), c = n.choices[i];
-    if (c.f) this.s.flags[c.f] = true;
+    [].concat(c.f || []).forEach(f => { this.s.flags[f] = true; });   // f: 플래그 하나 또는 여러 개
     return this.enter(c.to);
   }
   goBack() {                           // 실패 디브리프 → 이전 장면
@@ -69,7 +69,7 @@ export class Game {
     }
     after.forEach(x => delete this.s.seen[x]);
     // 지워진 구간으로 들어가는 선택지가 세운 플래그도 함께 되돌린다 (자기 자신으로 돌아오는 선택지는 그대로)
-    [id, ...after].forEach(x => (this.node(x).choices || []).forEach(c => { if (c.f && after.has(c.to)) delete this.s.flags[c.f]; }));
+    [id, ...after].forEach(x => (this.node(x).choices || []).forEach(c => { if (c.f && after.has(c.to)) [].concat(c.f).forEach(f => delete this.s.flags[f]); }));
     Object.entries(this.s.log).forEach(([thread, msgs]) => {
       this.s.log[thread] = msgs.filter(m => !after.has(m.from));
       if (this.s.log[thread].length < msgs.length) delete this.s.read[thread];
@@ -104,7 +104,8 @@ export class Game {
     }
     const cs = this.visibleChoices(n);
     if (n.ask || (cs.some(c => c.reply) && !this.openTargets(n).length)) return 'sms';
-    return cs.some(c => c.code) ? 'homeeye' : null;
+    const code = cs.find(c => c.code);
+    return code ? (code.thread ? 'sms' : 'homeeye') : null;      // thread 가 있는 번호 입력은 그 대화창에서
   }
   // 장면이 기다리는 앱들.
   openTargets(n) { return [...new Set(this.visibleChoices(n).filter(c => c.open && c.open !== '*').map(c => c.open))]; }

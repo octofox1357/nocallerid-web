@@ -472,7 +472,9 @@
    ],
    "time": "2026-11-15T01:32",
    "batt": 31,
-   "phone": "doyun"
+   "phone": "doyun",
+   "next": "ep5",
+   "nextLabel": "end.next5"
   }
  }
 }

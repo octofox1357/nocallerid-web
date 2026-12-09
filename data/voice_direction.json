@@ -200,5 +200,55 @@
   "v": "cop",
   "tags": "[calm] [steady]",
   "fx": "none"
+ },
+ "ep5_jae_0": {
+  "v": "man",
+  "fx": "line_noise",
+  "tags": "[polite] [tense]"
+ },
+ "ep5_jae_p": {
+  "v": "man",
+  "fx": "line_noise",
+  "tags": "[polite] [dry]"
+ },
+ "ep5_jae_c1": {
+  "v": "man",
+  "fx": "line_noise",
+  "tags": "[relieved] [cold]"
+ },
+ "ep5_jae_c2": {
+  "v": "man",
+  "fx": "line_noise",
+  "tags": "[cold] [low]"
+ },
+ "ep5_jae_c3": {
+  "v": "man",
+  "fx": "line_noise",
+  "tags": "[stiff] [polite]"
+ },
+ "ep5_jae_c4": {
+  "v": "man",
+  "fx": "line_noise",
+  "tags": "[flat] [polite]"
+ },
+ "ep5_cop_0": {
+  "v": "cop",
+  "tags": "[calm] [steady]",
+  "fx": "none"
+ },
+ "ep5_cop_on": {
+  "v": "cop",
+  "tags": "[calm] [serious]",
+  "fx": "none"
+ },
+ "ep5_cop_late": {
+  "v": "cop",
+  "tags": "[calm] [serious]",
+  "fx": "none"
+ },
+ "ep5_cop_end": {
+  "v": "cop",
+  "tags": "[calm] [steady]",
+  "fx": "none"
  }
 }

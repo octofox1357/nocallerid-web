@@ -85,3 +85,15 @@
 - e4_wait: d_cop 열기
 - e4_signal: d_unk 열기
 
+# ep5 정답 경로
+
+- e5_report: d_cop 열기
+- e5_pick: 번호 17 입력
+- e5_ring: **받는다**
+- e5_call: **그 폰은 꺼졌어요. 배터리가 다 돼서요.**
+- e5_c1: **……**
+- e5_wait: d_cop 열기
+- e5_arrive: **받는다**
+- e5_site: **네.**
+- e5_on: **알겠습니다.**
+
