@@ -14,7 +14,7 @@
 - 실패에서 되돌아가면 그 갈래의 방문 기록·문자·녹취는 지워진다. 이야기 효과음은 `python3 tools/make_sfx.py` 로 만든다.
 - 장면의 `post: [{thread,k,need?}]` 는 처음 들어갈 때 그 대화에 상대의 말을 쌓는다(`need` 의 플래그가 다 있을 때만). 문자의 `after` 는 그 장면을 본 뒤에 보인다.
 - `type: "explore"`: 폰을 자유롭게 보는 장면. 나가는 방법은 셋 중 하나다.
-  - `until: {vmail, other, any}` + `to`: 음성 메시지와 다른 항목을 그만큼 열거나, 무엇이든 any 개를 열면 넘어간다. 보던 화면과 소리는 그대로다.
+  - `until: {vmail, other, any, read?}` + `to`: 음성 메시지와 다른 항목을 그만큼 열거나, 무엇이든 any 개를 열면 넘어간다. `read` 의 대화는 그 전에 꼭 열어 봐야 한다. 보던 화면과 소리는 그대로다.
   - `ask: {thread, accept[], to, yes, no[{ids|app,k}], other, hints[], f}`: 상대가 증거를 묻는다. 통화 항목 ID 는 `rec_<녹취 id>`.
   - 선택지 `reply`(대화창 답장) 또는 `code`(번호 입력).
 - 선택지 `open: "*"` 는 따로 적지 않은 모든 앱이다.
@@ -30,7 +30,7 @@
 - 폰 조작은 홈에서 앱을 눌러 시작한다: 선택지 open:"<앱>". 갈 앱이 하나면 아이콘을 강조하고 안내, 둘 이상이면 안내하지 않는다.
 - 앱 장면(app)에서 할 일을 남기고 홈으로 나오면 그 앱 아이콘을 바로 강조한다.
 - 막혔을 때: 새로 본 것 없이 홈에 3번 돌아오면 `game.stuckTarget` 의 앱 아이콘을 강조한다. 글로 설명하지 않는다.
-- 앱 화면의 선택지 모양: toggle(설정 스위치, app.done=이미 바꾼 항목), code(HomeEye 키패드), reply(문자 답장), watch(장면의 clips 를 다 보면).
+- 앱 화면의 선택지 모양: toggle(설정 스위치, app.done=이미 바꾼 항목, app.free=이야기와 상관없이 켜고 끌 수 있는 항목), code(HomeEye 키패드), reply(문자 답장), watch(장면의 clips 를 다 보면).
 - 저장 영상: 장면의 clips [{id,name,at,sfx?}] → assets/video/<id>.mp4 + .jpg (H.264, 무음). 카메라 이름·시각은 앱이 영상 위에 그린다. 끝까지 본 것은 저장(watched). 영상은 서버에 있어서 장면에 `wifi` 가 있을 때만 섬네일이 보이고 재생된다(watch 선택지도 이때만).
 - 장면의 `wifi`: 비행기 모드(`air`)를 켠 채 와이파이만 다시 켠 상태. 알림의 `pin` 은 앱을 보는 중에도 남는다.
 - 버튼은 항상 문구를 보여 준다. 입 밖에 낸 말만 say:true (말풍선). 통화가 끝나는 선택지는 hangup 필수.
@@ -44,7 +44,7 @@
 - 버튼은 고를 것이 있거나 입으로 하는 말에만. 선택지 플래그: open(그 앱을 직접 누른다), leave(앱에서 나가면), linger(leave 와 함께: 대화창을 보고 있으면 5초 뒤 저절로), tap(이야기 화면을 누르면), auto(통화가 끝나면 자동). 장면의 remoteEnd 는 상대가 말을 마치면 끊는다.
 - 장면 줄 kind 는 아래 "줄 종류" 다섯 가지뿐이다. 선택지 {k,to,once?,need?,f?,open?,toggle?,code?,reply?,say?,hangup?}. 선택지에 정답·실패 암시 문구 금지(validate.mjs 가 검사).
 - 실패 연쇄: 2~3 단계 scene(눌러 넘김, 수신 화면은 버튼 하나) → type=fail(back). 실패 화면은 폰이 초기화되는 모습뿐이고 이유를 설명하지 않는다. 무엇을 골라도 같은 결과인 선택지는 어디에도 두지 않는다.
-- 통화 녹취: 장면의 rec {id, contact, head, lines[], missed}. lines[] 는 {k, who?}: who 는 me(나) 또는 peer(상대), 말이 아닌 줄은 생략. 녹취는 저장하지 않고 방문한 장면에서 계산하므로(연락처는 phone.json + rec.contact) 장면 ID 는 에피소드끼리 겹치면 안 된다.
+- 통화 녹취: 장면의 rec {id, contact, head, lines[], missed}. lines[] 는 {k, who?}: who 는 me(나) 또는 peer(상대), 말이 아닌 줄은 생략. 녹취는 저장하지 않고 방문한 장면에서 계산하므로(rec.contact 는 발신 표시 이름일 뿐, 연락처 목록은 phone.json 뿐) 장면 ID 는 에피소드끼리 겹치면 안 된다.
 - 음성: assets/voice/ko/<v>.mp3. 감정 지시 data/voice_direction.json, 화자-보이스 data/voice_cast.json.
 - 시간제한 없음: 코드에 타이머 금지(validate.mjs 검사). setInterval 은 src/phone/clock.js(시계·통화 시간)와 src/audio/audio.js(벨 진동)만 예외.
 - tools: validate.mjs(규칙 검사 + docs/LINES.md 생성), walkthrough.mjs(tools/winning_paths.json 정답 경로 재생), gen_voice.py(Mac에서 실행), convert_textgame.mjs(일회용 변환기; 이후 data/ep1.json 은 직접 수정본이라 다시 돌리지 말 것).

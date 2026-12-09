@@ -24,12 +24,13 @@ export function createCallPanel(ctx) {
       if (b.dataset.btn === 'keypad') (on ? openDial : closeDial)();
     };
   });
-  // 끊기 선택지가 한 곳으로만 갈 때 끊는다. 지금 끊을 수 없는 통화면 흔들린다.
+  // 끊는 것 말고는 갈 길이 없는 통화만 끊는다. 할 말·할 일이 남은 통화면 흔들린다.
+  // (통화를 끝내며 다른 일을 하는 선택지, 예: 문 열기, 를 끊기 버튼이 대신 고르면 안 된다)
   end.onclick = () => {
     const n = ctx.state.node;
-    const hang = n?.call ? ctx.game.visibleChoices(n).filter(c => c.hangup) : [];
-    if (hang.length && new Set(hang.map(c => c.to)).size === 1) {
-      showHangup(hang[0].hangup, () => ctx.go(ctx.game.choose(hang[0].i)));
+    const cs = n?.call ? ctx.game.visibleChoices(n) : [];
+    if (cs.length && cs.every(c => c.hangup && c.to === cs[0].to)) {
+      showHangup(cs[0].hangup, () => ctx.go(ctx.game.choose(cs[0].i)));
     } else end.classList.add('shake');
   };
   end.addEventListener('animationend', () => end.classList.remove('shake'));

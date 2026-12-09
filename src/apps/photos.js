@@ -39,7 +39,7 @@ export function photosApp(ctx) {
     if (state.album === 'deleted') {
       const back = el('button', 'back', t('photos.back'));
       back.onclick = () => { state.album = null; render(); };
-      w.replaceChildren(back, el('p', 'hint', t('photos.expire')), grid(deleted));
+      w.replaceChildren(back, grid(deleted));
       return;
     }
     const row = el('button', 'rc row');

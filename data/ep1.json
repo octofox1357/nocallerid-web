@@ -172,7 +172,8 @@
    "until": {
     "vmail": 2,
     "other": 1,
-    "any": 6
+    "any": 6,
+    "read": "mom"
    },
    "to": "momask",
    "notify": {
@@ -1226,13 +1227,22 @@
    "choices": [
     {
      "k": "ep1.set1.c0",
-     "to": "set2",
-     "toggle": "loc"
+     "toggle": "loc",
+     "to": "set2"
+    },
+    {
+     "k": "ep1.set2.c0",
+     "toggle": "air",
+     "to": "set_air"
     }
    ],
    "app": {
     "id": "settings",
-    "done": []
+    "done": [],
+    "free": [
+     "wifi",
+     "data"
+    ]
    },
    "time": "2026-11-14T17:30",
    "batt": 19
@@ -1243,40 +1253,43 @@
    "choices": [
     {
      "k": "ep1.set2.c0",
-     "to": "set3",
-     "toggle": "air"
+     "toggle": "air",
+     "to": "he"
     }
    ],
    "app": {
     "id": "settings",
     "done": [
      "loc"
+    ],
+    "free": [
+     "wifi",
+     "data"
     ]
    },
    "time": "2026-11-14T17:30",
    "batt": 19,
    "noloc": true
   },
-  "set3": {
+  "set_air": {
    "type": "scene",
-   "lines": [],
    "choices": [
     {
-     "k": "ep1.set3.c0",
-     "to": "he",
-     "toggle": "wifi"
+     "k": "ep1.set1.c0",
+     "toggle": "loc",
+     "to": "he"
     }
    ],
    "app": {
     "id": "settings",
     "done": [
-     "loc",
-     "air"
+     "air",
+     "wifi",
+     "data"
     ]
    },
    "time": "2026-11-14T17:30",
    "batt": 19,
-   "noloc": true,
    "air": true
   },
   "he": {

@@ -70,7 +70,7 @@ export function callsApp(ctx) {
       } else { e.classList.add('nv'); e.textContent = t(k); }
       w.append(e);
     });
-    if (c.contact) {
+    if (game.contacts[c.contact]) {
       const memo = el('button', 'mb', `${t('calls.memo')} ${callName(c)}`);
       memo.onclick = () => { state.openContact = c.contact; ctx.show('contacts'); };
       w.append(memo);

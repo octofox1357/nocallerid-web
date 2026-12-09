@@ -139,6 +139,7 @@ export class Game {
     return n?.until && this.enough(n.until) ? this.enter(n.to) : null;
   }
   enough(until) {
+    if (until.read && !this.s.opened[until.read]) return false;   // read: 꼭 열어 봐야 하는 대화
     const apps = Object.values(this.s.opened);
     const vm = apps.filter(a => a === 'vmail').length;
     return (vm >= until.vmail && apps.length - vm >= until.other) || apps.length >= until.any;   // any: 사서함을 건너뛰어도 막히지 않게
@@ -175,27 +176,24 @@ export class Game {
   // 통화 녹취는 저장하지 않고, 방문한 장면(seen: 첫 방문 순서)에서 계산한다.
   // 장면 ID 는 에피소드끼리 겹치지 않아야 한다 (validate.mjs 검사).
   get recs() { return this.derived().recs; }
-  get contacts() {
-    const ids = [...this.list('contacts'), ...(this.phone === 'temp' ? Object.keys(this.derived().contacts) : [])];
-    return Object.fromEntries(ids.map(c => [c, true]));
-  }
+  get contacts() { return Object.fromEntries(this.list('contacts').map(c => [c, true])); }
   derived() {
     const seen = this.s.seen, ids = Object.keys(seen);
     if (this.memo?.seen === seen && this.memo.size === ids.length) return this.memo;
-    const recs = {}, contacts = {};
+    const recs = {};
     for (const id of ids) {
       const n = Object.values(this.eps).find(e => e.nodes[id])?.nodes[id];
       const r = n?.rec;                  // 데이터에서 사라진 장면은 건너뛴다
       if (!r) continue;
       const o = recs[r.id] ||= { lines: [], contact: null, head: null, number: null, missed: false, at: n.time };
-      if (r.contact) { o.contact = r.contact; contacts[r.contact] = true; }
+      if (r.contact) o.contact = r.contact;     // 발신 표시 이름. 연락처에 저장되지는 않는다
       if (r.head) o.head = r.head;
       if (r.name) o.name = r.name;
       if (r.number) o.number = r.number;
       if (r.missed) o.missed = true;
       o.lines.push(...r.lines);
     }
-    return this.memo = { seen, size: ids.length, recs, contacts };
+    return this.memo = { seen, size: ids.length, recs };
   }
 }
 

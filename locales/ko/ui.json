@@ -82,7 +82,6 @@
  "photos.deleted": "최근 삭제된 항목",
  "app.memo": "메모",
  "photos.recent": "최근 항목",
- "photos.expire": "30일 후 영구 삭제됩니다",
  "photos.back": "◂ 앨범",
  "web.title": "방문 기록",
  "memo.back": "◂ 메모",
@@ -104,7 +103,7 @@
  "lock.sms": "읽지 않은 문자 {n}개",
  "vmail.read": "글로 보기",
  "coach.hold": "길게 눌러 {name}에게 보내기",
- "coach.what": "사진 · 녹음 · 검색 기록 · 문자",
+ "coach.what": "사진 · 메모 · 녹음 · 검색 기록 · 문자",
  "fail.wiped": "사진, 메시지, 통화 기록을 지우는 중",
  "homeeye.stopped": "녹화 꺼짐 · 10/4 22:39 이후 저장된 영상 없음"
 }

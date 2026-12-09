@@ -43,7 +43,7 @@ export function mountUI(game, store) {
   // 모듈끼리는 ctx 로만 주고받는다. state 는 저장하지 않는 화면 상태.
   const ctx = {
     game, store,
-    state: { node: null, openCall: null, openContact: null, thread: null, memo: null, album: null },
+    state: { node: null, openCall: null, openContact: null, thread: null, memo: null, album: null, flips: {} },
     show: router.show,
     view: router.current,
     sceneView,
@@ -55,7 +55,7 @@ export function mountUI(game, store) {
       const next = game.open(id);
       store.save(game.s);
       if (next) go(next, { quiet: true });
-      else renderStatus(game, ctx.state.node);
+      else renderStatus(game, ctx.state.node, ctx.state.flips);
     },
     reply(i) { go(game.reply(i), { quiet: true }); },
     send(id) {
@@ -102,8 +102,9 @@ export function mountUI(game, store) {
     if (n.call && !ctx.state.node?.call) sfx('callConnect');
     hideRing();
     ctx.state.node = n;
+    if (!n.app?.free) ctx.state.flips = {};     // 손으로 바꾼 스위치는 설정 장면 안에서만 남는다
     store.save(game.s);
-    renderStatus(game, n);
+    renderStatus(game, n, ctx.state.flips);
     // 폰을 써야 하는 장면에서는 홈 버튼이 은은하게 깜박인다
     $('nh').classList.toggle('cue', game.visibleChoices(n).some(c => c.open || c.leave));
     panel.render(n);

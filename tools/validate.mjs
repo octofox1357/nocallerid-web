@@ -79,7 +79,7 @@ for (const f of eps) {
       if (!n.until && !n.ask && !(n.choices || []).some(c => c.reply || c.code)) err(`${at} 조사 장면에서 나갈 방법이 없다`);
       if (n.until) {
         const have = Object.values(items).filter(a => a === 'vmail').length;
-        if (!N[n.to] || n.until.vmail > have) err(`${at} until 을 채울 수 없다`);
+        if (!N[n.to] || n.until.vmail > have || (n.until.read && !threadIds.has(n.until.read))) err(`${at} until 을 채울 수 없다`);
       }
     }
     if (n.ask) {

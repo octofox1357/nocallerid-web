@@ -1,8 +1,9 @@
-// 설정 앱. 장면이 기다리는 스위치만 눌린다. 나머지는 지금 장면의 상태를 보여 준다.
+// 설정 앱. 장면이 기다리는 스위치는 이야기를 넘기고, app.free 의 스위치는 켜고 끄기만 된다. 나머지는 지금 장면의 상태를 보여 준다.
 import { $, el } from '../phone/dom.js';
 import { icon } from '../phone/icons.js';
 import { t } from '../i18n/i18n.js';
 import { soundOn, setSound } from '../audio/sfx.js';
+import { renderStatus } from '../phone/statusbar.js';
 
 const ICONS = { wifi: 'wifi', air: 'plane', data: 'data', loc: 'pin' };
 
@@ -34,7 +35,8 @@ export function settingsApp(ctx) {
     if (!n) return;
     const choices = n.app?.id === 'settings' ? game.visibleChoices(n) : [];
     const toggle = key => {
-      const done = isDone(n, key);
+      const free = !!n.app?.free?.includes(key);
+      const done = isDone(n, key) || (free && !!state.flips[key]);
       const on = key === 'air' ? done : !done && !(key === 'data' && isDone(n, 'air'));
       const r = row(ICONS[key], t('setting.' + key), t(on ? 'setting.on' : 'setting.off'));
       r.classList.add('sw');
@@ -42,6 +44,7 @@ export function settingsApp(ctx) {
       r.append(el('i'));
       const c = choices.find(x => x.toggle === key);
       if (c) r.onclick = () => ctx.go(game.choose(c.i));
+      else if (free) r.onclick = () => { state.flips[key] = !state.flips[key]; renderStatus(game, n, state.flips); render(); };
       else r.disabled = true;
       return r;
     };
