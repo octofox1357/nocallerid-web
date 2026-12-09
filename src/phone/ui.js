@@ -111,7 +111,7 @@ export function mountUI(game, store) {
     call.render(n, quiet);
     coach();
     // 화면을 바꾼 뒤에 띄운다. 앱을 보는 중이면 화면을 계속 가리지 않는다.
-    showBanner(n.notify, () => openNotice(n), ['home', 'game'].includes(router.current()));
+    showBanner(game.noticeOf(n), () => openNotice(n), ['home', 'game'].includes(router.current()));
   }
   function restart() {
     game.reset();

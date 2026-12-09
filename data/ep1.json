@@ -696,7 +696,25 @@
    ],
    "time": "2026-11-14T16:45",
    "charging": true,
-   "batt": 21
+   "batt": 21,
+   "post": [
+    {
+     "thread": "mom",
+     "k": "ep1.mom.checked",
+     "need": [
+      "warned"
+     ]
+    }
+   ],
+   "notify": {
+    "app": "sms",
+    "thread": "mom",
+    "text": "ep1.mom.checked",
+    "stay": true,
+    "need": [
+     "warned"
+    ]
+   }
   },
   "doorring": {
    "type": "scene",
@@ -1133,6 +1151,10 @@
      "kind": "caption"
     },
     {
+     "k": "ep1.home.how",
+     "kind": "narr"
+    },
+    {
      "k": "ep1.home.3",
      "kind": "narr"
     }
@@ -1185,10 +1207,7 @@
    "post": [
     {
      "thread": "mom",
-     "k": "ep1.mom.checked",
-     "need": [
-      "warned"
-     ]
+     "k": "ep1.mom.where"
     }
    ]
   },
@@ -1311,7 +1330,7 @@
     {
      "k": "ep1.he.code",
      "to": "cam_off",
-     "code": "1204"
+     "code": "1121"
     }
    ],
    "time": "2026-11-14T17:30",

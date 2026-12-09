@@ -93,6 +93,8 @@ export class Game {
   waitsAtHome(n) {
     return !!n && !n.app && !n.call && !n.ring && (n.type === 'explore' || (!(n.lines || []).length && this.openTargets(n).length > 0));
   }
+  // 장면에 들어설 때 띄울 알림. need 의 플래그가 다 있을 때만.
+  noticeOf(n) { return n.notify?.need?.some(k => !this.s.flags[k]) ? null : n.notify; }
   // 장면에서 보여 줄 폰. 폰을 쓰지 않는 이야기 장면은 직전 폰을 그대로 둔다.
   phoneOf(n) {
     const usesPhone = n.call || n.app || n.ring || n.type === 'explore' || (n.choices || []).some(c => c.open);
