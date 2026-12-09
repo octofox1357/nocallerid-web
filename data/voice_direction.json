@@ -244,5 +244,10 @@
   "v": "mom",
   "tags": "[worried] [sighs]",
   "fx": "none"
+ },
+ "ep1_doorid_0": {
+  "v": "man",
+  "tags": "[friendly] [casual]",
+  "fx": "line_noise"
  }
 }

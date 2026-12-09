@@ -738,7 +738,7 @@
     },
     {
      "k": "ep1.doorcall.c1",
-     "to": "f1",
+     "to": "doorid",
      "say": true
     },
     {
@@ -761,6 +761,49 @@
     "contact": "pol",
     "head": "rec.c4.head",
     "number": "010-0417-2093"
+   },
+   "call": true,
+   "peer": "ring.police",
+   "time": "2026-11-14T16:46",
+   "batt": 21
+  },
+  "doorid": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep1.doorid.0",
+     "kind": "say",
+     "who": "man",
+     "v": "ep1_doorid_0"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.doorid.c0",
+     "to": "doorlie",
+     "say": true
+    },
+    {
+     "k": "ep1.doorid.c1",
+     "to": "f2",
+     "hangup": {
+      "name": "ring.police",
+      "dur": "0:09"
+     }
+    }
+   ],
+   "rec": {
+    "id": "c4",
+    "lines": [
+     {
+      "k": "ep1.doorid.r0",
+      "who": "me"
+     },
+     {
+      "k": "ep1.doorid.r1",
+      "who": "peer"
+     }
+    ]
    },
    "call": true,
    "peer": "ring.police",
@@ -804,68 +847,6 @@
    "remoteEnd": true,
    "call": true,
    "peer": "ring.police",
-   "time": "2026-11-14T16:46",
-   "batt": 21
-  },
-  "f1": {
-   "type": "scene",
-   "lines": [
-    {
-     "k": "ep1.f1.0",
-     "kind": "say",
-     "who": "man",
-     "v": "ep1_f1_0b"
-    }
-   ],
-   "choices": [
-    {
-     "k": "ep1.f1.c0",
-     "to": "f1_1",
-     "tap": true,
-     "hangup": {
-      "name": "ring.police",
-      "dur": "0:15"
-     }
-    }
-   ],
-   "remoteEnd": true,
-   "call": true,
-   "peer": "ring.police",
-   "time": "2026-11-14T16:46",
-   "batt": 21
-  },
-  "f1_1": {
-   "type": "scene",
-   "lines": [
-    {
-     "k": "ep1.f1_1.0",
-     "kind": "sound",
-     "sfx": "doorFail"
-    },
-    {
-     "k": "ep1.f1_1.1",
-     "kind": "sound",
-     "sfx": "doorFail"
-    },
-    {
-     "k": "ep1.f1_1.2",
-     "kind": "sound",
-     "sfx": "doorOpen"
-    }
-   ],
-   "choices": [
-    {
-     "k": "ep1.f1_1.c0",
-     "to": "f1_f",
-     "tap": true
-    }
-   ],
-   "time": "2026-11-14T16:46",
-   "batt": 21
-  },
-  "f1_f": {
-   "type": "fail",
-   "back": "door",
    "time": "2026-11-14T16:46",
    "batt": 21
   },
