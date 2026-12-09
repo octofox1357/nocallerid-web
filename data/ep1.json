@@ -1159,7 +1159,20 @@
     {
      "k": "ep1.set1.c1",
      "to": "fset",
-     "open": "*"
+     "open": "*",
+     "except": [
+      "sms",
+      "calls",
+      "contacts",
+      "vmail"
+     ]
+    },
+    {
+     "k": "ep1.boot.reply",
+     "to": "boot",
+     "reply": "mom",
+     "f": "told_mom",
+     "once": "told_mom"
     }
    ],
    "time": "2026-11-14T17:30",

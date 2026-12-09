@@ -59,11 +59,11 @@ export class Game {
   }
   note(cid, text) { this.s.notes[cid] = text; }
 
-  // 홈에서 앱을 눌렀을 때, 그 앱을 여는 선택지(open)가 있으면 고른다. '*' 는 그 밖의 모든 앱. 없으면 null.
+  // 홈에서 앱을 눌렀을 때, 그 앱을 여는 선택지(open)가 있으면 고른다. '*' 는 except 를 뺀 그 밖의 모든 앱. 없으면 null.
   openApp(appId) {
     if (!this.s.node) return null;
     const cs = this.visibleChoices();
-    const c = cs.find(x => x.open === appId) || cs.find(x => x.open === '*');
+    const c = cs.find(x => x.open === appId) || cs.find(x => x.open === '*' && !x.except?.includes(appId));
     return c ? this.choose(c.i) : null;
   }
   // 장면의 앱에서 홈·뒤로로 나갈 때, 나가기 선택지(leave)가 있으면 고른다.
@@ -84,7 +84,7 @@ export class Game {
       return heard < n.until.vmail ? 'vmail' : 'sms';
     }
     const cs = this.visibleChoices(n);
-    if (n.ask || cs.some(c => c.reply)) return 'sms';
+    if (n.ask || (cs.some(c => c.reply) && !this.openTargets(n).length)) return 'sms';
     return cs.some(c => c.code) ? 'homeeye' : null;
   }
   // 장면이 기다리는 앱들.
