@@ -250,5 +250,85 @@
   "v": "cop",
   "tags": "[calm] [steady]",
   "fx": "none"
+ },
+ "ep6_mim_0": {
+  "v": "harin",
+  "fx": "clone",
+  "tags": "[calm] [quiet]"
+ },
+ "ep6_mim_a": {
+  "v": "harin",
+  "fx": "clone",
+  "tags": "[calm] [quiet]"
+ },
+ "ep6_mim_b": {
+  "v": "harin",
+  "fx": "clone",
+  "tags": "[calm] [soft]"
+ },
+ "ep6_mim_d": {
+  "v": "harin",
+  "fx": "clone",
+  "tags": "[calm] [quiet]"
+ },
+ "ep6_jae_c": {
+  "v": "man",
+  "tags": "[cold] [low]",
+  "fx": "line_noise"
+ },
+ "ep6_cop_0": {
+  "v": "cop",
+  "tags": "[calm] [steady]",
+  "fx": "none"
+ },
+ "ep6_cop_on": {
+  "v": "cop",
+  "tags": "[calm] [serious]",
+  "fx": "none"
+ },
+ "ep6_cop_trace": {
+  "v": "cop",
+  "tags": "[calm] [serious]",
+  "fx": "none"
+ },
+ "ep6_cop_late": {
+  "v": "cop",
+  "tags": "[calm] [serious]",
+  "fx": "none"
+ },
+ "ep6_cop_end": {
+  "v": "cop",
+  "tags": "[calm] [steady]",
+  "fx": "none"
+ },
+ "ep6_har_0": {
+  "v": "harin",
+  "fx": "none",
+  "tags": "[tired] [whisper]"
+ },
+ "ep6_har_r1": {
+  "v": "harin",
+  "fx": "none",
+  "tags": "[tired] [relieved]"
+ },
+ "ep6_har_r2": {
+  "v": "harin",
+  "fx": "none",
+  "tags": "[tired] [quiet]"
+ },
+ "ep6_har_r3": {
+  "v": "harin",
+  "fx": "none",
+  "tags": "[tired] [quiet]"
+ },
+ "ep6_har_eu": {
+  "v": "harin",
+  "fx": "none",
+  "tags": "[tired] [quiet]"
+ },
+ "ep6_har_eb": {
+  "v": "harin",
+  "fx": "none",
+  "tags": "[tired] [quiet]"
  }
 }

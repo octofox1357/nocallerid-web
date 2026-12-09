@@ -760,7 +760,9 @@
    ],
    "time": "2026-11-15T03:20",
    "batt": 25,
-   "phone": "doyun"
+   "phone": "doyun",
+   "next": "ep6",
+   "nextLabel": "end.next6"
   }
  }
 }
