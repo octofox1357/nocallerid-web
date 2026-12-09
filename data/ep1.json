@@ -1196,7 +1196,7 @@
    "choices": [
     {
      "k": "ep1.he.code",
-     "to": "cam",
+     "to": "cam_off",
      "code": "1204"
     }
    ],
@@ -1209,6 +1209,94 @@
     "text": "ep1.he.notice",
     "stay": true
    }
+  },
+  "cam_off": {
+   "type": "scene",
+   "app": {
+    "id": "homeeye"
+   },
+   "clips": [
+    {
+     "id": "cam_door",
+     "name": "ep1.cam.door",
+     "at": "2026-10-03T23:41"
+    },
+    {
+     "id": "cam_entry",
+     "name": "ep1.cam.entry",
+     "at": "2026-10-03T23:42",
+     "sfx": "doorOpen"
+    },
+    {
+     "id": "cam_living",
+     "name": "ep1.cam.living",
+     "at": "2026-10-03T23:42",
+     "sfx": "footsteps"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.cam_off.c0",
+     "to": "net",
+     "open": "settings"
+    }
+   ],
+   "time": "2026-11-14T17:30",
+   "batt": 19,
+   "noloc": true,
+   "air": true
+  },
+  "net": {
+   "type": "scene",
+   "app": {
+    "id": "settings",
+    "done": [
+     "loc",
+     "air",
+     "wifi",
+     "data"
+    ]
+   },
+   "choices": [
+    {
+     "k": "ep1.net.c0",
+     "to": "online",
+     "toggle": "wifi"
+    }
+   ],
+   "time": "2026-11-14T17:30",
+   "batt": 19,
+   "noloc": true,
+   "air": true
+  },
+  "online": {
+   "type": "scene",
+   "app": {
+    "id": "settings",
+    "done": [
+     "loc",
+     "air",
+     "data"
+    ]
+   },
+   "notify": {
+    "app": "homeeye",
+    "text": "ep1.online.notice",
+    "stay": true,
+    "pin": true
+   },
+   "choices": [
+    {
+     "k": "ep1.online.c0",
+     "to": "cam",
+     "open": "homeeye"
+    }
+   ],
+   "time": "2026-11-14T17:30",
+   "batt": 19,
+   "noloc": true,
+   "air": true,
+   "wifi": true
   },
   "cam": {
    "type": "scene",
@@ -1237,23 +1325,76 @@
    "choices": [
     {
      "k": "ep1.cam.done",
-     "to": "e2start",
+     "to": "ping",
      "watch": true
     }
    ],
    "time": "2026-11-14T17:30",
    "batt": 19,
    "noloc": true,
-   "air": true
+   "air": true,
+   "wifi": true
+  },
+  "ping": {
+   "type": "scene",
+   "app": {
+    "id": "homeeye"
+   },
+   "post": [
+    {
+     "thread": "repair",
+     "k": "ep1.ping.msg"
+    }
+   ],
+   "notify": {
+    "app": "sms",
+    "thread": "repair",
+    "text": "ep1.ping.notice",
+    "stay": true,
+    "pin": true
+   },
+   "choices": [
+    {
+     "k": "ep1.ping.c0",
+     "to": "ping_read",
+     "open": "sms"
+    }
+   ],
+   "time": "2026-11-14T17:31",
+   "batt": 19,
+   "noloc": true,
+   "air": true,
+   "wifi": true
+  },
+  "ping_read": {
+   "type": "scene",
+   "app": {
+    "id": "sms",
+    "thread": "repair"
+   },
+   "choices": [
+    {
+     "k": "ep1.ping_read.c0",
+     "to": "e2start",
+     "leave": true,
+     "linger": true
+    }
+   ],
+   "time": "2026-11-14T17:31",
+   "batt": 19,
+   "noloc": true,
+   "air": true,
+   "wifi": true
   },
   "e2start": {
    "type": "episodeEnd",
    "title": "ep1.end.title",
    "body": "ep1.end.body",
-   "time": "2026-11-14T17:30",
+   "time": "2026-11-14T17:31",
    "batt": 19,
    "noloc": true,
-   "air": true
+   "air": true,
+   "wifi": true
   }
  }
 }

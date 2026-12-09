@@ -67,7 +67,8 @@ for (const f of eps) {
       need(c.name);
       for (const ext of ['mp4', 'jpg']) if (!fs.existsSync(path.join(root, 'assets/video', `${c.id}.${ext}`))) err(`${at} 영상 파일 없음: ${c.id}.${ext}`);
     });
-    if (!!n.clips !== (n.choices || []).some(c => c.watch)) err(`${at} clips 와 watch 선택지는 함께 둔다`);
+    const watching = (n.choices || []).some(c => c.watch);
+    if (watching !== !!(n.clips && n.wifi)) err(`${at} 연결된(wifi) clips 장면에는 watch 선택지를 두고, 그 밖에는 두지 않는다`);
     if (n.app && !APP_IDS.has(n.app.id)) err(`${at} 없는 앱: ${n.app.id}`);
     // 대화에 말이 쌓이는 곳, 조사 장면, 보내기
     [n.app?.thread, n.notify?.thread, n.ask?.thread, ...(n.post || []).map(x => x.thread), ...(n.choices || []).map(c => c.reply)]

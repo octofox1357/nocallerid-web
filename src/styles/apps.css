@@ -170,3 +170,4 @@ button.rc{display:flex;width:100%;border:0;font:inherit;text-align:left}
 .clip.playing .clip-screen{grid-row:auto;max-height:62vh;margin:0 auto;height:min(62vh,440px)}
 .clip.playing b,.clip.playing small{display:none}
 .clip-screen em{position:absolute;left:10px;top:8px;font-style:normal;font-size:12px;color:#fff;text-shadow:0 1px 3px #000}
+.clip.nope{animation:nope .4s}

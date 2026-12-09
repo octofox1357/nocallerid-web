@@ -12,7 +12,7 @@ export function renderStatus(game, n) {
   if (u.vmail) left.append(icon('vmail'));
   const right = el('span', 'sb-r');
   if (!n.noloc) right.append(icon('pin'));
-  if (n.air) right.append(icon('plane'));
+  if (n.air) right.append(...(n.wifi ? [icon('wifi')] : []), icon('plane'));   // 비행기 모드에서도 와이파이만 다시 켤 수 있다
   else right.append(icon('wifi'), icon('signal'));
   const batt = el('span', 'batt' + (n.batt <= 15 ? ' low' : ''));
   const fill = el('i');

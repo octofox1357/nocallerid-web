@@ -25,13 +25,14 @@ export function card(app, text, when) {
 }
 
 // 배너는 CSS 애니메이션이 끝나면 스스로 사라진다 (타이머 없음). stay 는 누를 때까지 남는다.
+// stay 는 홈·이야기 화면에서만, pin 은 앱을 보는 중에도 남는다.
 export function showBanner(notify, onTap, mayStay = true) {
   const box = $('banner');
   box.replaceChildren();
   if (!notify) return;
   const c = card(notify.app, t(notify.text), t('notify.now'));
   c.onclick = () => { c.remove(); onTap?.(); };
-  if (notify.stay && mayStay) c.classList.add('stay');
+  if (notify.pin || (notify.stay && mayStay)) c.classList.add('stay');
   else c.addEventListener('animationend', () => c.remove());
   box.append(c);
   sfx('notification');

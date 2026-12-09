@@ -38,7 +38,7 @@ export function homeApp(ctx) {
     const badge = { calls: u.missed, vmail: u.vmail, sms: u.sms }[a.id];
     if (badge) b.append(el('span', 'badge', badge));
     const targets = state.node ? game.openTargets(state.node) : [];
-    const unfinished = state.node?.app?.id === a.id;      // 할 일이 남은 앱에서 나와 있다
+    const unfinished = !targets.length && state.node?.app?.id === a.id;   // 할 일이 남은 앱에서 나와 있다
     if (unfinished || (targets.length === 1 && targets[0] === a.id) || nudge === a.id) b.classList.add('hot');
     b.onclick = () => open(a);
     return b;

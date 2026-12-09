@@ -31,7 +31,8 @@
 - 앱 장면(app)에서 할 일을 남기고 홈으로 나오면 그 앱 아이콘을 바로 강조한다.
 - 막혔을 때: 새로 본 것 없이 홈에 3번 돌아오면 `game.stuckTarget` 의 앱 아이콘을 강조한다. 글로 설명하지 않는다.
 - 앱 화면의 선택지 모양: toggle(설정 스위치, app.done=이미 바꾼 항목), code(HomeEye 키패드), reply(문자 답장), watch(장면의 clips 를 다 보면).
-- 저장 영상: 장면의 clips [{id,name,at,sfx?}] → assets/video/<id>.mp4 + .jpg (H.264, 무음). 카메라 이름·시각은 앱이 영상 위에 그린다. 끝까지 본 것은 저장(watched).
+- 저장 영상: 장면의 clips [{id,name,at,sfx?}] → assets/video/<id>.mp4 + .jpg (H.264, 무음). 카메라 이름·시각은 앱이 영상 위에 그린다. 끝까지 본 것은 저장(watched). 영상은 서버에 있어서 장면에 `wifi` 가 있을 때만 섬네일이 보이고 재생된다(watch 선택지도 이때만).
+- 장면의 `wifi`: 비행기 모드(`air`)를 켠 채 와이파이만 다시 켠 상태. 알림의 `pin` 은 앱을 보는 중에도 남는다.
 - 버튼은 항상 문구를 보여 준다. 입 밖에 낸 말만 say:true (말풍선). 통화가 끝나는 선택지는 hangup 필수.
 - 장면마다 time(이야기 속 시각 YYYY-MM-DDTHH:MM)·batt(배터리 %). 선택: charging, noloc, air(상태바), notify{app,text}(알림 배너). 대사 줄의 sfx(assets/sfx/<이름>.wav)는 그 줄 차례에 음성과 이어서 난다.
 - 폰 겉모양: src/phone 의 icons(직접 그린 SVG), statusbar, notify, gestures(밀기), callpanel(통화 버튼). 효과음·진동은 src/audio/sfx.js (설정 앱에서 끔).

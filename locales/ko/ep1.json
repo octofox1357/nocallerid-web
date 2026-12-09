@@ -145,5 +145,13 @@
  "ep1.cam.entry": "현관",
  "ep1.cam.living": "거실",
  "ep1.cam.done": "영상을 모두 본다",
- "ep1.he.notice": "오프라인 저장 영상 3개"
+ "ep1.he.notice": "서버 연결이 끊겼습니다.",
+ "ep1.cam_off.c0": "설정을 연다",
+ "ep1.net.c0": "와이파이를 켠다",
+ "ep1.online.notice": "서버에 연결되었습니다.",
+ "ep1.online.c0": "HomeEye를 연다",
+ "ep1.ping.msg": "다시 켜셨네요.",
+ "ep1.ping.notice": "010-0417-2093 · 다시 켜셨네요.",
+ "ep1.ping.c0": "문자를 연다",
+ "ep1.ping_read.c0": "대화창을 닫는다"
 }

@@ -31,8 +31,13 @@
   "비행기 모드를 켠다",
   "와이파이와 블루투스를 끈다",
   "1204",
+  "설정을 연다",
+  "와이파이를 켠다",
+  "HomeEye를 연다",
   { "watch": "cam_door" },
   { "watch": "cam_entry" },
-  { "watch": "cam_living" }
+  { "watch": "cam_living" },
+  "문자를 연다",
+  "대화창을 닫는다"
  ]
 }

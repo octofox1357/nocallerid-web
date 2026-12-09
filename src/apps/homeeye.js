@@ -1,5 +1,5 @@
 // HomeEye: 저장된 영상은 네 자리 비밀번호로 잠겨 있다. 틀리면 틀렸다고만 알려 준다.
-// clips 가 있는 장면에 들어간 뒤로는 잠금이 풀린 상태라 영상 목록을 보여 준다.
+// clips 가 있는 장면에 들어간 뒤로는 잠금이 풀린 상태라 영상 목록을 보여 준다. 재생은 장면에 wifi 가 있을 때만.
 import { $, el } from '../phone/dom.js';
 import { t } from '../i18n/i18n.js';
 import { buzz, sfx } from '../audio/sfx.js';
@@ -20,15 +20,17 @@ export function homeEyeApp(ctx) {
   const { game, state } = ctx;
 
   // 저장 영상 카드. 누르면 그 자리에서 재생한다. 카메라 이름과 시각은 앱이 영상 위에 그린다.
-  function clipCard(c) {
+  function clipCard(c, online) {
     const card = el('button', 'clip' + (game.s.watched?.[c.id] ? ' seen' : ''));
     const screen = el('span', 'clip-screen');
     const poster = el('img');
     poster.src = `assets/video/${c.id}.jpg`;
     poster.alt = '';
-    screen.append(poster);
+    if (online) screen.append(poster);               // 영상은 서버에 있다: 끊겨 있으면 검은 화면
     card.append(screen, el('b', '', t(c.name)), el('small', '', dayTime(c.at)));
+    card.addEventListener('animationend', () => card.classList.remove('nope'));
     card.onclick = () => {
+      if (!online) { card.classList.add('nope'); buzz(60); return; }
       if (card.classList.contains('playing')) return;
       const video = el('video');
       Object.assign(video, { src: `assets/video/${c.id}.mp4`, poster: poster.src, muted: true, playsInline: true });
@@ -59,9 +61,11 @@ export function homeEyeApp(ctx) {
       // 한 번 풀면 장면이 지나가도 계속 열려 있다
       const clips = n?.clips || Object.keys(game.s.seen).map(id => game.node(id)?.clips).find(Boolean);
       const choices = n ? game.visibleChoices(n).filter(c => c.code) : [];
-      // 통신을 다 끊기 전에는 키패드가 없다
-      w.replaceChildren(el('p', 'note', t(clips || choices.length ? 'homeeye.offline' : 'homeeye.online')));
-      if (clips) { w.append(...clips.map(clipCard)); return; }
+      // 위치와 통신을 다 끊기 전에는 연결 중(키패드 없음), 끊은 뒤에는 연결 실패, 다시 켜면 연결됨
+      const online = !!n?.wifi;
+      const status = online ? 'homeeye.connected' : clips || choices.length ? 'homeeye.offline' : 'homeeye.online';
+      w.replaceChildren(el('p', 'note', t(status)));
+      if (clips) { w.append(...clips.map(c => clipCard(c, online))); return; }
       w.append(el('p', 'note', t('homeeye.clips')));
       if (!choices.length) return;
       let typed = '';

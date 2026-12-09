@@ -9,7 +9,7 @@ const ICONS = { wifi: 'wifi', air: 'plane', data: 'data', loc: 'pin' };
 // 장면이 앱 안이면 done(이미 바꾼 항목), 밖이면 상태바와 같은 air·noloc 값으로.
 const isDone = (n, key) => (n.app?.done
   ? n.app.done.includes(key)
-  : key === 'loc' ? !!n.noloc : !!n.air);
+  : key === 'loc' ? !!n.noloc : key === 'wifi' ? !!n.air && !n.wifi : !!n.air);
 
 function row(iconName, label, value) {
   const r = el('button', 'srow');
