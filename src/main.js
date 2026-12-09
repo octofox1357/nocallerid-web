@@ -3,7 +3,7 @@ import { Game } from './engine/engine.js';
 import * as store from './engine/store.js';
 import { mountUI } from './phone/ui.js';
 
-const EPS = ['ep1'];
+const EPS = ['ep1', 'ep2'];
 const json = path => fetch(path).then(r => r.json());
 const [, phones, ...eps] = await Promise.all([
   loadLocale('ko', ['ui', 'names', 'phone', ...EPS]),

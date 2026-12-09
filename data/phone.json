@@ -39,6 +39,15 @@
     "k": "ph.vm_mom",
     "who": "mom",
     "v": "ep1_vmom_0b"
+   },
+   {
+    "id": "vm_gap",
+    "from": "ph.vm.unknown",
+    "at": "2026-11-14T21:06",
+    "k": "ph.vm_gap",
+    "who": "woman",
+    "v": "ep2_gap_0",
+    "after": "e2_gap"
    }
   ],
   "photos": [
@@ -67,7 +76,8 @@
     "id": "ph_cake",
     "img": "cake",
     "at": "2026-05-17T20:02",
-    "k": "ph.place.cake"
+    "k": "ph.place.cake",
+    "gone": "e2_price"
    },
    {
     "id": "ph_hotteok",
@@ -372,6 +382,29 @@
     "head": "ph.call_112",
     "out": true,
     "after": "mute"
+   }
+  ],
+  "conn": [
+   {
+    "id": "cn_wifi",
+    "k": "ph.conn.wifi",
+    "at": "2026-11-14T17:30",
+    "icon": "wifi",
+    "after": "he"
+   },
+   {
+    "id": "cn_read",
+    "k": "ph.conn.read",
+    "at": "2026-11-14T17:31",
+    "after": "ping_read"
+   },
+   {
+    "id": "cn_sent",
+    "k": "ph.conn.sent",
+    "at": "2026-11-14T17:36",
+    "need": [
+     "sent"
+    ]
    }
   ]
  },

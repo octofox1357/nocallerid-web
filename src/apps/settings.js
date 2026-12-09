@@ -4,6 +4,7 @@ import { icon } from '../phone/icons.js';
 import { t } from '../i18n/i18n.js';
 import { soundOn, setSound } from '../audio/sfx.js';
 import { renderStatus } from '../phone/statusbar.js';
+import { hm } from '../phone/clock.js';
 
 const ICONS = { wifi: 'wifi', air: 'plane', data: 'data', loc: 'pin' };
 
@@ -60,8 +61,12 @@ export function settingsApp(ctx) {
       restart.textContent = t('settings.confirm');
       restart.onclick = ctx.restart;
     };
+    // 이 폰이 밖으로 남긴 기록: 상대가 볼 수 있는 것은 이것뿐이다 (글로 경고하지 않고 기록만 보여 준다)
+    const conn = game.list('conn').map(c => row(c.icon || 'info', t(c.k), hm(c.at)));
+    conn.forEach(r => { r.disabled = true; });
     w.append(
       ...group('set.group.net', toggle('wifi'), toggle('air'), toggle('data')),
+      ...(conn.length ? group('set.group.conn', ...conn) : []),
       ...group('set.group.loc', toggle('loc')),
       ...group('set.group.sound', sound),
       ...group('set.group.phone', about),

@@ -22,12 +22,20 @@ export class Game {
     const n = this.node(id);
     if (!n) throw new Error('no node ' + id);
     this.revisit = !!this.s.seen[id];
-    if (!this.s.seen[id]) (n.post || []).filter(p => !p.need || p.need.every(k => this.s.flags[k])).forEach(p => this.say(p.thread, { k: p.k, from: id }, n.time));
+    if (!this.s.seen[id]) (n.post || []).filter(p => this.shows(p)).forEach(p => this.say(p.thread, { k: p.k, from: id }, n.time));
     this.s.node = id;
     this.s.seen[id] = true;
     return n;
   }
   start() { return this.enter(this.eps[this.s.ep].start); }
+  // 다음 화로: 폰의 기록(문자·방문·플래그·본 영상)은 그대로 이어 간다. 화면 상태(틀린 보내기)만 비운다.
+  beginEpisode(ep) { this.s.ep = ep; this.s.misses = {}; return this.enter(this.eps[ep].start); }
+  // 장면 ID 는 에피소드끼리 겹치지 않으므로 ID 만으로 장면과 그 화를 찾는다 (#n:<장면> 바로가기용)
+  enterAny(id) {
+    const ep = Object.keys(this.eps).find(e => this.eps[e].nodes[id]);
+    if (ep) this.s.ep = ep;
+    return this.enter(id);
+  }
 
   // 장면의 줄. need 의 플래그가 다 있고 not 의 플래그가 하나도 없을 때만 보인다(앞서 한 일이 메아리친다).
   shows(l) { return !(l.need && !l.need.every(k => this.s.flags[k])) && !(l.not && l.not.some(k => this.s.flags[k])); }
@@ -36,7 +44,7 @@ export class Game {
   tallyOf(n) { return (n.tally || []).map(c => ({ k: c.k, done: c.seen ? !!this.s.seen[c.seen] : c.watch.every(id => this.s.watched?.[id]) })); }
   visibleChoices(n = this.node()) {
     return (n.choices || []).map((c, i) => ({ ...c, i }))
-      .filter(c => !(c.once && this.s.flags[c.once]) && !(c.need && !c.need.every(k => this.s.flags[k])));
+      .filter(c => !(c.once && this.s.flags[c.once]) && this.shows(c));
   }
   choose(i) {
     const n = this.node(), c = n.choices[i];
@@ -112,7 +120,11 @@ export class Game {
   cues(n) { return this.linesOf(n).flatMap(l => [...(l.sfx ? [{ sfx: l.sfx }] : []), ...(l.v ? [l.v] : [])]); }
 
   // ───── 폰 내용 ─────
-  list(app) { return this.phones[this.phone]?.[app] || []; }
+  // 항목은 after(그 장면을 본 뒤)·need(플래그)가 맞아야 보이고, gone(그 장면을 본 뒤)이면 사라진다
+  list(app) {
+    const seen = this.s.seen;
+    return (this.phones[this.phone]?.[app] || []).filter(x => !(x.after && !seen[x.after]) && !(x.gone && seen[x.gone]) && this.shows(x));
+  }
   item(id) {
     if (id.startsWith('rec_')) {
       const rec = this.recs[id.slice(4)];
@@ -148,6 +160,7 @@ export class Game {
     return n?.until && this.enough(n.until) ? this.enter(n.to) : null;
   }
   enough(until) {
+    if (until.item) return !!this.s.opened[until.item];            // item: 그 항목 하나를 열어 보면
     if (until.read && !this.s.opened[until.read]) return false;   // read: 꼭 열어 봐야 하는 대화
     const apps = Object.values(this.s.opened);
     const vm = apps.filter(a => a === 'vmail').length;
@@ -161,7 +174,13 @@ export class Game {
   send(id) {
     const a = this.asking(), time = this.node().time;
     this.say(a.thread, { item: id, me: true }, time);
-    if (a.accept.includes(id)) {
+    // routes: 무엇을 보냈느냐에 따라 갈래가 갈린다 (ids 또는 any). 상대의 답은 가는 장면의 post 가 쌓는다.
+    const route = (a.routes || []).find(r => r.any || r.ids?.includes(id));
+    if (route) {
+      if (route.f) this.s.flags[route.f] = true;
+      return this.enter(route.to);
+    }
+    if (a.accept?.includes(id)) {
       if (a.yes) this.say(a.thread, { k: a.yes }, time);
       if (a.f) this.s.flags[a.f] = true;
       return this.enter(a.to);
@@ -178,7 +197,7 @@ export class Game {
   // 대화창의 답장 선택지.
   reply(i) {
     const n = this.node(), c = n.choices[i];
-    this.say(c.reply, { k: c.k, me: true }, n.time);
+    if (!c.silent) this.say(c.reply, { k: c.k, me: true }, n.time);   // silent: 아무것도 보내지 않고 넘어간다
     return this.choose(i);
   }
 

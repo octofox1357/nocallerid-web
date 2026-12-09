@@ -107,5 +107,7 @@
  "fail.wiped": "사진, 메시지, 통화 기록을 지우는 중",
  "homeeye.stopped": "녹화 꺼짐 · 10/4 22:39 이후 저장된 영상 없음",
  "end.tally": "눈썰미 {n} / {m}",
- "end.tally.none": "— — —"
+ "end.tally.none": "— — —",
+ "end.next": "2화로",
+ "set.group.conn": "최근 연결 기록"
 }

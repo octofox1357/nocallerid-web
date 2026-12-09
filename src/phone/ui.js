@@ -50,6 +50,7 @@ export function mountUI(game, store) {
     leave,
     go,
     restart,
+    nextEpisode,
     // 항목을 열어 봤다. 조사 조건이 차면 보던 화면을 둔 채 다음 장면(알림)이 온다.
     opened(id) {
       const next = game.open(id);
@@ -113,6 +114,12 @@ export function mountUI(game, store) {
     // 화면을 바꾼 뒤에 띄운다. 앱을 보는 중이면 화면을 계속 가리지 않는다.
     showBanner(game.noticeOf(n), () => openNotice(n), ['home', 'game'].includes(router.current()));
   }
+  // 다음 화: 폰은 그대로 두고 이야기만 이어 간다
+  function nextEpisode(ep) {
+    call.clear();
+    router.show('game');
+    go(game.beginEpisode(ep));
+  }
   function restart() {
     game.reset();
     store.clear();
@@ -139,7 +146,7 @@ export function mountUI(game, store) {
     hideLock();
     go(game.s.node ? game.node() : game.start());
     const hash = location.hash.slice(1);
-    if (hash.startsWith('n:')) go(game.enter(hash.slice(2)));
+    if (hash.startsWith('n:')) go(game.enterAny(hash.slice(2)));
     else if (router.has(hash)) router.show(hash);
   }
   // 잠금 화면은 이어 할 장면의 시각과 폰을 보여 준다

@@ -105,5 +105,25 @@
   "v": "man",
   "tags": "[casual] [annoyed]",
   "fx": "line_noise"
+ },
+ "ep2_call_0": {
+  "v": "man",
+  "tags": "[friendly] [casual]",
+  "fx": "line_noise"
+ },
+ "ep2_ok_0": {
+  "v": "man",
+  "tags": "[friendly] [relieved]",
+  "fx": "line_noise"
+ },
+ "ep2_bad_0": {
+  "v": "man",
+  "tags": "[casual] [evasive]",
+  "fx": "line_noise"
+ },
+ "ep2_gap_0": {
+  "v": "harin",
+  "tags": "[whispering] [out of breath]",
+  "fx": "none"
  }
 }

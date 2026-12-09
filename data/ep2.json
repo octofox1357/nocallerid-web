@@ -1,0 +1,623 @@
+{
+ "id": "ep2",
+ "start": "e2_reply",
+ "nodes": {
+  "e2_reply": {
+   "type": "explore",
+   "ask": {
+    "thread": "jp",
+    "routes": [
+     {
+      "ids": [
+       "ph_umbrella"
+      ],
+      "f": "sent_umbrella",
+      "to": "e2_su"
+     },
+     {
+      "ids": [
+       "ph_bridge"
+      ],
+      "f": "sent_bridge",
+      "to": "e2_sb"
+     },
+     {
+      "any": true,
+      "f": "sent_other",
+      "to": "e2_so"
+     }
+    ]
+   },
+   "choices": [
+    {
+     "k": "ep2.reply.none",
+     "to": "e2_sn",
+     "reply": "jp",
+     "silent": true,
+     "f": "sent_none"
+    }
+   ],
+   "notify": {
+    "app": "sms",
+    "thread": "jp",
+    "text": "ep1.ping.notice",
+    "stay": true
+   },
+   "time": "2026-11-14T17:34",
+   "batt": 19,
+   "noloc": true,
+   "air": true,
+   "wifi": true
+  },
+  "e2_su": {
+   "type": "scene",
+   "lines": [],
+   "app": {
+    "id": "sms",
+    "thread": "jp"
+   },
+   "post": [
+    {
+     "thread": "jp",
+     "k": "ep2.jp.su"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.told.c0",
+     "to": "e2_mom",
+     "leave": true,
+     "linger": true,
+     "f": "sent"
+    }
+   ],
+   "time": "2026-11-14T17:36",
+   "batt": 18,
+   "noloc": true,
+   "air": true,
+   "wifi": true
+  },
+  "e2_sb": {
+   "type": "scene",
+   "lines": [],
+   "app": {
+    "id": "sms",
+    "thread": "jp"
+   },
+   "post": [
+    {
+     "thread": "jp",
+     "k": "ep2.jp.sb"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.told.c0",
+     "to": "e2_mom",
+     "leave": true,
+     "linger": true,
+     "f": "sent"
+    }
+   ],
+   "time": "2026-11-14T17:36",
+   "batt": 18,
+   "noloc": true,
+   "air": true,
+   "wifi": true
+  },
+  "e2_so": {
+   "type": "scene",
+   "lines": [],
+   "app": {
+    "id": "sms",
+    "thread": "jp"
+   },
+   "post": [
+    {
+     "thread": "jp",
+     "k": "ep2.jp.so"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.told.c0",
+     "to": "e2_mom",
+     "leave": true,
+     "linger": true,
+     "f": "sent"
+    }
+   ],
+   "time": "2026-11-14T17:36",
+   "batt": 18,
+   "noloc": true,
+   "air": true,
+   "wifi": true
+  },
+  "e2_sn": {
+   "type": "scene",
+   "lines": [],
+   "app": {
+    "id": "sms",
+    "thread": "jp"
+   },
+   "post": [
+    {
+     "thread": "jp",
+     "k": "ep2.jp.sn"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.told.c0",
+     "to": "e2_mom",
+     "leave": true,
+     "linger": true
+    }
+   ],
+   "time": "2026-11-14T17:36",
+   "batt": 19,
+   "noloc": true,
+   "air": true,
+   "wifi": true
+  },
+  "e2_mom": {
+   "type": "explore",
+   "post": [
+    {
+     "thread": "mom",
+     "k": "ep2.mom.a",
+     "not": [
+      "warned"
+     ]
+    },
+    {
+     "thread": "mom",
+     "k": "ep2.mom.b",
+     "need": [
+      "warned"
+     ]
+    }
+   ],
+   "notify": {
+    "app": "sms",
+    "thread": "mom",
+    "text": "ep2.mom.notice",
+    "stay": true
+   },
+   "choices": [
+    {
+     "k": "ep2.mom.c1",
+     "to": "e2_m1",
+     "reply": "mom",
+     "f": "mom_full"
+    },
+    {
+     "k": "ep2.mom.c2",
+     "to": "e2_m2",
+     "reply": "mom",
+     "f": "mom_half"
+    },
+    {
+     "k": "ep2.mom.c3",
+     "to": "e2_m3",
+     "reply": "mom",
+     "f": "mom_none"
+    }
+   ],
+   "time": "2026-11-14T18:12",
+   "batt": 17,
+   "noloc": true,
+   "air": true,
+   "wifi": true
+  },
+  "e2_m1": {
+   "type": "scene",
+   "lines": [],
+   "app": {
+    "id": "sms",
+    "thread": "mom"
+   },
+   "post": [
+    {
+     "thread": "mom",
+     "k": "ep2.m1.msg"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.told.c0",
+     "to": "e2_ring",
+     "leave": true,
+     "linger": true
+    }
+   ],
+   "time": "2026-11-14T18:15",
+   "batt": 17,
+   "noloc": true,
+   "air": true,
+   "wifi": true
+  },
+  "e2_m2": {
+   "type": "scene",
+   "lines": [],
+   "app": {
+    "id": "sms",
+    "thread": "mom"
+   },
+   "post": [
+    {
+     "thread": "mom",
+     "k": "ep2.m2.msg"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.told.c0",
+     "to": "e2_ring",
+     "leave": true,
+     "linger": true
+    }
+   ],
+   "time": "2026-11-14T18:15",
+   "batt": 17,
+   "noloc": true,
+   "air": true,
+   "wifi": true
+  },
+  "e2_m3": {
+   "type": "scene",
+   "lines": [],
+   "app": {
+    "id": "sms",
+    "thread": "mom"
+   },
+   "post": [
+    {
+     "thread": "mom",
+     "k": "ep2.m3.msg"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.told.c0",
+     "to": "e2_ring",
+     "leave": true,
+     "linger": true
+    }
+   ],
+   "time": "2026-11-14T18:15",
+   "batt": 17,
+   "noloc": true,
+   "air": true,
+   "wifi": true
+  },
+  "e2_ring": {
+   "type": "scene",
+   "lines": [],
+   "ring": {
+    "name": "ring.police",
+    "a": 0,
+    "d": 1,
+    "m": null
+   },
+   "choices": [
+    {
+     "k": "ep1.bell.c0",
+     "to": "e2_call"
+    },
+    {
+     "k": "ep2.ring.c1",
+     "to": "e2_dec",
+     "hangup": {
+      "name": "ring.police",
+      "label": "hangup.declined"
+     }
+    }
+   ],
+   "time": "2026-11-14T19:40",
+   "batt": 16,
+   "noloc": true,
+   "air": true,
+   "wifi": true
+  },
+  "e2_dec": {
+   "type": "scene",
+   "lines": [],
+   "app": {
+    "id": "sms",
+    "thread": "jp"
+   },
+   "post": [
+    {
+     "thread": "jp",
+     "k": "ep2.dec.msg"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.told.c0",
+     "to": "e2_gap",
+     "leave": true,
+     "linger": true,
+     "f": "noanswer"
+    }
+   ],
+   "time": "2026-11-14T19:41",
+   "batt": 16,
+   "noloc": true,
+   "air": true,
+   "wifi": true
+  },
+  "e2_call": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep2.call.0",
+     "kind": "say",
+     "who": "man",
+     "v": "ep2_call_0"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep2.lie1",
+     "to": "e2_bad",
+     "say": true,
+     "f": "lie1"
+    },
+    {
+     "k": "ep2.lie2",
+     "to": "e2_ok",
+     "say": true,
+     "f": "lie2",
+     "not": [
+      "mom_full"
+     ]
+    },
+    {
+     "k": "ep2.lie2",
+     "to": "e2_bad",
+     "say": true,
+     "f": "lie2",
+     "need": [
+      "mom_full"
+     ]
+    },
+    {
+     "k": "ep2.lie3",
+     "to": "e2_ok",
+     "say": true,
+     "f": "lie3",
+     "need": [
+      "sent"
+     ]
+    },
+    {
+     "k": "ep2.lie3",
+     "to": "e2_bad",
+     "say": true,
+     "f": "lie3",
+     "not": [
+      "sent"
+     ]
+    }
+   ],
+   "rec": {
+    "id": "c5",
+    "lines": [
+     {
+      "k": "ep2.call.r0",
+      "who": "peer"
+     }
+    ],
+    "contact": "pol",
+    "number": "010-0417-2093"
+   },
+   "call": true,
+   "peer": "ring.police",
+   "time": "2026-11-14T19:41",
+   "batt": 16,
+   "noloc": true,
+   "air": true,
+   "wifi": true
+  },
+  "e2_ok": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep2.ok.0",
+     "kind": "say",
+     "who": "man",
+     "v": "ep2_ok_0"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.fv.c0",
+     "to": "e2_gap",
+     "hangup": {
+      "name": "ring.police",
+      "dur": "0:21"
+     },
+     "auto": true
+    }
+   ],
+   "rec": {
+    "id": "c5",
+    "head": "rec.c5.head",
+    "lines": [
+     {
+      "k": "ep2.lie1",
+      "who": "me",
+      "need": [
+       "lie1"
+      ]
+     },
+     {
+      "k": "ep2.lie2",
+      "who": "me",
+      "need": [
+       "lie2"
+      ]
+     },
+     {
+      "k": "ep2.lie3",
+      "who": "me",
+      "need": [
+       "lie3"
+      ]
+     },
+     {
+      "k": "ep2.ok.r1",
+      "who": "peer"
+     }
+    ]
+   },
+   "remoteEnd": true,
+   "call": true,
+   "peer": "ring.police",
+   "time": "2026-11-14T19:42",
+   "batt": 16,
+   "noloc": true,
+   "air": true,
+   "wifi": true
+  },
+  "e2_bad": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep2.bad.0",
+     "kind": "say",
+     "who": "man",
+     "v": "ep2_bad_0"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.fv.c0",
+     "to": "e2_price",
+     "hangup": {
+      "name": "ring.police",
+      "dur": "0:24"
+     },
+     "auto": true
+    }
+   ],
+   "rec": {
+    "id": "c5",
+    "head": "rec.c5b.head",
+    "lines": [
+     {
+      "k": "ep2.lie1",
+      "who": "me",
+      "need": [
+       "lie1"
+      ]
+     },
+     {
+      "k": "ep2.lie2",
+      "who": "me",
+      "need": [
+       "lie2"
+      ]
+     },
+     {
+      "k": "ep2.lie3",
+      "who": "me",
+      "need": [
+       "lie3"
+      ]
+     },
+     {
+      "k": "ep2.bad.r1",
+      "who": "peer"
+     }
+    ]
+   },
+   "remoteEnd": true,
+   "call": true,
+   "peer": "ring.police",
+   "time": "2026-11-14T19:42",
+   "batt": 16,
+   "noloc": true,
+   "air": true,
+   "wifi": true
+  },
+  "e2_price": {
+   "type": "scene",
+   "lines": [],
+   "app": {
+    "id": "sms",
+    "thread": "jp"
+   },
+   "post": [
+    {
+     "thread": "jp",
+     "k": "ep2.price.msg"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.told.c0",
+     "to": "e2_gap",
+     "leave": true,
+     "linger": true
+    }
+   ],
+   "time": "2026-11-14T20:03",
+   "batt": 15,
+   "noloc": true,
+   "air": true,
+   "wifi": true
+  },
+  "e2_gap": {
+   "type": "explore",
+   "until": {
+    "item": "vm_gap"
+   },
+   "to": "e2_end",
+   "notify": {
+    "app": "vmail",
+    "text": "ep2.gap.notice",
+    "stay": true
+   },
+   "time": "2026-11-14T21:06",
+   "batt": 14,
+   "noloc": true,
+   "air": true,
+   "wifi": true
+  },
+  "e2_end": {
+   "type": "episodeEnd",
+   "title": "ep2.end.title",
+   "body": "ep2.end.body",
+   "time": "2026-11-14T21:09",
+   "batt": 14,
+   "tally": [
+    {
+     "k": "ep2.t.umbrella",
+     "seen": "e2_su"
+    },
+    {
+     "k": "ep2.t.pact",
+     "seen": "e2_m2"
+    },
+    {
+     "k": "ep2.t.lie",
+     "seen": "e2_ok"
+    },
+    {
+     "k": "ep1.t.gom",
+     "seen": "fvt"
+    },
+    {
+     "k": "ep1.t.repair",
+     "seen": "told2w"
+    }
+   ],
+   "noloc": true,
+   "air": true,
+   "wifi": true
+  }
+ }
+}

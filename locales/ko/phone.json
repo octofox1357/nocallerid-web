@@ -66,5 +66,9 @@
  "ph.d_sausage_3": "그거 내 거잖아",
  "ph.d_sausage_4": "그니까 사 오라고",
  "ph.photo_ask": "곰, 우리 사진 네가 지웠어?",
- "ph.photo_answer": "아니? 무슨 사진?"
+ "ph.photo_answer": "아니? 무슨 사진?",
+ "ph.vm_gap": "…하… 곰…",
+ "ph.conn.wifi": "와이파이에 연결됨",
+ "ph.conn.read": "+81 90-0000-2638 문자를 읽음",
+ "ph.conn.sent": "+81 90-0000-2638로 문자를 보냄"
 }
