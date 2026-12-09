@@ -98,7 +98,7 @@
  "share.memo": "메모",
  "homeeye.clips": "저장된 영상 3개 · 현관 / 거실 / 문 앞 복도 · 10/3 밤",
  "homeeye.offline": "오프라인 모드",
- "homeeye.online": "서버에 연결하는 중",
+ "homeeye.online": "인터넷에 연결되어 있습니다. 저장된 영상은 오프라인에서 열립니다.",
  "homeeye.enter": "네 자리 비밀번호를 입력하세요.",
  "homeeye.hintbtn": "비밀번호 힌트",
  "homeeye.hint": "곰이 처음 울었던 날.",

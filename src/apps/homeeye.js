@@ -56,12 +56,13 @@ export function homeEyeApp(ctx) {
     render() {
       $('homeeye').querySelector('.bar b').textContent = t('app.homeeye');
       const w = $('homeeye').querySelector('.body'), n = state.node;
-      w.replaceChildren(el('p', 'note', t(n?.air ? 'homeeye.offline' : 'homeeye.online')));
       // 한 번 풀면 장면이 지나가도 계속 열려 있다
       const clips = n?.clips || Object.keys(game.s.seen).map(id => game.node(id)?.clips).find(Boolean);
+      const choices = n ? game.visibleChoices(n).filter(c => c.code) : [];
+      // 통신을 다 끊기 전에는 키패드가 없다
+      w.replaceChildren(el('p', 'note', t(clips || choices.length ? 'homeeye.offline' : 'homeeye.online')));
       if (clips) { w.append(...clips.map(clipCard)); return; }
       w.append(el('p', 'note', t('homeeye.clips')));
-      const choices = n ? game.visibleChoices(n).filter(c => c.code) : [];
       if (!choices.length) return;
       let typed = '';
       const dots = el('div', 'pin'), msg = el('p', 'pinmsg');

@@ -23,7 +23,7 @@ body:has(#game.on) #sb{color:#fff}
 .app-i{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;position:relative;padding:0;color:#202124}
 .app-i .ic{width:58px;height:58px;border-radius:20px;color:#fff}
 .app-i:active .ic{filter:brightness(.9)}
-.app-i.hot .ic{animation:shake 1s infinite}
+.app-i.hot .ic{animation:shake 1s infinite;box-shadow:0 0 0 3px #fff,0 0 18px 7px rgba(255,255,255,.85)}   /* 흔들림이 꺼져도(동작 줄이기) 테두리는 남는다 */
 .badge{position:absolute;top:-2px;right:calc(50% - 34px);background:var(--red);color:#fff;border-radius:10px;min-width:18px;height:18px;font-size:11px;line-height:18px;text-align:center;padding:0 4px}
 #phone[data-phone=temp] .app-i .ic{background:linear-gradient(135deg,#f06292,#ba68c8)!important}
 #phone[data-phone=temp] #widget,#phone[data-phone=doyun] #widget{text-shadow:0 1px 6px rgba(255,255,255,.8)}
