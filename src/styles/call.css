@@ -68,6 +68,8 @@
 #game.pov .l .who{color:#9aa0a6;text-align:center}
 #game.pov .fail{background:#3b1b1a;border-radius:16px;font-style:normal;font-family:inherit;font-size:1em;padding:16px;text-align:left}
 #game.pov .fail b{color:#f28b82}
+#game.pov .fail .wipe{display:block;height:4px;border-radius:2px;margin-top:14px;background:linear-gradient(#f28b82,#f28b82) left/0 100% no-repeat #5a2a28;animation:wipe 4s linear forwards}
+@keyframes wipe{to{background-size:100% 100%}}
 #game.pov #choices{padding:10px 40px 22px;max-height:46%}
 #game.pov .ch{background:transparent;border:1px solid #5f6368;color:#cfd2d6}
 

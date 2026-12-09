@@ -31,7 +31,7 @@ for (const [name, p] of Object.entries(phones)) {
   });
   (p.web || []).forEach(x => { addItem(x.id, 'web'); pneed(x.k); });
   (p.memo || []).forEach(x => { addItem(x.id, 'memo'); pneed(x.k); pneed(x.body); });
-  (p.calls || []).forEach(x => { addItem(x.id, 'calls'); pneed(x.head); pneed('contact.' + x.contact); });
+  (p.calls || []).forEach(x => { addItem(x.id, 'calls'); pneed(x.head); pneed(x.contact ? 'contact.' + x.contact : x.name); });
   (p.threads || []).forEach(th => {
     addItem(th.id, 'sms'); threadIds.add(th.id); pneed(th.name);
     th.msgs.forEach(m => { addItem(m.id, 'sms'); pneed(m.k); });
@@ -60,7 +60,7 @@ for (const f of eps) {
     if (n.type === 'scene' && !(n.choices || []).length) err(`${d.id}.${id} 선택지 없는 scene`);
     (n.lines || []).forEach(l => need(l.k));
     (n.choices || []).forEach(c => { need(c.k); if (BANNED.test(dict[c.k] || '')) err(`${d.id}.${id} 선택지에 정답·실패 암시 문구: ${dict[c.k]}`); });
-    if (n.type === 'fail') { need(n.how); need(n.why); if (!N[n.back]) err(`${d.id}.${id} 복귀 장면 없음`); }
+    if (n.type === 'fail') { if (!N[n.back]) err(`${d.id}.${id} 복귀 장면 없음`); }
     if (n.type === 'episodeEnd') { need(n.title); need(n.body); }
     const at = `${d.id}.${id}`;
     (n.clips || []).forEach(c => {

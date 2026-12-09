@@ -149,5 +149,20 @@
   "v": "caller",
   "tags": "[casual]",
   "fx": "none"
+ },
+ "ep1_p2_2c": {
+  "v": "man",
+  "tags": "[friendly] [casual]",
+  "fx": "line_noise"
+ },
+ "ep1_p2_4c": {
+  "v": "man",
+  "tags": "[friendly] [calm]",
+  "fx": "line_noise"
+ },
+ "ep1_fv_0c": {
+  "v": "harin",
+  "tags": "[calm] [quiet]",
+  "fx": "clone"
  }
 }

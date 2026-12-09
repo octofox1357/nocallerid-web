@@ -20,6 +20,7 @@ const P = {
   bolt: '<path class="f" d="M13 2L5 14h5.500L10 22l9-13h-6z"/>',
   missed: '<path d="M5 8l7 7 7-7M5 8v5M5 8h5"/>',
   incoming: '<path d="M17 7L7 17M7 17v-7M7 17h7"/>',
+  outgoing: '<path d="M7 17L17 7M17 7v7M17 7h-7"/>',
   search: '<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>',
   camera: '<path d="M4 8h3l1.5-2.500h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.500"/>',
   play: '<path class="f" d="M8 5l11 7-11 7z"/>',

@@ -99,9 +99,8 @@ export function createCallScreen(ctx) {
 
   function fail(n) {
     const d = el('div', 'fail l');
-    d.append(el('b', '', t('fail.label')), el('br'),
-      document.createTextNode(`${t('fail.how')}: ${t(n.how)}`), el('br'),
-      document.createTextNode(`${t('fail.why')}: ${t(n.why)}`));
+    // 실패는 설명하지 않는다: 폰이 지워지는 것으로 끝난다
+    d.append(el('b', '', t('fail.label')), el('br'), document.createTextNode(t('fail.wiped')), el('i', 'wipe'));
     log.append(d);
     buttons([{ label: t('fail.back'), pick: () => ctx.go(game.goBack()) }]);
   }

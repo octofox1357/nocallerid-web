@@ -8,16 +8,16 @@
 - chat1: **대화창을 닫는다**
 - s: **충전기에 꽂는다**
 - inv: vm_mom 열기
-- inv: vm_gom 열기
+- inv: vm_order 열기
 - inv: repair 열기
 - momask: **어머니, 저 도윤이에요. 하린이 폰이 집에 있었어요.**
 - ask1: ph_gift 보내기 → 아님
-- ask1: web_report 보내기 → 통과
+- ask1: msg_cake_1 보내기 → 통과
 - told1: **대화창을 닫는다**
 - call1: **받는다**
 - p1: **전자레인지에서 찾았다고 말한다**
 - p2: **통화가 끝난다**
-- after: rec_c1 보내기 → 통과
+- after: msg_repair_1 보내기 → 통과
 - told2w: **대화창을 닫는다**
 - bell: **받는다**
 - fv: **통화가 끝난다**

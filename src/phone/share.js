@@ -6,7 +6,7 @@ import { longpress } from './gestures.js';
 import { buzz } from '../audio/sfx.js';
 import { dayTime } from './clock.js';
 
-export const callName = c => (c.contact ? t('contact.' + c.contact) : t('calls.peer'));
+export const callName = c => (c.contact ? t('contact.' + c.contact) : t(c.name || 'calls.peer'));
 export const photoImg = it => {
   const i = el('img');
   i.src = `assets/img/photos/${it.img}.jpg`;

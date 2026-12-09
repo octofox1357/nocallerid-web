@@ -217,20 +217,37 @@
     "thread": "mom",
     "to": "told1",
     "accept": [
-     "vm_gom",
-     "web_report",
-     "web_door"
+     "msg_cake_1",
+     "memo_gift"
     ],
     "yes": "ep1.mom.yes",
     "no": [
      {
       "ids": [
-       "msg_air_1",
-       "memo_pack",
-       "web_job",
-       "web_part"
+       "msg_air_1"
       ],
-      "k": "ep1.mom.no.gone"
+      "k": "ep1.mom.no.air"
+     },
+     {
+      "ids": [
+       "web_job"
+      ],
+      "k": "ep1.mom.no.job"
+     },
+     {
+      "ids": [
+       "web_door",
+       "web_report"
+      ],
+      "k": "ep1.mom.no.fear"
+     },
+     {
+      "ids": [
+       "web_block",
+       "web_micro",
+       "web_track"
+      ],
+      "k": "ep1.mom.no.block"
      },
      {
       "ids": [
@@ -249,20 +266,6 @@
        "vm_me"
       ],
       "k": "ep1.mom.no.me"
-     },
-     {
-      "ids": [
-       "vm_13"
-      ],
-      "k": "ep1.mom.no.breath"
-     },
-     {
-      "ids": [
-       "web_block",
-       "web_micro",
-       "web_track"
-      ],
-      "k": "ep1.mom.no.block"
      },
      {
       "app": "photos",
@@ -439,7 +442,7 @@
      "k": "ep1.p2.2",
      "kind": "say",
      "who": "man",
-     "v": "ep1_p2_2b"
+     "v": "ep1_p2_2c"
     },
     {
      "k": "ep1.p2.3",
@@ -450,7 +453,7 @@
      "k": "ep1.p2.4",
      "kind": "say",
      "who": "man",
-     "v": "ep1_p2_4b"
+     "v": "ep1_p2_4c"
     }
    ],
    "choices": [
@@ -513,11 +516,21 @@
     "thread": "mom",
     "to": "told2w",
     "accept": [
-     "rec_c1"
+     "msg_repair_1",
+     "msg_repair_2",
+     "msg_repair_3"
     ],
     "f": "warned",
     "yes": "ep1.mom.warned",
-    "other": "ep1.mom.huh"
+    "other": "ep1.mom.huh",
+    "no": [
+     {
+      "ids": [
+       "rec_c1"
+      ],
+      "k": "ep1.mom.no.rec"
+     }
+    ]
    },
    "choices": [
     {
@@ -605,7 +618,7 @@
      "k": "ep1.fv.0",
      "kind": "say",
      "who": "woman",
-     "v": "ep1_fv_0b"
+     "v": "ep1_fv_0c"
     }
    ],
    "choices": [
@@ -747,8 +760,6 @@
   },
   "f1_f": {
    "type": "fail",
-   "how": "ep1.f1_f.how",
-   "why": "ep1.f1_f.why",
    "back": "door",
    "time": "2026-11-14T16:45",
    "batt": 21,
@@ -794,8 +805,6 @@
   },
   "f2_f": {
    "type": "fail",
-   "how": "ep1.f2_f.how",
-   "why": "ep1.f2_f.why",
    "back": "door",
    "time": "2026-11-14T16:45",
    "batt": 21,
@@ -834,10 +843,6 @@
      "k": "ep1.safe.6",
      "kind": "sound",
      "sfx": "doorOpen"
-    },
-    {
-     "k": "ep1.safe.7",
-     "kind": "narr"
     }
    ],
    "choices": [
@@ -943,8 +948,6 @@
   },
   "f3_f": {
    "type": "fail",
-   "how": "ep1.f3_f.how",
-   "why": "ep1.f3_f.why",
    "back": "ring",
    "time": "2026-11-14T16:48",
    "batt": 24
@@ -994,8 +997,6 @@
   },
   "f4_f": {
    "type": "fail",
-   "how": "ep1.f4_f.how",
-   "why": "ep1.f4_f.why",
    "back": "ring",
    "time": "2026-11-14T16:48",
    "batt": 24
@@ -1012,12 +1013,6 @@
      "k": "ep1.mute.2",
      "kind": "sound",
      "sfx": "wheels"
-    },
-    {
-     "k": "ep1.mute.3",
-     "kind": "say",
-     "who": "man",
-     "v": "ep1_mute_3b"
     },
     {
      "k": "ep1.mute.4",
@@ -1092,7 +1087,16 @@
     "app": "settings",
     "text": "ep1.boot.share",
     "stay": true
-   }
+   },
+   "post": [
+    {
+     "thread": "mom",
+     "k": "ep1.mom.checked",
+     "need": [
+      "warned"
+     ]
+    }
+   ]
   },
   "fset": {
    "type": "scene",
@@ -1132,8 +1136,6 @@
   },
   "fset_f": {
    "type": "fail",
-   "how": "ep1.fset_f.how",
-   "why": "ep1.fset_f.why",
    "back": "boot",
    "time": "2026-11-14T17:30",
    "batt": 19

@@ -22,7 +22,7 @@ export class Game {
     const n = this.node(id);
     if (!n) throw new Error('no node ' + id);
     this.revisit = !!this.s.seen[id];
-    if (!this.s.seen[id]) (n.post || []).forEach(p => this.say(p.thread, { k: p.k, from: id }, n.time));
+    if (!this.s.seen[id]) (n.post || []).filter(p => !p.need || p.need.every(k => this.s.flags[k])).forEach(p => this.say(p.thread, { k: p.k, from: id }, n.time));
     this.s.node = id;
     this.s.seen[id] = true;
     return n;

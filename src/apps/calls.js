@@ -32,7 +32,7 @@ export function callsApp(ctx) {
     const d = el('button', 'rc row' + (c.missed ? ' miss' : ''));
     const text = el('span', 'grow');
     const sub = el('small');
-    sub.append(icon(c.missed ? 'missed' : 'incoming', 'dir'), document.createTextNode(c.number || (c.head ? t(c.head) : '')));
+    sub.append(icon(c.missed ? 'missed' : c.out ? 'outgoing' : 'incoming', 'dir'), document.createTextNode(c.number || (c.head ? t(c.head) : '')));
     text.append(el('h4', '', callName(c)), sub);
     d.append(avatar(callName(c)), text, el('time', '', hm(c.at)));
     d.onclick = () => { state.openCall = c.id; render(); ctx.opened(c.id); };

@@ -6,9 +6,7 @@
  "contacts.empty": "연락처가 없습니다.",
  "contacts.nocalls": "통화 기록 없음",
  "contacts.placeholder": "의심·정리를 적어 두세요",
- "fail.label": "실패",
- "fail.how": "어떻게",
- "fail.why": "왜",
+ "fail.label": "휴대전화를 초기화합니다",
  "fail.back": "되돌아가기",
  "end.restart": "처음부터 다시",
  "voice.replay": "다시 듣기",
@@ -106,5 +104,6 @@
  "lock.sms": "읽지 않은 문자 {n}개",
  "vmail.read": "글로 보기",
  "coach.hold": "길게 눌러 {name}에게 보내기",
- "coach.what": "사진 · 녹음 · 검색 기록 · 문자"
+ "coach.what": "사진 · 녹음 · 검색 기록 · 문자",
+ "fail.wiped": "사진, 메시지, 통화 기록을 지우는 중"
 }
