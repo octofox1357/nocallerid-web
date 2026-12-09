@@ -7,8 +7,8 @@
 - chat0: **문자를 연다**
 - chat1: **대화창을 닫는다**
 - s: **충전기에 꽂는다**
-- inv: vm_1 열기
-- inv: vm_2 열기
+- inv: vm_mom 열기
+- inv: vm_gom 열기
 - inv: repair 열기
 - momask: **어머니, 저 도윤이에요. 하린이 폰이 집에 있었어요.**
 - ask1: ph_gift 보내기 → 아님

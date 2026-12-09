@@ -78,7 +78,7 @@
      "k": "ep1.rec.3",
      "kind": "say",
      "who": "harin",
-     "v": "ep1_rec_3"
+     "v": "ep1_rec_3b"
     }
    ],
    "choices": [
@@ -217,16 +217,21 @@
     "thread": "mom",
     "to": "told1",
     "accept": [
-     "vm_1",
-     "vm_2",
+     "vm_gom",
      "web_report",
-     "web_door",
-     "web_police",
-     "msg_repair_seen",
-     "msg_repair_off"
+     "web_door"
     ],
     "yes": "ep1.mom.yes",
     "no": [
+     {
+      "ids": [
+       "msg_air_1",
+       "memo_pack",
+       "web_job",
+       "web_part"
+      ],
+      "k": "ep1.mom.no.gone"
+     },
      {
       "ids": [
        "vm_mom"

@@ -94,5 +94,15 @@
   "tags": "[hesitant] [quiet]",
   "fx": "line_noise",
   "long_tags": ""
+ },
+ "ep1_rec_3b": {
+  "v": "harin",
+  "tags": "[calm] [casual]",
+  "fx": "clone"
+ },
+ "ep1_vgom_0": {
+  "v": "woman",
+  "tags": "[whispers]",
+  "fx": "muffled"
  }
 }
