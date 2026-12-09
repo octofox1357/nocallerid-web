@@ -22,7 +22,10 @@ export class Game {
     const n = this.node(id);
     if (!n) throw new Error('no node ' + id);
     this.revisit = !!this.s.seen[id];
-    if (!this.s.seen[id]) (n.post || []).filter(p => this.shows(p)).forEach(p => this.say(p.thread, { k: p.k, from: id }, n.time));
+    if (!this.s.seen[id]) {
+      (n.post || []).filter(p => this.shows(p)).forEach(p => this.say(p.thread, { k: p.k, from: id }, n.time));
+      if (n.until?.item) delete this.s.opened[n.until.item];   // 앞 화에서 열어 본 항목이라도, 이 장면에서는 새로 열어야 넘어간다
+    }
     this.s.node = id;
     this.s.seen[id] = true;
     return n;
@@ -94,6 +97,7 @@ export class Game {
   }
   // 폰에서 헤매고 있을 때 눈짓할 앱. 없으면 null.
   stuckTarget(n) {
+    if (n.until?.item) return this.item(n.until.item)?.app || 'sms';
     if (n.until) {
       const heard = Object.values(this.s.opened).filter(a => a === 'vmail').length;
       return heard < n.until.vmail ? 'vmail' : 'sms';
@@ -157,7 +161,7 @@ export class Game {
   // 항목을 열어 봤다. 조사 장면의 조건이 차면 다음 장면으로 넘어가 그 장면을 돌려준다.
   open(id) {
     const it = this.item(id);
-    if (it && this.phone === 'temp') this.s.opened[id] = it.app;
+    if (it && (this.phone === 'temp' || this.s.node && this.node().until?.item === id)) this.s.opened[id] = it.app;   // 도윤의 폰에서는 장면이 기다리는 항목만 센다
     const n = this.s.node && this.node();
     return n?.until && this.enough(n.until) ? this.enter(n.to) : null;
   }

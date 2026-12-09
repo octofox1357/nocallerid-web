@@ -824,7 +824,9 @@
    "batt": 9,
    "noloc": true,
    "air": true,
-   "wifi": true
+   "wifi": true,
+   "next": "ep4",
+   "nextLabel": "end.next4"
   }
  }
 }

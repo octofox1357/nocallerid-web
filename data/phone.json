@@ -30,7 +30,8 @@
     "from": "contact.gom",
     "at": "2026-10-21T23:40",
     "k": "ph.vm_me",
-    "who": "me"
+    "who": "me",
+    "v": "ep1_vme_0"
    },
    {
     "id": "vm_mom",
@@ -468,7 +469,8 @@
    "calls",
    "sms",
    "contacts",
-   "settings"
+   "settings",
+   "photos"
   ],
   "contacts": [
    "harin"
@@ -543,6 +545,21 @@
       "after": "chat0"
      }
     ]
+   },
+   {
+    "id": "d_hmom",
+    "name": "contact.hmom",
+    "msgs": []
+   },
+   {
+    "id": "d_cop",
+    "name": "contact.cop",
+    "msgs": []
+   },
+   {
+    "id": "d_unk",
+    "name": "ring.stranger",
+    "msgs": []
    }
   ],
   "calls": [
@@ -564,6 +581,35 @@
     "at": "2026-10-04T22:10",
     "head": "ph.d_call_3",
     "after": "chat0"
+   },
+   {
+    "id": "d_call_112",
+    "name": "ph.call.p112",
+    "number": "112",
+    "at": "2026-11-14T23:35",
+    "head": "ph.call_112d",
+    "out": true,
+    "after": "e4_call"
+   }
+  ],
+  "photos": [
+   {
+    "id": "dp_bridge",
+    "img": "bridge",
+    "at": "2025-10-12T15:30",
+    "k": "ph.place.bridge"
+   },
+   {
+    "id": "dp_hotteok",
+    "img": "hotteok",
+    "at": "2026-01-10T19:05",
+    "k": "ph.place.hotteok"
+   },
+   {
+    "id": "dp_river",
+    "img": "river",
+    "at": "2026-05-30T18:50",
+    "k": "ph.place.river"
    }
   ]
  }

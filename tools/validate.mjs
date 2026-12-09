@@ -23,7 +23,7 @@ for (const [name, p] of Object.entries(phones)) {
   (p.vmail || []).forEach(m => {
     addItem(m.id, 'vmail'); pneed(m.k); pneed(m.from);
     if (!dict['who.' + m.who]) err(`phone ${m.id} 화자 이름 없음: ${m.who}`);
-    if (m.who === 'me' && m.v) err(`phone ${m.id} '나'(도윤)의 대사에는 음성을 넣지 않는다`);
+    if (m.who === 'me' && m.v && m.id !== 'vm_me') err(`phone ${m.id} '나'(도윤) 음성은 vm_me 사서함에만 허용`);
   });
   (p.photos || []).forEach(x => {
     addItem(x.id, 'photos'); pneed(x.k); if (x.note) pneed(x.note);
@@ -82,7 +82,7 @@ for (const f of eps) {
       if (!n.until && !n.ask && !(n.choices || []).some(c => c.reply || c.code || c.open)) err(`${at} 조사 장면에서 나갈 방법이 없다`);
       if (n.until) {
         const have = Object.values(items).filter(a => a === 'vmail').length;
-        if (n.until.item ? !(items[n.until.item] === 'vmail' || (items[n.until.item] === 'sms' && threadIds.has(n.until.item))) : n.until.vmail > have) err(`${at} until 을 채울 수 없다`);
+        if (n.until.item ? !items[n.until.item] : n.until.vmail > have) err(`${at} until 을 채울 수 없다`);
         if (!N[n.to] || (n.until.read && !threadIds.has(n.until.read))) err(`${at} until 을 채울 수 없다`);
       }
     }

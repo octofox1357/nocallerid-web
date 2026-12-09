@@ -1,0 +1,478 @@
+{
+ "id": "ep4",
+ "start": "e4_last",
+ "nodes": {
+  "e4_last": {
+   "type": "explore",
+   "notify": {
+    "app": "sms",
+    "thread": "jp",
+    "text": "ep4.jp.msg",
+    "stay": true
+   },
+   "post": [
+    {
+     "thread": "jp",
+     "k": "ep4.jp.msg"
+    }
+   ],
+   "until": {
+    "item": "vm_order"
+   },
+   "to": "e4_off",
+   "time": "2026-11-14T23:15",
+   "batt": 9,
+   "noloc": true,
+   "air": true,
+   "wifi": true
+  },
+  "e4_off": {
+   "type": "scene",
+   "lines": [],
+   "choices": [
+    {
+     "k": "ep4.off.c0",
+     "to": "e4_find",
+     "tap": true
+    }
+   ],
+   "time": "2026-11-14T23:16",
+   "batt": 9,
+   "noloc": true,
+   "air": true,
+   "wifi": true
+  },
+  "e4_find": {
+   "type": "explore",
+   "post": [
+    {
+     "thread": "d_hmom",
+     "k": "ep4.mom.a",
+     "need": [
+      "mom_report"
+     ]
+    },
+    {
+     "thread": "d_hmom",
+     "k": "ep4.mom.b",
+     "not": [
+      "mom_report"
+     ]
+    },
+    {
+     "thread": "d_hmom",
+     "k": "ep4.mom.vm",
+     "need": [
+      "kept_vm"
+     ]
+    },
+    {
+     "thread": "d_hmom",
+     "k": "ep4.mom.cake",
+     "need": [
+      "kept_cake"
+     ]
+    },
+    {
+     "thread": "d_hmom",
+     "k": "ep4.mom.repair",
+     "need": [
+      "kept_repair"
+     ]
+    },
+    {
+     "thread": "d_hmom",
+     "k": "ep4.mom.memo",
+     "need": [
+      "kept_memo"
+     ]
+    },
+    {
+     "thread": "d_cop",
+     "k": "ep4.cop.got",
+     "need": [
+      "sent_cop"
+     ]
+    }
+   ],
+   "notify": {
+    "app": "sms",
+    "thread": "d_hmom",
+    "text": "ep4.mom.notice",
+    "stay": true
+   },
+   "until": {
+    "item": "dp_bridge"
+   },
+   "to": "e4_dial",
+   "time": "2026-11-14T23:20",
+   "batt": 41,
+   "phone": "doyun"
+  },
+  "e4_dial": {
+   "type": "scene",
+   "lines": [],
+   "choices": [
+    {
+     "k": "ep4.dial.c0",
+     "to": "e4_call",
+     "open": "calls"
+    }
+   ],
+   "time": "2026-11-14T23:34",
+   "batt": 40,
+   "phone": "doyun"
+  },
+  "e4_call": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep4.112.0",
+     "kind": "say",
+     "who": "cop",
+     "v": "ep4_112_0"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep4.call.cw1",
+     "to": "e4_w",
+     "say": true,
+     "need": [
+      "mom_report"
+     ]
+    },
+    {
+     "k": "ep4.call.cw2",
+     "to": "e4_w",
+     "say": true,
+     "not": [
+      "mom_report"
+     ]
+    }
+   ],
+   "call": true,
+   "peer": "ring.112",
+   "time": "2026-11-14T23:35",
+   "batt": 40,
+   "phone": "doyun"
+  },
+  "e4_w": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep4.112.wa",
+     "kind": "say",
+     "who": "cop",
+     "v": "ep4_112_wa",
+     "need": [
+      "mom_report"
+     ]
+    },
+    {
+     "k": "ep4.112.wb",
+     "kind": "say",
+     "who": "cop",
+     "v": "ep4_112_wb",
+     "not": [
+      "mom_report"
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep4.call.ca",
+     "to": "e4_p1",
+     "say": true,
+     "f": "g_a",
+     "once": "g_a"
+    },
+    {
+     "k": "ep4.call.cb",
+     "to": "e4_p1",
+     "say": true,
+     "f": "g_b",
+     "once": "g_b"
+    },
+    {
+     "k": "ep4.call.cc",
+     "to": "e4_p1",
+     "say": true,
+     "f": "g_c",
+     "once": "g_c"
+    },
+    {
+     "k": "ep4.call.cn",
+     "to": "e4_en",
+     "say": true
+    }
+   ],
+   "call": true,
+   "peer": "ring.112",
+   "time": "2026-11-14T23:36",
+   "batt": 40,
+   "phone": "doyun"
+  },
+  "e4_p1": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep4.112.p1",
+     "kind": "say",
+     "who": "cop",
+     "v": "ep4_112_p1"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep4.call.ca",
+     "to": "e4_p2",
+     "say": true,
+     "f": "g_a",
+     "once": "g_a"
+    },
+    {
+     "k": "ep4.call.cb",
+     "to": "e4_p2",
+     "say": true,
+     "f": "g_b",
+     "once": "g_b"
+    },
+    {
+     "k": "ep4.call.cc",
+     "to": "e4_p2",
+     "say": true,
+     "f": "g_c",
+     "once": "g_c"
+    },
+    {
+     "k": "ep4.call.cn",
+     "to": "e4_en",
+     "say": true
+    }
+   ],
+   "call": true,
+   "peer": "ring.112",
+   "time": "2026-11-14T23:38",
+   "batt": 40,
+   "phone": "doyun"
+  },
+  "e4_p2": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep4.112.p2a",
+     "kind": "say",
+     "who": "cop",
+     "v": "ep4_112_p2a",
+     "need": [
+      "g_a"
+     ]
+    },
+    {
+     "k": "ep4.112.p2b",
+     "kind": "say",
+     "who": "cop",
+     "v": "ep4_112_p2b",
+     "not": [
+      "g_a"
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep4.call.ca",
+     "to": "e4_p3",
+     "say": true,
+     "f": "g_a",
+     "once": "g_a"
+    },
+    {
+     "k": "ep4.call.cb",
+     "to": "e4_p3",
+     "say": true,
+     "f": "g_b",
+     "once": "g_b"
+    },
+    {
+     "k": "ep4.call.cc",
+     "to": "e4_p3",
+     "say": true,
+     "f": "g_c",
+     "once": "g_c"
+    },
+    {
+     "k": "ep4.call.cn",
+     "to": "e4_ea",
+     "say": true
+    }
+   ],
+   "call": true,
+   "peer": "ring.112",
+   "time": "2026-11-14T23:40",
+   "batt": 40,
+   "phone": "doyun"
+  },
+  "e4_p3": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep4.112.p3",
+     "kind": "say",
+     "who": "cop",
+     "v": "ep4_112_p3"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep4.call.cn",
+     "to": "e4_ea",
+     "say": true
+    }
+   ],
+   "call": true,
+   "peer": "ring.112",
+   "time": "2026-11-14T23:42",
+   "batt": 39,
+   "phone": "doyun"
+  },
+  "e4_en": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep4.112.en",
+     "kind": "say",
+     "who": "cop",
+     "v": "ep4_112_en"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep4.call.cx",
+     "to": "e4_wait",
+     "say": true,
+     "hangup": {
+      "name": "ring.112",
+      "dur": "1:04"
+     },
+     "auto": true
+    }
+   ],
+   "post": [
+    {
+     "thread": "d_cop",
+     "k": "ep4.cop.n"
+    }
+   ],
+   "remoteEnd": true,
+   "call": true,
+   "peer": "ring.112",
+   "time": "2026-11-14T23:43",
+   "batt": 39,
+   "phone": "doyun"
+  },
+  "e4_ea": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep4.112.ea",
+     "kind": "say",
+     "who": "cop",
+     "v": "ep4_112_ea"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep4.call.cx",
+     "to": "e4_wait",
+     "say": true,
+     "hangup": {
+      "name": "ring.112",
+      "dur": "1:04"
+     },
+     "auto": true
+    }
+   ],
+   "post": [
+    {
+     "thread": "d_cop",
+     "k": "ep4.cop.a"
+    }
+   ],
+   "remoteEnd": true,
+   "call": true,
+   "peer": "ring.112",
+   "time": "2026-11-14T23:43",
+   "batt": 39,
+   "phone": "doyun"
+  },
+  "e4_wait": {
+   "type": "explore",
+   "notify": {
+    "app": "sms",
+    "thread": "d_cop",
+    "text": "ep4.wait.notice",
+    "stay": true
+   },
+   "until": {
+    "item": "d_cop"
+   },
+   "to": "e4_signal",
+   "time": "2026-11-15T00:10",
+   "batt": 37,
+   "phone": "doyun"
+  },
+  "e4_signal": {
+   "type": "explore",
+   "post": [
+    {
+     "thread": "d_unk",
+     "k": "ep4.sig"
+    }
+   ],
+   "notify": {
+    "app": "sms",
+    "thread": "d_unk",
+    "text": "ep4.sig.notice",
+    "stay": true
+   },
+   "until": {
+    "item": "d_unk"
+   },
+   "to": "e4_end",
+   "time": "2026-11-15T01:30",
+   "batt": 31,
+   "phone": "doyun"
+  },
+  "e4_end": {
+   "type": "episodeEnd",
+   "title": "ep4.end.title",
+   "body": "ep4.end.body",
+   "tally": [
+    {
+     "k": "ep4.t.bridge",
+     "seen": "e4_dial"
+    },
+    {
+     "k": "ep4.t.train",
+     "flag": "g_b"
+    },
+    {
+     "k": "ep4.t.deliv",
+     "flag": "g_c"
+    },
+    {
+     "k": "ep4.t.all",
+     "seen": "e4_p3"
+    },
+    {
+     "k": "ep4.t.kept",
+     "flag": "sent_cop"
+    }
+   ],
+   "time": "2026-11-15T01:32",
+   "batt": 31,
+   "phone": "doyun"
+  }
+ }
+}

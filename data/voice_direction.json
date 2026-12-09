@@ -71,6 +71,11 @@
   "tags": "[quiet] [cold]",
   "fx": "door"
  },
+ "ep1_vme_0": {
+  "v": "doyun",
+  "tags": "[tired] [sighs]",
+  "fx": "none"
+ },
  "ep1_vmom_0b": {
   "v": "mom",
   "tags": "[worried] [sighs]",
@@ -149,6 +154,51 @@
  "ep3_real_e": {
   "v": "cop",
   "tags": "[calm] [kind]",
+  "fx": "none"
+ },
+ "ep4_112_0": {
+  "v": "cop",
+  "tags": "[calm] [steady]",
+  "fx": "none"
+ },
+ "ep4_112_wa": {
+  "v": "cop",
+  "tags": "[calm] [steady]",
+  "fx": "none"
+ },
+ "ep4_112_wb": {
+  "v": "cop",
+  "tags": "[calm] [kind]",
+  "fx": "none"
+ },
+ "ep4_112_p1": {
+  "v": "cop",
+  "tags": "[calm] [serious]",
+  "fx": "none"
+ },
+ "ep4_112_p2a": {
+  "v": "cop",
+  "tags": "[calm] [steady]",
+  "fx": "none"
+ },
+ "ep4_112_p2b": {
+  "v": "cop",
+  "tags": "[calm] [steady]",
+  "fx": "none"
+ },
+ "ep4_112_p3": {
+  "v": "cop",
+  "tags": "[calm] [kind]",
+  "fx": "none"
+ },
+ "ep4_112_en": {
+  "v": "cop",
+  "tags": "[calm] [sorry]",
+  "fx": "none"
+ },
+ "ep4_112_ea": {
+  "v": "cop",
+  "tags": "[calm] [steady]",
   "fx": "none"
  }
 }

@@ -26,6 +26,11 @@
    "name": "Chris (stock)",
    "note": "배달 주문 사서함의 남자. 재석과 다른 목소리여야 한다."
   },
+  "doyun": {
+   "id": "uM9PdE8DVY4nwapCmlUg",
+   "name": "도윤_NCID",
+   "note": "Voice Design v4. 음성사서함 vm_me 한 건에만 쓴다(통화·장면 대사에는 쓰지 않는다)."
+  },
   "cop": {
    "id": "EXAVITQu4vr4xnSDxMaL",
    "name": "Sarah (stock)",
