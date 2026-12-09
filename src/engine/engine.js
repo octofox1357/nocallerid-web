@@ -41,7 +41,7 @@ export class Game {
   shows(l) { return !(l.need && !l.need.every(k => this.s.flags[k])) && !(l.not && l.not.some(k => this.s.flags[k])); }
   linesOf(n = this.node()) { return (n?.lines || []).filter(l => this.shows(l)); }
   // 1화 끝의 눈썰미: 장면(seen)을 겪었거나 영상(watch)을 다 봤으면 잡아낸 것
-  tallyOf(n) { return (n.tally || []).map(c => ({ k: c.k, done: c.seen ? !!this.s.seen[c.seen] : c.watch.every(id => this.s.watched?.[id]) })); }
+  tallyOf(n) { return (n.tally || []).map(c => ({ k: c.k, done: c.seen ? !!this.s.seen[c.seen] : c.flag ? !!this.s.flags[c.flag] : c.watch.every(id => this.s.watched?.[id]) })); }
   visibleChoices(n = this.node()) {
     return (n.choices || []).map((c, i) => ({ ...c, i }))
       .filter(c => !(c.once && this.s.flags[c.once]) && this.shows(c));
@@ -109,7 +109,7 @@ export class Game {
     return !!n && !n.app && !n.call && !n.ring && (n.type === 'explore' || (!this.linesOf(n).length && this.openTargets(n).length > 0));
   }
   // 장면에 들어설 때 띄울 알림. need 의 플래그가 다 있을 때만.
-  noticeOf(n) { return n.notify?.need?.some(k => !this.s.flags[k]) ? null : n.notify; }
+  noticeOf(n) { return n.notify && !this.shows(n.notify) ? null : n.notify; }
   // 장면에서 보여 줄 폰. 폰을 쓰지 않는 이야기 장면은 직전 폰을 그대로 둔다.
   phoneOf(n) {
     const usesPhone = n.call || n.app || n.ring || n.type === 'explore' || (n.choices || []).some(c => c.open);
@@ -121,9 +121,11 @@ export class Game {
 
   // ───── 폰 내용 ─────
   // 항목은 after(그 장면을 본 뒤)·need(플래그)가 맞아야 보이고, gone(그 장면을 본 뒤)이면 사라진다
+  // gone: 그 장면을 본 뒤 사라진다. keep 의 플래그가 있으면 (폰 밖에 남겨 둔 것이라) 사라지지 않는다.
+  vanished(x) { return !!(x.gone && [].concat(x.gone).some(g => this.s.seen[g]) && !(x.keep && this.s.flags[x.keep])); }
   list(app) {
     const seen = this.s.seen;
-    return (this.phones[this.phone]?.[app] || []).filter(x => !(x.after && !seen[x.after]) && !(x.gone && seen[x.gone]) && this.shows(x));
+    return (this.phones[this.phone]?.[app] || []).filter(x => !(x.after && !seen[x.after]) && !this.vanished(x) && this.shows(x));
   }
   item(id) {
     if (id.startsWith('rec_')) {
@@ -140,7 +142,7 @@ export class Game {
   thread(id) {
     const def = this.list('threads').find(th => th.id === id);
     if (!def) return null;
-    const stored = def.msgs.filter(m => !m.after || this.s.seen[m.after]);
+    const stored = def.msgs.filter(m => (!m.after || this.s.seen[m.after]) && !this.vanished(m));
     const added = (this.s.log[id] || []).filter(m => !m.item || this.item(m.item));   // 데이터에서 지운 항목은 건너뛴다
     return { ...def, msgs: [...stored, ...added] };
   }
@@ -175,7 +177,7 @@ export class Game {
     const a = this.asking(), time = this.node().time;
     this.say(a.thread, { item: id, me: true }, time);
     // routes: 무엇을 보냈느냐에 따라 갈래가 갈린다 (ids 또는 any). 상대의 답은 가는 장면의 post 가 쌓는다.
-    const route = (a.routes || []).find(r => r.any || r.ids?.includes(id));
+    const route = (a.routes || []).find(r => this.shows(r) && (r.any || r.ids?.includes(id)));
     if (route) {
       if (route.f) this.s.flags[route.f] = true;
       return this.enter(route.to);

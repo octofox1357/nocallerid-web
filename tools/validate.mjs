@@ -79,10 +79,10 @@ for (const f of eps) {
     (n.post || []).forEach(x => need(x.k));
     if (n.type === 'explore') {
       if ((n.lines || []).length) err(`${at} 조사 장면에는 줄을 두지 않는다 (글은 폰 안에만)`);
-      if (!n.until && !n.ask && !(n.choices || []).some(c => c.reply || c.code)) err(`${at} 조사 장면에서 나갈 방법이 없다`);
+      if (!n.until && !n.ask && !(n.choices || []).some(c => c.reply || c.code || c.open)) err(`${at} 조사 장면에서 나갈 방법이 없다`);
       if (n.until) {
         const have = Object.values(items).filter(a => a === 'vmail').length;
-        if (n.until.item ? items[n.until.item] !== 'vmail' : n.until.vmail > have) err(`${at} until 을 채울 수 없다`);
+        if (n.until.item ? !(items[n.until.item] === 'vmail' || (items[n.until.item] === 'sms' && threadIds.has(n.until.item))) : n.until.vmail > have) err(`${at} until 을 채울 수 없다`);
         if (!N[n.to] || (n.until.read && !threadIds.has(n.until.read))) err(`${at} until 을 채울 수 없다`);
       }
     }
@@ -93,8 +93,9 @@ for (const f of eps) {
       [...(a.accept || []), ...(a.no || []).flatMap(r => r.ids || []), ...routes.flatMap(r => r.ids || [])].forEach(x => { if (!isItem(x)) err(`${at} 없는 항목: ${x}`); });
       if (routes.length) {
         // routes: 무엇을 보내느냐로 갈린다. 마지막은 any 여야 무엇을 보내도 막히지 않는다
-        routes.forEach(r => { if (!N[r.to]) err(`${at} routes 의 없는 장면: ${r.to}`); if (r.f) allFlags.add(r.f); });
-        if (!routes.at(-1).any) err(`${at} routes 의 마지막은 any 여야 한다`);
+        routes.forEach(r => { if (!N[r.to]) err(`${at} routes 의 없는 장면: ${r.to}`); if (r.f) allFlags.add(r.f); [...(r.need || []), ...(r.not || [])].forEach(f => flagUses.push([`${at} routes`, f])); });
+        // any 로 끝나거나, 못 받아들이는 것을 되묻는 other 가 있어야 무엇을 보내도 막히지 않는다
+        if (!routes.at(-1).any && !a.other) err(`${at} routes 는 any 로 끝나거나 ask.other 가 있어야 한다`);
       } else {
         if (!a.accept?.length || !N[a.to]) err(`${at} ask 에는 accept 와 to 가 필요하다`);
         if (!a.other) err(`${at} ask.other(그 밖의 답)가 필요하다`);
@@ -104,6 +105,7 @@ for (const f of eps) {
     if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(n.time || '') || !(n.batt >= 0 && n.batt <= 100)) err(`${d.id}.${id} time(YYYY-MM-DDTHH:MM)·batt(0~100) 필요`);
     (n.lines || []).map(l => l.sfx).filter(Boolean).forEach(s => { if (!fs.existsSync(path.join(root, 'assets/sfx', s + '.wav'))) err(`${d.id}.${id} 효과음 파일 없음: ${s}`); });
     if (n.peer) need(n.peer);
+    if (n.stopped) need(n.stopped);
     // 줄 종류마다 화면 모양이 하나다 (docs/STRUCTURE.md)
     (n.lines || []).forEach((l, i) => {
       const at = `${d.id}.${id} ${l.k}`;
@@ -124,7 +126,7 @@ for (const f of eps) {
     if (n.remoteEnd && !(cs.length === 1 && cs[0].hangup)) err(`${d.id}.${id} remoteEnd 는 hangup 이 있는 선택지 하나가 필요하다`);
     // 도윤(플레이어)의 목소리는 게임 어디에서도 나오지 않는다: 통화, 사서함, 녹취, 이야기 화면 모두
     if ((n.lines || []).some(l => l.who === 'me' && l.v)) err(`${d.id}.${id} '나'(도윤)의 대사에는 음성을 넣지 않는다`);
-    if (n.notify) { need(n.notify.text); if (!dict['app.' + n.notify.app]) err(`${d.id}.${id} 알림의 앱 이름 없음: ${n.notify.app}`); }
+    if (n.notify) { [...(n.notify.need || []), ...(n.notify.not || [])].forEach(f => flagUses.push([`${d.id}.${id} notify`, f])); need(n.notify.text); if (!dict['app.' + n.notify.app]) err(`${d.id}.${id} 알림의 앱 이름 없음: ${n.notify.app}`); }
     // 플레이 방식 규칙
     if (n.pov !== undefined || n.await !== undefined) err(`${d.id}.${id} pov/await 는 쓰지 않는다 (call, app, 선택지 open)`);
     if (n.call && (n.app || n.ring)) err(`${d.id}.${id} 통화 장면은 app/ring 과 함께 쓸 수 없다`);
@@ -153,7 +155,8 @@ for (const f of eps) {
     [...(n.lines || []), ...(n.rec?.lines || []), ...(n.post || []), ...(n.choices || [])].forEach(l => [...(l.need || []), ...(l.not || [])].forEach(f => { flagUses.push([`${d.id}.${id} ${l.k}`, f]); }));
     (n.tally || []).forEach(c => {
       need(c.k);
-      if (c.seen ? !allIds.has(c.seen) : !(c.watch || []).length) err(`${d.id}.${id} 결산 항목 ${c.k}: seen 장면 또는 watch 가 필요하다`);
+      if (c.flag) flagUses.push([`${d.id}.${id} ${c.k}`, c.flag]);
+      else if (c.seen ? !allIds.has(c.seen) : !(c.watch || []).length) err(`${d.id}.${id} 결산 항목 ${c.k}: seen 장면, flag 또는 watch 가 필요하다`);
       (c.watch || []).forEach(w => { if (!clipIds.has(w)) err(`${d.id}.${id} 결산의 없는 영상: ${w}`); });
     });
   }
@@ -184,9 +187,11 @@ Object.keys(readJSON('locales/ko/phone.json')).forEach(k => { if (!phoneKeys.has
 // 플래그는 어느 화에서든 세워져야 읽을 수 있고, 폰 항목의 after/gone 은 있는 장면을 가리켜야 한다
 flagUses.forEach(([at, f]) => { if (!allFlags.has(f)) err(`${at} 없는 플래그: ${f}`); });
 for (const [name, p] of Object.entries(phones)) {
-  Object.values(p).filter(Array.isArray).flat().filter(x => x && typeof x === 'object').forEach(x => {
-    [x.after, x.gone].filter(Boolean).forEach(id => { if (!allIds.has(id)) err(`phone.${name} ${x.id} 없는 장면: ${id}`); });
-    [...(x.need || []), ...(x.not || [])].forEach(f => { if (!allFlags.has(f)) err(`phone.${name} ${x.id} 없는 플래그: ${f}`); });
+  const all = Object.values(p).filter(Array.isArray).flat().filter(x => x && typeof x === 'object');
+  [...all, ...all.flatMap(x => x.msgs || [])].forEach(x => {     // 대화 속 문자도 after/gone/keep 을 가진다
+    [x.after, ...[].concat(x.gone || [])].filter(Boolean).forEach(id => { if (!allIds.has(id)) err(`phone.${name} ${x.id} 없는 장면: ${id}`); });
+    [...(x.need || []), ...(x.not || []), ...(x.keep ? [x.keep] : [])].forEach(f => { if (!allFlags.has(f)) err(`phone.${name} ${x.id} 없는 플래그: ${f}`); });
+    if (x.keep && !x.gone) err(`phone.${name} ${x.id} keep 은 gone 과 함께`);
   });
 }
 // 코드에 타이머·카운트다운 금지. setInterval 은 시계 표시와 벨 진동 반복에만 허용한다.

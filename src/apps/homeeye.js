@@ -66,7 +66,7 @@ export function homeEyeApp(ctx) {
       const status = online ? 'homeeye.connected' : clips || choices.length ? 'homeeye.offline' : 'homeeye.online';
       w.replaceChildren(el('p', 'note', t(status)));
       if (clips) {
-        if (online) w.append(el('p', 'hint', t('homeeye.stopped')));     // 오늘 일은 왜 안 찍혔는지
+        if (online) w.append(el('p', 'hint', t(n?.stopped || 'homeeye.stopped')));     // 오늘 일은 왜 안 찍혔는지. 장면이 따로 정할 수 있다(3화는 다시 찍히기 시작함)
         w.append(...clips.map(c => clipCard(c, online)));
         return;
       }

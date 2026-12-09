@@ -25,6 +25,11 @@
    "id": "iP95p4xoKVk53GoZ742B",
    "name": "Chris (stock)",
    "note": "배달 주문 사서함의 남자. 재석과 다른 목소리여야 한다."
+  },
+  "cop": {
+   "id": "EXAVITQu4vr4xnSDxMaL",
+   "name": "Sarah (stock)",
+   "note": "진짜 경찰(지구대 오 경사). 회선 잡음 없음. 키에 voice_generation 권한이 없어 보이스 디자인은 못 하고 스톡 보이스를 쓴다. 귀로 확인 필요."
   }
  },
  "stability": {

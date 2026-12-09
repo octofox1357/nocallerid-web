@@ -113,7 +113,7 @@ export function createCallScreen(ctx) {
       tally.forEach(c => log.append(el('p', 'l tally ' + (c.done ? 'on' : 'off'), c.done ? t(c.k) : t('end.tally.none'))));
     }
     const next = n.next && game.eps[n.next];
-    buttons([...(next ? [{ label: t('end.next'), pick: () => ctx.nextEpisode(n.next) }] : []), { label: t('end.restart'), pick: ctx.restart }]);
+    buttons([...(next ? [{ label: t(n.nextLabel || 'end.next'), pick: () => ctx.nextEpisode(n.next) }] : []), { label: t('end.restart'), pick: ctx.restart }]);
   }
   const speak = n => { const q = game.cues(n); if (q.length) playQueue(q, lang, onSpoken); };
 

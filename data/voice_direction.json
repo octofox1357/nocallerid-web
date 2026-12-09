@@ -125,5 +125,30 @@
   "v": "harin",
   "tags": "[whispering] [out of breath]",
   "fx": "none"
+ },
+ "ep3_real_0": {
+  "v": "cop",
+  "tags": "[calm] [steady]",
+  "fx": "none"
+ },
+ "ep3_real_h": {
+  "v": "cop",
+  "tags": "[calm] [kind]",
+  "fx": "none"
+ },
+ "ep3_real_v": {
+  "v": "cop",
+  "tags": "[calm] [steady]",
+  "fx": "none"
+ },
+ "ep3_real_w": {
+  "v": "cop",
+  "tags": "[calm] [serious]",
+  "fx": "none"
+ },
+ "ep3_real_e": {
+  "v": "cop",
+  "tags": "[calm] [kind]",
+  "fx": "none"
  }
 }

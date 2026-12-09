@@ -13,7 +13,7 @@ export function vmailApp(ctx) {
 
   function card(m) {
     const box = el('div', 'vm');
-    const heard = () => !!game.s.opened[m.id];
+    const heard = () => !!m.dead || !!game.s.opened[m.id];   // dead: 지워진 메시지의 자리표시
     const text = el('p', '', t(m.k));
     text.hidden = !heard();
     const who = el('b', '', t(m.from));
@@ -25,7 +25,7 @@ export function vmailApp(ctx) {
       box.classList.remove('new');
       ctx.opened(m.id);
     };
-    sendable(ctx, box, m.id);
+    if (!m.dead) sendable(ctx, box, m.id);
 
     // 음성이 없는 메시지(도윤·숨소리)는 받아쓰기만 연다
     if (!m.v) {

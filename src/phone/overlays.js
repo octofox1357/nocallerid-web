@@ -26,7 +26,7 @@ export function setupLock(game, n, onUnlock) {
 export const hideLock = () => $('lock').classList.remove('on');
 
 // 번호를 알 수 없는 발신은 '?', 이름이 뜨는 발신은 첫 글자
-const initial = key => (['ring.blocked', 'ring.stranger'].includes(key) ? '?' : [...t(key)][0]);
+const initial = key => (['ring.blocked', 'ring.stranger', 'ring.cop'].includes(key) ? '?' : [...t(key)][0]);
 
 export function showHangup(h, next) {
   const ov = $('hangup'), name = t(h.name);

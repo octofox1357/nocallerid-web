@@ -9,7 +9,7 @@ export function unread(game) {
   const on = !!game.s.node;            // 시작하기 전 잠금 화면에는 아무것도 없다
   return {
     missed: on && onTemp ? Object.entries(game.recs).filter(([id, r]) => r.missed && !game.s.opened['rec_' + id]).length : 0,
-    vmail: on ? game.list('vmail').filter(m => !game.s.opened[m.id]).length : 0,
+    vmail: on ? game.list('vmail').filter(m => !m.dead && !game.s.opened[m.id]).length : 0,
     sms: on ? game.threads().reduce((sum, th) => sum + game.unreadIn(th), 0) : 0,
   };
 }

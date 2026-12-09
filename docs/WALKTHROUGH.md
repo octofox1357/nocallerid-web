@@ -55,3 +55,18 @@
 - e2_ok: **통화가 끝난다**
 - e2_gap: vm_gap 열기
 
+# ep3 정답 경로
+
+- e3_ring: **받는다**
+- e3_real: **안전해요. 그런데 그 일이 하린이 일이랑 이어져 있어요.**
+- e3_real_h: **네, 연락돼요.**
+- e3_real_e: **알겠어요.**
+- e3_kept1: vm_gap 보내기 → 통과
+- e3_k1y: **대화창을 닫는다**
+- e3_mom: msg_cake_1 보내기 → 통과
+- e3_m_cake: **대화창을 닫는다**
+- e3_exit: mom 열기
+- e3_leak: jp 열기
+- e3_wipe: **HomeEye를 연다**
+- e3_cam: cam_exit 보기
+

@@ -109,5 +109,7 @@
  "end.tally": "눈썰미 {n} / {m}",
  "end.tally.none": "— — —",
  "end.next": "2화로",
- "set.group.conn": "최근 연결 기록"
+ "set.group.conn": "최근 연결 기록",
+ "ring.cop": "02-555-0112",
+ "end.next3": "3화로"
 }
