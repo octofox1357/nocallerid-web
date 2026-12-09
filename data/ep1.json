@@ -1219,18 +1219,18 @@
     {
      "id": "cam_door",
      "name": "ep1.cam.door",
-     "at": "2026-10-03T23:41"
+     "at": "2026-10-04T22:38"
     },
     {
      "id": "cam_entry",
      "name": "ep1.cam.entry",
-     "at": "2026-10-03T23:42",
+     "at": "2026-10-04T22:39",
      "sfx": "doorOpen"
     },
     {
      "id": "cam_living",
      "name": "ep1.cam.living",
-     "at": "2026-10-03T23:42",
+     "at": "2026-10-04T22:39",
      "sfx": "footsteps"
     }
    ],
@@ -1307,18 +1307,18 @@
     {
      "id": "cam_door",
      "name": "ep1.cam.door",
-     "at": "2026-10-03T23:41"
+     "at": "2026-10-04T22:38"
     },
     {
      "id": "cam_entry",
      "name": "ep1.cam.entry",
-     "at": "2026-10-03T23:42",
+     "at": "2026-10-04T22:39",
      "sfx": "doorOpen"
     },
     {
      "id": "cam_living",
      "name": "ep1.cam.living",
-     "at": "2026-10-03T23:42",
+     "at": "2026-10-04T22:39",
      "sfx": "footsteps"
     }
    ],
@@ -1342,13 +1342,13 @@
    },
    "post": [
     {
-     "thread": "repair",
+     "thread": "jp",
      "k": "ep1.ping.msg"
     }
    ],
    "notify": {
     "app": "sms",
-    "thread": "repair",
+    "thread": "jp",
     "text": "ep1.ping.notice",
     "stay": true,
     "pin": true
@@ -1370,7 +1370,7 @@
    "type": "scene",
    "app": {
     "id": "sms",
-    "thread": "repair"
+    "thread": "jp"
    },
    "choices": [
     {
