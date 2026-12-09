@@ -327,7 +327,7 @@
      "k": "ep1.p1.0",
      "kind": "say",
      "who": "man",
-     "v": "ep1_p1_0"
+     "v": "ep1_p1_0b"
     },
     {
      "k": "ep1.p1.1",
@@ -338,7 +338,7 @@
      "k": "ep1.p1.2",
      "kind": "say",
      "who": "man",
-     "v": "ep1_p1_2"
+     "v": "ep1_p1_2b"
     }
    ],
    "choices": [
@@ -433,7 +433,7 @@
      "k": "ep1.p2.2",
      "kind": "say",
      "who": "man",
-     "v": "ep1_p2_2"
+     "v": "ep1_p2_2b"
     },
     {
      "k": "ep1.p2.3",
@@ -444,7 +444,7 @@
      "k": "ep1.p2.4",
      "kind": "say",
      "who": "man",
-     "v": "ep1_p2_4"
+     "v": "ep1_p2_4b"
     }
    ],
    "choices": [

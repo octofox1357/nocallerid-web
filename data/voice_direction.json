@@ -104,5 +104,25 @@
   "v": "woman",
   "tags": "[whispers]",
   "fx": "muffled"
+ },
+ "ep1_p1_0b": {
+  "v": "man",
+  "tags": "[friendly] [calm]",
+  "fx": "line_noise"
+ },
+ "ep1_p1_2b": {
+  "v": "man",
+  "tags": "[warm] [calm]",
+  "fx": "line_noise"
+ },
+ "ep1_p2_2b": {
+  "v": "man",
+  "tags": "[friendly] [casual]",
+  "fx": "line_noise"
+ },
+ "ep1_p2_4b": {
+  "v": "man",
+  "tags": "[friendly] [calm]",
+  "fx": "line_noise"
  }
 }
