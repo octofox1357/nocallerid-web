@@ -45,7 +45,7 @@ export function messagesApp(ctx) {
     });
     const n = state.node;
     game.visibleChoices(n).filter(c => c.reply === th.id).forEach(c => {
-      const b = el('button', 'reply', t(c.k));
+      const b = el('button', c.silent ? 'reply silent' : 'reply', t(c.k));   // silent: 보내는 글이 아니라 행동
       b.onclick = () => ctx.reply(c.i);
       w.append(b);
     });

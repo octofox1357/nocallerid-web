@@ -118,7 +118,13 @@ button.rc{display:flex;width:100%;border:0;font:inherit;text-align:left}
 .msg .rl.me{margin-left:0}
 .msg time{font-size:11px;color:var(--mut);padding-bottom:4px}
 .msg .att{max-width:78%;margin:3px 0}
-.reply{display:block;margin:14px 0 4px auto;max-width:86%;padding:10px 16px;border:1px solid var(--ac);border-radius:20px;background:#fff;color:var(--ac);text-align:left}
+/* 답장: 써 둔 글 + 보내기 단추. 말풍선과 달라 보여야 누를 것으로 읽힌다. */
+.reply{display:flex;align-items:center;gap:10px;width:100%;margin:14px 0 4px;padding:7px 7px 7px 16px;border:2px solid var(--ac);border-radius:28px;background:#fff;color:var(--fg);text-align:left;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.reply::after{content:"";flex:none;margin-left:auto;width:40px;height:40px;border-radius:50%;background:var(--ac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M5.5 11.5 12 5l6.5 6.5'/%3E%3C/svg%3E") center/22px no-repeat;animation:replyring 1.8s ease-out infinite}
+.reply:active{transform:scale(.97)}
+.reply.silent{justify-content:center;width:fit-content;margin:14px auto 4px;padding:11px 20px;border:0;background:var(--surf2)}
+.reply.silent::after{display:none}
+@keyframes replyring{0%{box-shadow:0 0 0 0 var(--ac)}70%,100%{box-shadow:0 0 0 10px transparent}}
 .sharehint{margin:16px 8px 4px;text-align:center;font-size:12px;color:var(--mut)}
 
 /* 첨부와 보내기 시트 */
