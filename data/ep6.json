@@ -4,34 +4,18 @@
  "nodes": {
   "e6_ring": {
    "type": "scene",
-   "lines": [],
    "ring": {
     "name": "ring.stranger",
     "a": 0,
     "d": 1,
     "m": null
    },
-   "choices": [
-    {
-     "k": "ep6.bell.c0",
-     "to": "e6_mim"
-    },
-    {
-     "k": "ep6.ring.c1",
-     "to": "e6_mtext",
-     "hangup": {
-      "name": "ring.stranger",
-      "label": "hangup.declined"
-     }
-    }
-   ],
    "time": "2026-11-15T03:08",
    "batt": 25,
    "phone": "doyun"
   },
   "e6_mtext": {
    "type": "scene",
-   "lines": [],
    "app": {
     "id": "sms",
     "thread": "d_unk"
@@ -42,14 +26,6 @@
      "k": "ep6.mtext"
     }
    ],
-   "choices": [
-    {
-     "k": "ep6.told.c0",
-     "leave": true,
-     "linger": true,
-     "to": "e6_open"
-    }
-   ],
    "time": "2026-11-15T03:10",
    "batt": 25,
    "phone": "doyun"
@@ -58,42 +34,6 @@
    "type": "scene",
    "call": true,
    "peer": "ring.stranger",
-   "lines": [
-    {
-     "k": "ep6.mim.0",
-     "kind": "say",
-     "who": "woman",
-     "v": "ep6_mim_0"
-    }
-   ],
-   "choices": [
-    {
-     "k": "ep6.fvt.0",
-     "to": "e6_ma",
-     "say": true,
-     "f": [
-      "unmask",
-      "hold"
-     ]
-    },
-    {
-     "k": "ep6.call.b",
-     "to": "e6_mb",
-     "say": true,
-     "f": "hold"
-    },
-    {
-     "k": "ep6.call.c",
-     "to": "e6_mc",
-     "say": true,
-     "f": "late"
-    },
-    {
-     "k": "ep6.call.c4",
-     "to": "e6_md",
-     "say": true
-    }
-   ],
    "time": "2026-11-15T03:09",
    "batt": 25,
    "phone": "doyun"
@@ -102,26 +42,6 @@
    "type": "scene",
    "call": true,
    "peer": "ring.stranger",
-   "lines": [
-    {
-     "k": "ep6.ma",
-     "kind": "say",
-     "who": "woman",
-     "v": "ep6_mim_a"
-    }
-   ],
-   "choices": [
-    {
-     "k": "ep6.call.cx",
-     "to": "e6_open",
-     "say": true,
-     "hangup": {
-      "name": "ring.stranger",
-      "dur": "0:21"
-     },
-     "auto": true
-    }
-   ],
    "remoteEnd": true,
    "time": "2026-11-15T03:10",
    "batt": 25,
@@ -131,26 +51,6 @@
    "type": "scene",
    "call": true,
    "peer": "ring.stranger",
-   "lines": [
-    {
-     "k": "ep6.mb",
-     "kind": "say",
-     "who": "woman",
-     "v": "ep6_mim_b"
-    }
-   ],
-   "choices": [
-    {
-     "k": "ep6.call.cx",
-     "to": "e6_open",
-     "say": true,
-     "hangup": {
-      "name": "ring.stranger",
-      "dur": "0:26"
-     },
-     "auto": true
-    }
-   ],
    "remoteEnd": true,
    "time": "2026-11-15T03:10",
    "batt": 25,
@@ -160,26 +60,6 @@
    "type": "scene",
    "call": true,
    "peer": "ring.stranger",
-   "lines": [
-    {
-     "k": "ep6.mc",
-     "kind": "say",
-     "who": "man",
-     "v": "ep6_jae_c"
-    }
-   ],
-   "choices": [
-    {
-     "k": "ep6.call.cx",
-     "to": "e6_open",
-     "say": true,
-     "hangup": {
-      "name": "ring.stranger",
-      "dur": "0:17"
-     },
-     "auto": true
-    }
-   ],
    "remoteEnd": true,
    "time": "2026-11-15T03:10",
    "batt": 25,
@@ -189,26 +69,6 @@
    "type": "scene",
    "call": true,
    "peer": "ring.stranger",
-   "lines": [
-    {
-     "k": "ep6.md",
-     "kind": "say",
-     "who": "woman",
-     "v": "ep6_mim_d"
-    }
-   ],
-   "choices": [
-    {
-     "k": "ep6.call.cx",
-     "to": "e6_open",
-     "say": true,
-     "hangup": {
-      "name": "ring.stranger",
-      "dur": "0:15"
-     },
-     "auto": true
-    }
-   ],
    "remoteEnd": true,
    "time": "2026-11-15T03:10",
    "batt": 25,
@@ -216,19 +76,12 @@
   },
   "e6_open": {
    "type": "scene",
-   "lines": [],
    "ring": {
     "name": "ring.cop",
     "a": 0,
     "d": null,
     "m": null
    },
-   "choices": [
-    {
-     "k": "ep6.call1.c0",
-     "to": "e6_site"
-    }
-   ],
    "time": "2026-11-15T03:14",
    "batt": 25,
    "phone": "doyun"
@@ -237,46 +90,6 @@
    "type": "scene",
    "call": true,
    "peer": "ring.cop",
-   "lines": [
-    {
-     "k": "ep6.site.0",
-     "kind": "say",
-     "who": "cop",
-     "v": "ep6_cop_0"
-    }
-   ],
-   "choices": [
-    {
-     "k": "ep6.site.c0",
-     "to": "e6_cap",
-     "say": true,
-     "not": [
-      "late"
-     ],
-     "f": "caught"
-    },
-    {
-     "k": "ep6.site.c0",
-     "to": "e6_cap2",
-     "say": true,
-     "need": [
-      "late",
-      "hold"
-     ],
-     "f": "caught"
-    },
-    {
-     "k": "ep6.site.c0",
-     "to": "e6_esc",
-     "say": true,
-     "need": [
-      "late"
-     ],
-     "not": [
-      "hold"
-     ]
-    }
-   ],
    "time": "2026-11-15T03:15",
    "batt": 25,
    "phone": "doyun"
@@ -285,27 +98,6 @@
    "type": "scene",
    "call": true,
    "peer": "ring.cop",
-   "lines": [
-    {
-     "k": "ep6.cap",
-     "kind": "say",
-     "who": "cop",
-     "v": "ep6_cop_on"
-    },
-    {
-     "k": "ep6.site.end",
-     "kind": "say",
-     "who": "cop",
-     "v": "ep6_cop_end"
-    }
-   ],
-   "choices": [
-    {
-     "k": "ep6.site.c0",
-     "to": "e6_har",
-     "say": true
-    }
-   ],
    "time": "2026-11-15T03:16",
    "batt": 25,
    "phone": "doyun"
@@ -314,27 +106,6 @@
    "type": "scene",
    "call": true,
    "peer": "ring.cop",
-   "lines": [
-    {
-     "k": "ep6.cap2",
-     "kind": "say",
-     "who": "cop",
-     "v": "ep6_cop_trace"
-    },
-    {
-     "k": "ep6.site.end",
-     "kind": "say",
-     "who": "cop",
-     "v": "ep6_cop_end"
-    }
-   ],
-   "choices": [
-    {
-     "k": "ep6.site.c0",
-     "to": "e6_har",
-     "say": true
-    }
-   ],
    "time": "2026-11-15T03:16",
    "batt": 25,
    "phone": "doyun"
@@ -343,27 +114,6 @@
    "type": "scene",
    "call": true,
    "peer": "ring.cop",
-   "lines": [
-    {
-     "k": "ep6.esc",
-     "kind": "say",
-     "who": "cop",
-     "v": "ep6_cop_late"
-    },
-    {
-     "k": "ep6.site.end",
-     "kind": "say",
-     "who": "cop",
-     "v": "ep6_cop_end"
-    }
-   ],
-   "choices": [
-    {
-     "k": "ep6.site.c0",
-     "to": "e6_har",
-     "say": true
-    }
-   ],
    "time": "2026-11-15T03:16",
    "batt": 25,
    "phone": "doyun"
@@ -372,32 +122,6 @@
    "type": "scene",
    "call": true,
    "peer": "ring.cop",
-   "lines": [
-    {
-     "k": "ep6.har.0",
-     "kind": "say",
-     "who": "harin",
-     "v": "ep6_har_0"
-    }
-   ],
-   "choices": [
-    {
-     "k": "ep6.r1",
-     "to": "e6_hr1",
-     "say": true
-    },
-    {
-     "k": "ep6.r2",
-     "to": "e6_hr2",
-     "say": true,
-     "f": "wrongcode"
-    },
-    {
-     "k": "ep6.r3",
-     "to": "e6_hr3",
-     "say": true
-    }
-   ],
    "time": "2026-11-15T03:17",
    "batt": 25,
    "phone": "doyun"
@@ -406,44 +130,6 @@
    "type": "scene",
    "call": true,
    "peer": "ring.cop",
-   "lines": [
-    {
-     "k": "ep6.hr1",
-     "kind": "say",
-     "who": "harin",
-     "v": "ep6_har_r1"
-    },
-    {
-     "k": "ep6.har.eu",
-     "kind": "say",
-     "who": "harin",
-     "v": "ep6_har_eu",
-     "need": [
-      "sent_umbrella"
-     ]
-    },
-    {
-     "k": "ep6.har.eb",
-     "kind": "say",
-     "who": "harin",
-     "v": "ep6_har_eb",
-     "need": [
-      "sent_bridge"
-     ]
-    }
-   ],
-   "choices": [
-    {
-     "k": "ep6.call.cx",
-     "to": "e6_after",
-     "say": true,
-     "hangup": {
-      "name": "ring.cop",
-      "dur": "2:10"
-     },
-     "auto": true
-    }
-   ],
    "remoteEnd": true,
    "time": "2026-11-15T03:20",
    "batt": 25,
@@ -453,44 +139,6 @@
    "type": "scene",
    "call": true,
    "peer": "ring.cop",
-   "lines": [
-    {
-     "k": "ep6.hr2",
-     "kind": "say",
-     "who": "harin",
-     "v": "ep6_har_r2"
-    },
-    {
-     "k": "ep6.har.eu",
-     "kind": "say",
-     "who": "harin",
-     "v": "ep6_har_eu",
-     "need": [
-      "sent_umbrella"
-     ]
-    },
-    {
-     "k": "ep6.har.eb",
-     "kind": "say",
-     "who": "harin",
-     "v": "ep6_har_eb",
-     "need": [
-      "sent_bridge"
-     ]
-    }
-   ],
-   "choices": [
-    {
-     "k": "ep6.call.cx",
-     "to": "e6_after",
-     "say": true,
-     "hangup": {
-      "name": "ring.cop",
-      "dur": "2:10"
-     },
-     "auto": true
-    }
-   ],
    "remoteEnd": true,
    "time": "2026-11-15T03:20",
    "batt": 25,
@@ -500,44 +148,6 @@
    "type": "scene",
    "call": true,
    "peer": "ring.cop",
-   "lines": [
-    {
-     "k": "ep6.hr3",
-     "kind": "say",
-     "who": "harin",
-     "v": "ep6_har_r3"
-    },
-    {
-     "k": "ep6.har.eu",
-     "kind": "say",
-     "who": "harin",
-     "v": "ep6_har_eu",
-     "need": [
-      "sent_umbrella"
-     ]
-    },
-    {
-     "k": "ep6.har.eb",
-     "kind": "say",
-     "who": "harin",
-     "v": "ep6_har_eb",
-     "need": [
-      "sent_bridge"
-     ]
-    }
-   ],
-   "choices": [
-    {
-     "k": "ep6.call.cx",
-     "to": "e6_after",
-     "say": true,
-     "hangup": {
-      "name": "ring.cop",
-      "dur": "2:10"
-     },
-     "auto": true
-    }
-   ],
    "remoteEnd": true,
    "time": "2026-11-15T03:20",
    "batt": 25,

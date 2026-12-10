@@ -9,6 +9,7 @@ export async function loadLocale(l, files) {
     if (r.ok) Object.assign(dict, await r.json());
   }
 }
+export const addText = more => Object.assign(dict, more);   // 대본(ink)에서 온 문구
 export function t(key, vars) {
   let s = dict[key];
   if (s === undefined) return `⟦${key}⟧`;

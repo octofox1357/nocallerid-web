@@ -1,15 +1,26 @@
-import { loadLocale, applyStatic } from './i18n/i18n.js';
+import { loadLocale, addText, applyStatic } from './i18n/i18n.js';
+import { addScript } from './story/ink.js';
 import { Game } from './engine/engine.js';
 import * as store from './engine/store.js';
 import { mountUI } from './phone/ui.js';
 
 const EPS = ['ep1', 'ep2', 'ep3', 'ep4', 'ep5', 'ep6'];
 const json = path => fetch(path).then(r => r.json());
-const [, phones, ...eps] = await Promise.all([
+const script = ep => fetch(`story/ko/${ep}.ink`).then(r => r.text());
+const [, phones, scripts, ...eps] = await Promise.all([
   loadLocale('ko', ['ui', 'names', 'phone', ...EPS]),
   json('data/phone.json'),
+  Promise.all(EPS.map(script)),
   ...EPS.map(e => json(`data/${e}.json`)),
 ]);
+// 대본(ink)을 장면에 끼워 넣는다. 대본이 틀리면 어디가 틀렸는지 화면에 보여 준다.
+try {
+  eps.forEach((e, i) => addText(addScript(e, scripts[i])));
+} catch (error) {
+  document.body.textContent = error.message;
+  document.body.style.cssText = 'white-space:pre-wrap;padding:24px';
+  throw error;
+}
 applyStatic();
 const episodes = Object.fromEntries(eps.map(e => [e.id, e]));
 const saved = store.load();

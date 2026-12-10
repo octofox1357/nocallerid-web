@@ -25,8 +25,8 @@
 ## 구조
 
 - src/engine: 게임 규칙(DOM 없음)과 저장. src/phone: 폰 껍데기(ui.js 조립, router, call=통화 중 화면, overlays, clock, dom). src/apps: 앱별 화면(home, calls, contacts, settings, vmail, photos, web, memo, messages, homeeye). src/phone/share.js: 길게 눌러 보내기. 모듈끼리는 ui.js 의 ctx 로만 주고받는다.
-- 화면 문구는 locales/<lang>/*.json 에만 둔다. index.html 의 고정 문구는 data-i18n 속성.
-- data/epN.json: 장면 그래프. 노드 type = scene | explore | fail | end | episodeEnd. 문구는 key 만 가진다(locales/<lang>/*.json).
+- 대본(장면의 줄·선택지·분기)은 story/<lang>/epN.ink (쓰는 법: docs/INK.md). 그 밖의 화면 문구(문자·녹취·알림·UI)는 locales/<lang>/*.json. index.html 의 고정 문구는 data-i18n 속성.
+- data/epN.json: 장면의 폰 연출. 노드 type = scene | explore | fail | end | episodeEnd. src/story/ink.js 가 불러올 때 같은 이름의 ink 장면에서 lines·choices 를 끼워 넣어, 엔진은 예전과 같은 장면 그래프를 본다(이 문서의 "선택지 …" 설명은 ink 태그로 쓴다).
 - 화면은 장면 종류가 정한다: ring=수신 화면, call:true=통화 화면, app:{id}=그 앱 화면, explore=폰(홈), 나머지=이야기 화면.
 - 폰 조작은 홈에서 앱을 눌러 시작한다: 선택지 open:"<앱>". 갈 앱이 하나면 아이콘을 강조하고 안내, 둘 이상이면 안내하지 않는다.
 - 앱 장면(app)에서 할 일을 남기고 홈으로 나오면 그 앱 아이콘을 바로 강조한다.
