@@ -27,13 +27,26 @@ export function playQueue(items, lang = 'ko', onDone, onBlocked) {
 }
 export const playVoice = (id, lang = 'ko') => playQueue([id], lang);
 
-// 수신 벨소리: assets/sfx/ringtone.mp3 를 반복 재생(진동 포함). 파일이 없으면 합성음. 사용자 클릭 이후에만 소리가 난다.
+// 수신 벨소리: assets/sfx/ringtone.mp3 를 반복 재생(진동 포함). 진동 모드면 웅 하는 소리만. 사용자 클릭 이후에만 소리가 난다.
 let ringA = null, ringT = null;
-export function ring() {
+export function ring(vibrate = false) {
   stopRing();
   if (!soundOn()) return;
-  ringA = new Audio('assets/sfx/ringtone.mp3'); ringA.loop = true; ringA.volume = 0.8;
+  ringA = new Audio(vibrate ? 'assets/sfx/vibrate.wav' : 'assets/sfx/ringtone.mp3'); ringA.loop = true; ringA.volume = vibrate ? 0.5 : 0.8;
   ringA.play().catch(() => {});
   if (navigator.vibrate) { const v = () => navigator.vibrate([500, 300, 500]); v(); ringT = setInterval(v, 4000); }
 }
 export function stopRing() { if (ringA) { ringA.pause(); ringA = null; } if (ringT) { clearInterval(ringT); ringT = null; } if (navigator.vibrate) navigator.vibrate(0); }
+
+// 심장 소리: 장면의 heart(1~3)가 높을수록 빠르다. 대사·효과음과 겹쳐 돈다. 0 이면 멎는다.
+let heartA = null, heartAt = 0;
+export function heartbeat(level = 0) {
+  if (level === heartAt) return;
+  heartA?.pause();
+  heartA = null;
+  heartAt = level;
+  if (!level || !soundOn()) return;
+  heartA = new Audio(`assets/sfx/heart${level}.wav`);
+  heartA.loop = true;
+  heartA.play().catch(() => {});
+}

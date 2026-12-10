@@ -2,7 +2,7 @@
 import { $, el } from '../phone/dom.js';
 import { icon } from '../phone/icons.js';
 import { t } from '../i18n/i18n.js';
-import { soundOn, setSound } from '../audio/sfx.js';
+import { soundOn, setSound, sfx, buzz } from '../audio/sfx.js';
 import { renderStatus } from '../phone/statusbar.js';
 import { hm } from '../phone/clock.js';
 
@@ -54,6 +54,15 @@ export function settingsApp(ctx) {
     if (soundOn()) sound.classList.add('on');
     sound.append(el('i'));
     sound.onclick = () => { setSound(!soundOn()); render(); };
+    // 소리 모드: 진동이면 전화가 와도 벨소리가 나지 않는다
+    const vibrate = !!game.s.flags.vibrate;
+    const mode = row('bell', t('set.mode'), t(vibrate ? 'set.mode.vibrate' : 'set.mode.ring'));
+    mode.onclick = () => {
+      game.setVibrate(!vibrate);
+      ctx.store.save(game.s);
+      if (!vibrate) { sfx('vibrate'); buzz([200, 100, 200]); }
+      render();
+    };
     const about = row('info', t('set.about'), t('phone.' + game.phone));
     about.disabled = true;
     const restart = el('button', 'btn', t('settings.restart'));
@@ -68,7 +77,7 @@ export function settingsApp(ctx) {
       ...group('set.group.net', toggle('wifi'), toggle('air'), toggle('data')),
       ...(conn.length ? group('set.group.conn', ...conn) : []),
       ...group('set.group.loc', toggle('loc')),
-      ...group('set.group.sound', sound),
+      ...group('set.group.sound', mode, sound),
       ...group('set.group.phone', about),
     );
     w.append(el('p', 'hint settings-end', t('settings.hint')), restart);

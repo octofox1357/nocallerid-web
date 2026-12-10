@@ -1,8 +1,8 @@
 // 정답 경로 자동 재생 + 모든 갈래가 막히지 않는지 검사: node tools/walkthrough.mjs
-// winning_paths.json 의 한 걸음: "선택지 문구" | {"open":"항목"} | {"send":"항목"} | {"watch":"영상"} | {"code":"번호"}
+// winning_paths.json 의 한 걸음: "선택지 문구" | {"open":"항목"} | {"send":"항목"} | {"watch":"영상"} | {"code":"번호"} | {"leave":"앱"} | {"vibrate":true}
 import fs from 'node:fs';
 import path from 'node:path';
-import { Game } from '../src/engine/engine.js';
+import { Game, nextOf } from '../src/engine/engine.js';
 import { root, readJSON, loadEp, loadDict } from './lib.mjs';
 const dict = loadDict();
 const WIN = readJSON('tools/winning_paths.json');
@@ -27,6 +27,14 @@ for (const [epId, steps] of Object.entries(WIN)) {
       if (!c) { fail(`${epId}: 선택지 "${step}" 없음 (장면 ${at}: ${cs.map(x => dict[x.k]).join(' | ')})`); break; }
       n = c.reply ? g.reply(c.i) : g.choose(c.i);
       out.push(`- ${at}: **${step}**`);
+    } else if (step.vibrate !== undefined) {
+      g.setVibrate(step.vibrate);
+      out.push(`- ${at}: 진동 모드로 바꾸기`);
+    } else if (step.leave) {
+      const next = g.leaveApp(step.leave);
+      if (!next) { fail(`${epId}: ${at} 에서 ${step.leave} 를 나가도 넘어가지 않음`); break; }
+      n = next;
+      out.push(`- ${at}: ${step.leave} 에서 홈으로`);
     } else if (step.watch) {
       if (!(n.clips || []).some(c => c.id === step.watch)) { fail(`${epId}: ${at} 에 없는 영상 ${step.watch}`); break; }
       n = g.watchClip(step.watch) || n;
@@ -59,7 +67,7 @@ for (const [epId, steps] of Object.entries(WIN)) {
     const id = q.shift(); if (seen.has(id)) continue; seen.add(id);
     const nd = ep.nodes[id];
     if (nd.type === 'fail') { if (!ep.nodes[nd.back] || ep.nodes[nd.back].type === 'fail') fail(`${id} 복귀 불가`); q.push(nd.back); continue; }
-    const next = [...(nd.choices || []).map(c => c.to), nd.to, nd.ask?.to, ...(nd.ask?.routes || []).map(r => r.to)].filter(Boolean);
+    const next = nextOf(nd);
     if (!next.length && nd.type !== 'episodeEnd' && nd.type !== 'end') fail(`${id} 막다른 장면`);
     q.push(...next);
   }

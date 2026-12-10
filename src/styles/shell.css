@@ -170,3 +170,9 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   @keyframes bannerfade{0%,90%{opacity:1}100%{opacity:0}}
   #banner .ncard:not(.stay){animation-name:bannerfade;animation-duration:6s!important}
 }
+
+/* 심장이 뛰는 장면: 가장자리가 붉게 조여 온다 */
+#phone[data-heart]:not([data-heart=""])::after{content:"";position:absolute;inset:0;z-index:30;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 70px 18px rgba(140,0,0,.6);animation:heart 1.1s ease-out infinite}
+#phone[data-heart="2"]::after{animation-duration:.8s}
+#phone[data-heart="3"]::after{animation-duration:.55s}
+@keyframes heart{0%{opacity:1}18%{opacity:.45}30%{opacity:.85}100%{opacity:.25}}

@@ -311,7 +311,7 @@
    "choices": [
     {
      "k": "ep1.told.c0",
-     "to": "call1",
+     "to": "lull1",
      "leave": true,
      "linger": true
     }
@@ -320,14 +320,168 @@
    "batt": 11,
    "charging": true
   },
-  "call1": {
+  "lull1": {
+   "type": "explore",
+   "until": {
+    "more": 2
+   },
+   "to": "bell",
+   "time": "2026-11-14T16:15",
+   "batt": 12,
+   "charging": true
+  },
+  "bell": {
+   "type": "scene",
+   "lines": [],
+   "choices": [
+    {
+     "k": "ep1.bell.c0",
+     "to": "fv"
+    }
+   ],
+   "ring": {
+    "name": "ring.blocked",
+    "a": 0,
+    "d": null,
+    "m": null
+   },
+   "time": "2026-11-14T16:17",
+   "batt": 12,
+   "charging": true
+  },
+  "fv": {
    "type": "scene",
    "lines": [
     {
-     "k": "ep1.call1.0",
-     "kind": "caption"
+     "k": "ep1.fv.0",
+     "kind": "say",
+     "who": "woman",
+     "v": "ep1_fv_0e"
     }
    ],
+   "choices": [
+    {
+     "k": "ep1.fv.c1",
+     "to": "fvy"
+    },
+    {
+     "k": "ep1.fv.c2",
+     "to": "fvt"
+    }
+   ],
+   "rec": {
+    "id": "c2",
+    "lines": [
+     {
+      "k": "ep1.fv.r0",
+      "who": "peer"
+     }
+    ],
+    "contact": "unk",
+    "head": "rec.c2.head"
+   },
+   "call": true,
+   "time": "2026-11-14T16:17",
+   "batt": 12,
+   "charging": true,
+   "peer": "ring.blocked"
+  },
+  "fvy": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep1.fv.1",
+     "kind": "say",
+     "who": "me"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.fv.c0",
+     "to": "lull2",
+     "hangup": {
+      "name": "ring.blocked",
+      "dur": "0:09"
+     },
+     "auto": true
+    }
+   ],
+   "rec": {
+    "id": "c2",
+    "lines": [
+     {
+      "k": "ep1.fv.r1",
+      "who": "me"
+     }
+    ]
+   },
+   "remoteEnd": true,
+   "call": true,
+   "peer": "ring.blocked",
+   "time": "2026-11-14T16:17",
+   "batt": 12,
+   "charging": true
+  },
+  "fvt": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep1.fvt.0",
+     "kind": "say",
+     "who": "me"
+    },
+    {
+     "k": "ep1.fvt.1",
+     "kind": "say",
+     "who": "woman",
+     "v": "ep1_fvt_1b"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.fv.c0",
+     "to": "lull2",
+     "hangup": {
+      "name": "ring.blocked",
+      "dur": "0:14"
+     },
+     "auto": true
+    }
+   ],
+   "rec": {
+    "id": "c2",
+    "head": "rec.c2t.head",
+    "lines": [
+     {
+      "k": "ep1.fvt.r0",
+      "who": "me"
+     },
+     {
+      "k": "ep1.fvt.r1",
+      "who": "peer"
+     }
+    ]
+   },
+   "remoteEnd": true,
+   "call": true,
+   "peer": "ring.blocked",
+   "time": "2026-11-14T16:17",
+   "batt": 12,
+   "charging": true
+  },
+  "lull2": {
+   "type": "explore",
+   "until": {
+    "more": 2
+   },
+   "to": "call1",
+   "time": "2026-11-14T16:18",
+   "batt": 13,
+   "charging": true
+  },
+  "call1": {
+   "type": "scene",
+   "lines": [],
    "choices": [
     {
      "k": "ep1.call1.c0",
@@ -422,7 +576,7 @@
      "k": "ep1.p1h.1",
      "kind": "say",
      "who": "man",
-     "v": "ep1_p1h_1"
+     "v": "ep1_p1h_1b"
     }
    ],
    "choices": [
@@ -595,7 +749,7 @@
      "k": "ep1.p2z.1",
      "kind": "say",
      "who": "man",
-     "v": "ep1_p2_4d"
+     "v": "ep1_p2_4e"
     }
    ],
    "choices": [
@@ -690,7 +844,7 @@
    "choices": [
     {
      "k": "ep1.told.c0",
-     "to": "bell",
+     "to": "door",
      "leave": true,
      "linger": true
     }
@@ -715,7 +869,7 @@
    "choices": [
     {
      "k": "ep1.told.c0",
-     "to": "bell",
+     "to": "door",
      "leave": true,
      "linger": true
     }
@@ -724,159 +878,13 @@
    "batt": 16,
    "charging": true
   },
-  "bell": {
-   "type": "scene",
-   "lines": [
-    {
-     "k": "ep1.bell.0",
-     "kind": "caption"
-    }
-   ],
-   "choices": [
-    {
-     "k": "ep1.bell.c0",
-     "to": "fv"
-    }
-   ],
-   "ring": {
-    "name": "ring.blocked",
-    "a": 0,
-    "d": null,
-    "m": null
-   },
-   "time": "2026-11-14T16:45",
-   "batt": 21,
-   "charging": true
-  },
-  "fv": {
-   "type": "scene",
-   "lines": [
-    {
-     "k": "ep1.fv.0",
-     "kind": "say",
-     "who": "woman",
-     "v": "ep1_fv_0d"
-    }
-   ],
-   "choices": [
-    {
-     "k": "ep1.fv.c1",
-     "to": "fvy"
-    },
-    {
-     "k": "ep1.fv.c2",
-     "to": "fvt"
-    }
-   ],
-   "rec": {
-    "id": "c2",
-    "lines": [
-     {
-      "k": "ep1.fv.r0",
-      "who": "peer"
-     }
-    ],
-    "contact": "unk",
-    "head": "rec.c2.head"
-   },
-   "call": true,
-   "time": "2026-11-14T16:45",
-   "batt": 21,
-   "charging": true,
-   "peer": "ring.blocked"
-  },
-  "fvy": {
-   "type": "scene",
-   "lines": [
-    {
-     "k": "ep1.fv.1",
-     "kind": "say",
-     "who": "me"
-    }
-   ],
-   "choices": [
-    {
-     "k": "ep1.fv.c0",
-     "to": "door",
-     "hangup": {
-      "name": "ring.blocked",
-      "dur": "0:09",
-      "then": {
-       "name": "ring.blocked",
-       "label": "hangup.nolink"
-      }
-     },
-     "auto": true
-    }
-   ],
-   "rec": {
-    "id": "c2",
-    "lines": [
-     {
-      "k": "ep1.fv.r1",
-      "who": "me"
-     }
-    ]
-   },
-   "remoteEnd": true,
-   "call": true,
-   "peer": "ring.blocked",
-   "time": "2026-11-14T16:45",
-   "batt": 21
-  },
-  "fvt": {
-   "type": "scene",
-   "lines": [
-    {
-     "k": "ep1.fvt.0",
-     "kind": "say",
-     "who": "me"
-    },
-    {
-     "k": "ep1.fvt.1",
-     "kind": "say",
-     "who": "woman",
-     "v": "ep1_fvt_1"
-    }
-   ],
-   "choices": [
-    {
-     "k": "ep1.fv.c0",
-     "to": "door",
-     "hangup": {
-      "name": "ring.blocked",
-      "dur": "0:14",
-      "then": {
-       "name": "ring.blocked",
-       "label": "hangup.nolink"
-      }
-     },
-     "auto": true
-    }
-   ],
-   "rec": {
-    "id": "c2",
-    "head": "rec.c2t.head",
-    "lines": [
-     {
-      "k": "ep1.fvt.r0",
-      "who": "me"
-     },
-     {
-      "k": "ep1.fvt.r1",
-      "who": "peer"
-     }
-    ]
-   },
-   "remoteEnd": true,
-   "call": true,
-   "peer": "ring.blocked",
-   "time": "2026-11-14T16:45",
-   "batt": 21
-  },
   "door": {
    "type": "scene",
    "lines": [
+    {
+     "k": "ep1.door.cap",
+     "kind": "caption"
+    },
     {
      "k": "ep1.door.0",
      "kind": "sound",
@@ -890,7 +898,7 @@
    "choices": [
     {
      "k": "ep1.door.c0",
-     "to": "doorring"
+     "to": "prep"
     },
     {
      "k": "ep1.door.c1",
@@ -935,12 +943,171 @@
    "choices": [
     {
      "k": "ep1.doorear.c0",
-     "to": "doorring",
+     "to": "prep",
      "tap": true
     }
    ],
    "time": "2026-11-14T16:45",
    "charging": true,
+   "batt": 21
+  },
+  "prep": {
+   "type": "explore",
+   "until": {
+    "more": 2,
+    "leave": "settings"
+   },
+   "to": "doorloud",
+   "alt": [
+    {
+     "need": [
+      "vibrate"
+     ],
+     "to": "doorring"
+    }
+   ],
+   "time": "2026-11-14T16:45",
+   "batt": 21,
+   "charging": true
+  },
+  "doorloud": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep1.doorloud.0",
+     "kind": "sound"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.doorring.c0",
+     "to": "f5"
+    },
+    {
+     "k": "ep1.doorring.c1",
+     "to": "f6",
+     "hangup": {
+      "name": "ring.police",
+      "label": "hangup.declined"
+     }
+    }
+   ],
+   "ring": {
+    "name": "ring.police",
+    "a": 0,
+    "d": 1,
+    "m": null
+   },
+   "charging": true,
+   "time": "2026-11-14T16:46",
+   "batt": 21
+  },
+  "f5": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep1.f5.0",
+     "kind": "say",
+     "who": "man",
+     "v": "ep1_loud_a"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.loud.c0",
+     "to": "f5_1",
+     "tap": true
+    }
+   ],
+   "heart": 2,
+   "time": "2026-11-14T16:46",
+   "batt": 21
+  },
+  "f5_1": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep1.safe.5",
+     "kind": "sound",
+     "sfx": "doorOpen"
+    },
+    {
+     "k": "ep1.take.0",
+     "kind": "say",
+     "who": "man",
+     "v": "ep1_take_0"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.take.c0",
+     "to": "f5_f",
+     "tap": true
+    }
+   ],
+   "heart": 3,
+   "time": "2026-11-14T16:46",
+   "batt": 21
+  },
+  "f5_f": {
+   "type": "fail",
+   "back": "prep",
+   "lost": "ep1.lost.phone",
+   "time": "2026-11-14T16:46",
+   "batt": 21
+  },
+  "f6": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep1.f6.0",
+     "kind": "say",
+     "who": "man",
+     "v": "ep1_loud_b"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.loud.c0",
+     "to": "f6_1",
+     "tap": true
+    }
+   ],
+   "heart": 2,
+   "time": "2026-11-14T16:46",
+   "batt": 21
+  },
+  "f6_1": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep1.safe.5",
+     "kind": "sound",
+     "sfx": "doorOpen"
+    },
+    {
+     "k": "ep1.take.0",
+     "kind": "say",
+     "who": "man",
+     "v": "ep1_take_0"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.take.c0",
+     "to": "f6_f",
+     "tap": true
+    }
+   ],
+   "heart": 3,
+   "time": "2026-11-14T16:46",
+   "batt": 21
+  },
+  "f6_f": {
+   "type": "fail",
+   "back": "prep",
+   "lost": "ep1.lost.phone",
+   "time": "2026-11-14T16:46",
    "batt": 21
   },
   "doorring": {
@@ -982,7 +1149,7 @@
    "choices": [
     {
      "k": "ep1.doorskip.c0",
-     "to": "safe",
+     "to": "stairs",
      "tap": true
     }
    ],
@@ -994,26 +1161,10 @@
    "type": "scene",
    "lines": [
     {
-     "k": "ep1.doorcall.0",
-     "kind": "narr"
-    },
-    {
      "k": "ep1.doorcall.1",
      "kind": "say",
      "who": "man",
-     "v": "ep1_doorcall_1b",
-     "not": [
-      "probed"
-     ]
-    },
-    {
-     "k": "ep1.doorcall.1p",
-     "kind": "say",
-     "who": "man",
-     "v": "ep1_doorcall_1p",
-     "need": [
-      "probed"
-     ]
+     "v": "ep1_doorcall_1b"
     }
    ],
    "choices": [
@@ -1045,17 +1196,7 @@
     "lines": [
      {
       "k": "ep1.doorcall.r0",
-      "who": "peer",
-      "not": [
-       "probed"
-      ]
-     },
-     {
-      "k": "ep1.doorcall.r0p",
-      "who": "peer",
-      "need": [
-       "probed"
-      ]
+      "who": "peer"
      }
     ],
     "contact": "pol",
@@ -1127,7 +1268,7 @@
    "choices": [
     {
      "k": "ep1.doorlie.c0",
-     "to": "safe",
+     "to": "stairs",
      "hangup": {
       "name": "ring.police",
       "dur": "0:19"
@@ -1172,7 +1313,7 @@
    "choices": [
     {
      "k": "ep1.doorverify.c0",
-     "to": "safe",
+     "to": "stairs",
      "hangup": {
       "name": "ring.police",
       "dur": "0:19"
@@ -1221,13 +1362,15 @@
    "type": "scene",
    "lines": [
     {
-     "k": "ep1.f2_1.0",
-     "kind": "narr"
+     "k": "ep1.take.0",
+     "kind": "say",
+     "who": "man",
+     "v": "ep1_take_0"
     }
    ],
    "choices": [
     {
-     "k": "ep1.f2_1.c0",
+     "k": "ep1.take.c0",
      "to": "f2_f",
      "tap": true
     }
@@ -1239,9 +1382,176 @@
    "type": "fail",
    "back": "door",
    "time": "2026-11-14T16:46",
+   "batt": 21,
+   "lost": "ep1.lost.phone"
+  },
+  "stairs": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep1.safe.0",
+     "kind": "sound",
+     "sfx": "footsteps"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.stairs.c0",
+     "to": "wait",
+     "tap": true
+    }
+   ],
+   "time": "2026-11-14T16:47",
    "batt": 21
   },
-  "safe": {
+  "wait": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep1.wait.0",
+     "kind": "narr"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.wait.c0",
+     "to": "window",
+     "f": "looked",
+     "once": "looked"
+    },
+    {
+     "k": "ep1.wait.c1",
+     "to": "waitmom",
+     "f": "asked112",
+     "once": "asked112"
+    },
+    {
+     "k": "ep1.wait.c2",
+     "to": "f7"
+    },
+    {
+     "k": "ep1.wait.c3",
+     "to": "hide"
+    }
+   ],
+   "time": "2026-11-14T16:47",
+   "batt": 21
+  },
+  "window": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep1.window.0",
+     "kind": "narr"
+    },
+    {
+     "k": "ep1.window.1",
+     "kind": "narr"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.window.c0",
+     "to": "wait",
+     "tap": true
+    }
+   ],
+   "time": "2026-11-14T16:47",
+   "batt": 21
+  },
+  "waitmom": {
+   "type": "scene",
+   "lines": [],
+   "choices": [
+    {
+     "k": "ep1.waitmom.c0",
+     "to": "waitsent",
+     "reply": "mom"
+    }
+   ],
+   "app": {
+    "id": "sms",
+    "thread": "mom"
+   },
+   "time": "2026-11-14T16:47",
+   "batt": 21
+  },
+  "waitsent": {
+   "type": "scene",
+   "lines": [],
+   "choices": [
+    {
+     "k": "ep1.told.c0",
+     "to": "wait",
+     "leave": true,
+     "linger": true
+    }
+   ],
+   "app": {
+    "id": "sms",
+    "thread": "mom"
+   },
+   "post": [
+    {
+     "thread": "mom",
+     "k": "ep1.mom.hide"
+    }
+   ],
+   "time": "2026-11-14T16:47",
+   "batt": 21
+  },
+  "f7": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep1.f7.0",
+     "kind": "narr"
+    },
+    {
+     "k": "ep1.f7.1",
+     "kind": "narr"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.f7.c0",
+     "to": "f7_1",
+     "tap": true
+    }
+   ],
+   "heart": 2,
+   "time": "2026-11-14T16:48",
+   "batt": 21
+  },
+  "f7_1": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep1.take.0",
+     "kind": "say",
+     "who": "man",
+     "v": "ep1_take_0"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.take.c0",
+     "to": "f7_f",
+     "tap": true
+    }
+   ],
+   "heart": 3,
+   "time": "2026-11-14T16:48",
+   "batt": 21
+  },
+  "f7_f": {
+   "type": "fail",
+   "back": "wait",
+   "lost": "ep1.lost.phone",
+   "time": "2026-11-14T16:48",
+   "batt": 21
+  },
+  "hide": {
    "type": "scene",
    "lines": [
     {
@@ -1252,15 +1562,6 @@
      ]
     },
     {
-     "k": "ep1.safe.0",
-     "kind": "sound",
-     "sfx": "footsteps"
-    },
-    {
-     "k": "ep1.safe.1",
-     "kind": "narr"
-    },
-    {
      "k": "ep1.safe.2",
      "kind": "sound",
      "sfx": "doorFail"
@@ -1269,11 +1570,82 @@
      "k": "ep1.safe.3",
      "kind": "sound",
      "sfx": "doorFail"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.hide.c0",
+     "to": "in1"
     },
     {
-     "k": "ep1.safe.4",
-     "kind": "narr"
+     "k": "ep1.hide.c1",
+     "to": "f8"
+    }
+   ],
+   "heart": 1,
+   "time": "2026-11-14T16:49",
+   "batt": 21
+  },
+  "f8": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep1.safe.5",
+     "kind": "sound",
+     "sfx": "doorOpen"
     },
+    {
+     "k": "ep1.f8.0",
+     "kind": "sound",
+     "sfx": "footsteps"
+    },
+    {
+     "k": "ep1.f8.1",
+     "kind": "sound"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.f8.c0",
+     "to": "f8_1",
+     "tap": true
+    }
+   ],
+   "heart": 3,
+   "time": "2026-11-14T16:50",
+   "batt": 21
+  },
+  "f8_1": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep1.take.0",
+     "kind": "say",
+     "who": "man",
+     "v": "ep1_take_0"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.take.c0",
+     "to": "f8_f",
+     "tap": true
+    }
+   ],
+   "heart": 3,
+   "time": "2026-11-14T16:50",
+   "batt": 21
+  },
+  "f8_f": {
+   "type": "fail",
+   "back": "hide",
+   "lost": "ep1.lost.phone",
+   "time": "2026-11-14T16:50",
+   "batt": 21
+  },
+  "in1": {
+   "type": "scene",
+   "lines": [
     {
      "k": "ep1.safe.5",
      "kind": "sound",
@@ -1284,26 +1656,87 @@
      "kind": "say",
      "who": "man",
      "v": "ep1_safe_6"
+    },
+    {
+     "k": "ep1.ring.0",
+     "kind": "sound",
+     "sfx": "footsteps"
     }
    ],
    "choices": [
     {
      "k": "ep1.safe.c0",
+     "to": "in2",
+     "tap": true
+    }
+   ],
+   "heart": 1,
+   "time": "2026-11-14T16:50",
+   "batt": 20
+  },
+  "in2": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep1.mute.1",
+     "kind": "sound",
+     "sfx": "drawer"
+    },
+    {
+     "k": "ep1.in2.0",
+     "kind": "sound",
+     "sfx": "drawer"
+    },
+    {
+     "k": "ep1.in2.1",
+     "kind": "narr"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.in2.c0",
+     "to": "in3",
+     "tap": true
+    }
+   ],
+   "heart": 2,
+   "time": "2026-11-14T16:51",
+   "batt": 20
+  },
+  "in3": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep1.in3.0",
+     "kind": "sound",
+     "sfx": "microwave"
+    },
+    {
+     "k": "ep1.in3.1",
+     "kind": "say",
+     "who": "man",
+     "v": "ep1_in_none"
+    },
+    {
+     "k": "ep1.in3.2",
+     "kind": "sound",
+     "sfx": "keypad"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.in3.c0",
      "to": "ring",
      "tap": true
     }
    ],
-   "time": "2026-11-14T16:47",
-   "batt": 21
+   "heart": 2,
+   "time": "2026-11-14T16:52",
+   "batt": 20
   },
   "ring": {
    "type": "scene",
    "lines": [
-    {
-     "k": "ep1.ring.0",
-     "kind": "sound",
-     "sfx": "footsteps"
-    },
     {
      "k": "ep1.ring.2",
      "kind": "sound"
@@ -1324,7 +1757,7 @@
     },
     {
      "k": "ep1.ring.c2",
-     "to": "mute"
+     "to": "hold"
     }
    ],
    "ring": {
@@ -1333,8 +1766,9 @@
     "d": 1,
     "m": 2
    },
-   "time": "2026-11-14T16:48",
-   "batt": 20
+   "time": "2026-11-14T16:53",
+   "batt": 20,
+   "heart": 3
   },
   "f3": {
    "type": "scene",
@@ -1360,8 +1794,9 @@
     }
    ],
    "call": true,
-   "time": "2026-11-14T16:48",
-   "batt": 20
+   "time": "2026-11-14T16:53",
+   "batt": 20,
+   "heart": 3
   },
   "f3_1": {
    "type": "scene",
@@ -1373,25 +1808,33 @@
      "v": "ep1_f3_1_0"
     },
     {
-     "k": "ep1.f3_1.1",
-     "kind": "narr"
+     "k": "ep1.cabinet",
+     "kind": "sound"
+    },
+    {
+     "k": "ep1.take.0",
+     "kind": "say",
+     "who": "man",
+     "v": "ep1_take_0"
     }
    ],
    "choices": [
     {
-     "k": "ep1.f3_1.c0",
+     "k": "ep1.take.c0",
      "to": "f3_f",
      "tap": true
     }
    ],
-   "time": "2026-11-14T16:48",
-   "batt": 20
+   "time": "2026-11-14T16:53",
+   "batt": 20,
+   "heart": 3
   },
   "f3_f": {
    "type": "fail",
    "back": "ring",
-   "time": "2026-11-14T16:48",
-   "batt": 20
+   "time": "2026-11-14T16:53",
+   "batt": 20,
+   "lost": "ep1.lost.phone"
   },
   "f4": {
    "type": "scene",
@@ -1400,54 +1843,197 @@
     {
      "k": "ep1.f4.c0",
      "to": "f4_1"
+    },
+    {
+     "k": "ep1.f4.c1",
+     "to": "f3"
     }
    ],
-   "time": "2026-11-14T16:48",
+   "time": "2026-11-14T16:53",
    "batt": 20,
    "ring": {
     "name": "ring.stranger",
-    "a": null,
+    "a": 1,
     "d": 0,
     "m": null
-   }
+   },
+   "heart": 3
   },
   "f4_1": {
    "type": "scene",
    "lines": [
     {
-     "k": "ep1.f4_1.0",
-     "kind": "sound",
-     "sfx": "footsteps"
+     "k": "ep1.cabinet",
+     "kind": "sound"
+    },
+    {
+     "k": "ep1.take.0",
+     "kind": "say",
+     "who": "man",
+     "v": "ep1_take_0"
     }
    ],
    "choices": [
     {
-     "k": "ep1.f4_1.c0",
+     "k": "ep1.take.c0",
      "to": "f4_f",
      "tap": true
     }
    ],
-   "time": "2026-11-14T16:48",
-   "batt": 20
+   "time": "2026-11-14T16:53",
+   "batt": 20,
+   "heart": 3
   },
   "f4_f": {
    "type": "fail",
    "back": "ring",
-   "time": "2026-11-14T16:48",
+   "time": "2026-11-14T16:53",
+   "batt": 20,
+   "lost": "ep1.lost.phone"
+  },
+  "hold": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep1.hold.0",
+     "kind": "narr"
+    },
+    {
+     "k": "ep1.hold.1",
+     "kind": "sound"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.hold.c0",
+     "to": "f9"
+    },
+    {
+     "k": "ep1.hold.c1",
+     "to": "peek"
+    }
+   ],
+   "heart": 3,
+   "time": "2026-11-14T16:54",
+   "batt": 20
+  },
+  "f9": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep1.f9.0",
+     "kind": "narr"
+    },
+    {
+     "k": "ep1.f3_1.0",
+     "kind": "say",
+     "who": "man",
+     "v": "ep1_f3_1_0"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.f9.c0",
+     "to": "f9_1",
+     "tap": true
+    }
+   ],
+   "heart": 3,
+   "time": "2026-11-14T16:54",
+   "batt": 20
+  },
+  "f9_1": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep1.cabinet",
+     "kind": "sound"
+    },
+    {
+     "k": "ep1.take.0",
+     "kind": "say",
+     "who": "man",
+     "v": "ep1_take_0"
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.take.c0",
+     "to": "f9_f",
+     "tap": true
+    }
+   ],
+   "heart": 3,
+   "time": "2026-11-14T16:54",
+   "batt": 20
+  },
+  "f9_f": {
+   "type": "fail",
+   "back": "hold",
+   "lost": "ep1.lost.phone",
+   "time": "2026-11-14T16:54",
+   "batt": 20
+  },
+  "peek": {
+   "type": "scene",
+   "lines": [
+    {
+     "k": "ep1.peek.0",
+     "kind": "narr"
+    },
+    {
+     "k": "ep1.peek.siren",
+     "kind": "sound",
+     "sfx": "siren",
+     "need": [
+      "asked112"
+     ]
+    },
+    {
+     "k": "ep1.peek.buzz",
+     "kind": "sound",
+     "sfx": "vibrate",
+     "not": [
+      "asked112"
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "k": "ep1.peek.c0",
+     "to": "mute",
+     "tap": true
+    }
+   ],
+   "heart": 3,
+   "time": "2026-11-14T16:55",
    "batt": 20
   },
   "mute": {
    "type": "scene",
    "lines": [
     {
-     "k": "ep1.mute.1",
-     "kind": "sound",
-     "sfx": "drawer"
+     "k": "ep1.mute.siren",
+     "kind": "say",
+     "who": "man",
+     "v": "ep1_in_siren",
+     "need": [
+      "asked112"
+     ]
     },
     {
-     "k": "ep1.mute.2",
+     "k": "ep1.mute.leave",
+     "kind": "say",
+     "who": "man",
+     "v": "ep1_in_leave",
+     "not": [
+      "asked112"
+     ]
+    },
+    {
+     "k": "ep1.mute.3",
      "kind": "sound",
-     "sfx": "wheels"
+     "sfx": "footsteps"
     },
     {
      "k": "ep1.mute.4",
@@ -1473,7 +2059,7 @@
     "missed": true,
     "name": "ring.stranger"
    },
-   "time": "2026-11-14T16:48",
+   "time": "2026-11-14T16:56",
    "batt": 20,
    "notify": {
     "app": "calls",
@@ -1588,7 +2174,8 @@
    "type": "fail",
    "back": "boot",
    "time": "2026-11-14T17:30",
-   "batt": 19
+   "batt": 19,
+   "lost": "ep1.lost.wiped"
   },
   "set1": {
    "type": "scene",

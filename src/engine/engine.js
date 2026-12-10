@@ -26,6 +26,7 @@ export class Game {
       (n.post || []).filter(p => this.shows(p)).forEach(p => this.say(p.thread, { k: p.k, from: id }, n.time));
       if (n.until?.item) delete this.s.opened[n.until.item];   // 앞 화에서 열어 본 항목이라도, 이 장면에서는 새로 열어야 넘어간다
     }
+    if (n.until?.more) this.s.since = [];                      // more: 이 장면에 들어온 뒤에 열어 본 것만 센다
     this.s.node = id;
     this.s.seen[id] = true;
     return n;
@@ -63,8 +64,8 @@ export class Game {
   forgetAfter(id) {
     const after = new Set(), queue = [id];
     while (queue.length) {
-      for (const c of this.node(queue.shift()).choices || []) {
-        if (c.to !== id && !after.has(c.to)) { after.add(c.to); queue.push(c.to); }
+      for (const to of nextOf(this.node(queue.shift()))) {
+        if (to !== id && !after.has(to)) { after.add(to); queue.push(to); }
       }
     }
     after.forEach(x => delete this.s.seen[x]);
@@ -84,9 +85,17 @@ export class Game {
     const c = cs.find(x => x.open === appId) || cs.find(x => x.open === '*' && !x.except?.includes(appId));
     return c ? this.choose(c.i) : null;
   }
-  // 장면의 앱에서 홈·뒤로로 나갈 때, 나가기 선택지(leave)가 있으면 고른다.
-  leaveApp() {
-    const c = this.s.node && this.visibleChoices().find(x => x.leave);
+  // 앱에서 홈·뒤로로 나갈 때. 둘러보기 조건(until.more·leave)이 찼으면 다음 일이 오고,
+  // 장면의 앱에서 나가는 것이면 나가기 선택지(leave)를 고른다. 해당 없으면 null.
+  leaveApp(appId) {
+    if (!this.s.node) return null;
+    const n = this.node(), u = n.until;
+    if (u && ((u.leave && u.leave === appId) || (u.more && (this.s.since || []).length >= u.more))) {
+      const alt = (n.alt || []).find(a => this.shows(a));      // alt: 조건이 맞으면 to 대신 가는 곳
+      return this.enter(alt ? alt.to : n.to);
+    }
+    if (appId !== n.app?.id) return null;
+    const c = this.visibleChoices(n).find(x => x.leave);
     return c ? this.choose(c.i) : null;
   }
   // 저장 영상을 끝까지 봤다. 장면의 영상을 다 보면 watch 선택지로 넘어간다.
@@ -98,6 +107,7 @@ export class Game {
   // 폰에서 헤매고 있을 때 눈짓할 앱. 없으면 null.
   stuckTarget(n) {
     if (n.until?.item) return this.item(n.until.item)?.app || 'sms';
+    if (n.until?.more) return n.until.leave ? null : 'photos';     // leave 가 있는 틈은 무엇을 할지 눈짓하지 않는다
     if (n.until) {
       const heard = Object.values(this.s.opened).filter(a => a === 'vmail').length;
       return heard < n.until.vmail ? 'vmail' : 'sms';
@@ -164,8 +174,14 @@ export class Game {
     const it = this.item(id);
     if (it && (this.phone === 'temp' || this.s.node && this.node().until?.item === id)) this.s.opened[id] = it.app;   // 도윤의 폰에서는 장면이 기다리는 항목만 센다
     const n = this.s.node && this.node();
+    if (n?.until?.more) {                                          // 여기서는 세기만 하고, 홈으로 나올 때 넘어간다
+      if (it && !this.s.since.includes(id)) this.s.since.push(id);
+      return null;
+    }
     return n?.until && this.enough(n.until) ? this.enter(n.to) : null;
   }
+  // 소리 모드: 진동이면 벨소리가 밖으로 새지 않는다
+  setVibrate(on) { this.s.flags.vibrate = !!on; }
   enough(until) {
     if (until.item) return !!this.s.opened[until.item];            // item: 그 항목 하나를 열어 보면
     if (until.read && !this.s.opened[until.read]) return false;   // read: 꼭 열어 봐야 하는 대화
@@ -231,6 +247,9 @@ export class Game {
     return this.memo = { seen, size: ids.length, recs };
   }
 }
+
+// 장면에서 갈 수 있는 모든 곳
+export const nextOf = n => [...(n.choices || []).map(c => c.to), n.to, ...(n.alt || []).map(a => a.to), n.ask?.to, ...(n.ask?.routes || []).map(r => r.to)].filter(Boolean);
 
 // 모든 항목을 id 로 찾을 수 있게: 목록 항목, 대화, 대화 속 문자.
 function indexItems(phones) {

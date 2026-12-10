@@ -40,7 +40,7 @@ for (const [name, p] of Object.entries(phones)) {
 }
 
 const allIds = new Set(eps.flatMap(f => Object.keys(loadEp(f.replace('.json', '')).nodes)));   // 결산은 앞 화의 장면도 가리킨다
-const allFlags = new Set(), flagUses = [];
+const allFlags = new Set(['vibrate']), flagUses = [];     // vibrate 는 설정 앱의 소리 모드가 세운다
 const owner = {};
 for (const f of eps) {
   const d = loadEp(f.replace('.json', ''));
@@ -55,7 +55,7 @@ for (const f of eps) {
     const id = q.shift(); if (reach.has(id)) continue; reach.add(id);
     const n = N[id]; if (!n) { err(`${d.id} 없는 장면 참조: ${id}`); continue; }
     (n.choices || []).forEach(c => q.push(c.to));
-    [n.back, n.to, n.ask?.to, ...(n.ask?.routes || []).map(r => r.to)].filter(Boolean).forEach(x => q.push(x));
+    [n.back, n.to, ...(n.alt || []).map(a => a.to), n.ask?.to, ...(n.ask?.routes || []).map(r => r.to)].filter(Boolean).forEach(x => q.push(x));
   }
   Object.keys(N).forEach(id => { if (!reach.has(id)) warn(`${d.id} 도달 불가 장면: ${id}`); });
   // 장면별 검사
@@ -63,7 +63,9 @@ for (const f of eps) {
     if (n.type === 'scene' && !(n.choices || []).length) err(`${d.id}.${id} 선택지 없는 scene`);
     (n.lines || []).forEach(l => need(l.k));
     (n.choices || []).forEach(c => { need(c.k); if (BANNED.test(dict[c.k] || '')) err(`${d.id}.${id} 선택지에 정답·실패 암시 문구: ${dict[c.k]}`); });
-    if (n.type === 'fail') { if (!N[n.back]) err(`${d.id}.${id} 복귀 장면 없음`); }
+    if (n.type === 'fail') { if (!N[n.back]) err(`${d.id}.${id} 복귀 장면 없음`); if (!n.lost) err(`${d.id}.${id} 실패 장면에는 lost(무엇을 잃었나) 문구가 필요하다`); else need(n.lost); }
+    (n.alt || []).forEach(a => { if (!N[a.to]) err(`${d.id}.${id} alt 의 없는 장면: ${a.to}`); (a.need || []).forEach(f => flagUses.push([`${d.id}.${id} alt`, f])); });
+    if (n.heart !== undefined && ![1, 2, 3].includes(n.heart)) err(`${d.id}.${id} heart 는 1~3`);
     if (n.type === 'episodeEnd') { need(n.title); need(n.body); }
     const at = `${d.id}.${id}`;
     (n.clips || []).forEach(c => {
@@ -83,6 +85,7 @@ for (const f of eps) {
       if (n.until) {
         const have = Object.values(items).filter(a => a === 'vmail').length;
         if (n.until.item ? !items[n.until.item] : n.until.vmail > have) err(`${at} until 을 채울 수 없다`);
+        if (n.until.leave && !APP_IDS.has(n.until.leave)) err(`${at} 없는 앱: ${n.until.leave}`);
         if (!N[n.to] || (n.until.read && !threadIds.has(n.until.read))) err(`${at} until 을 채울 수 없다`);
       }
     }
@@ -120,7 +123,6 @@ for (const f of eps) {
       if ((c.tap || c.auto || c.leave) && cs.length !== 1) err(`${d.id}.${id} tap/auto/leave 는 선택지가 하나일 때만`);
       if (c.hangup?.label) need(c.hangup.label);
       if (c.linger && !(c.leave && n.app?.thread)) err(`${d.id}.${id} linger 는 대화창 장면의 leave 선택지에만`);
-      if (c.hangup?.then) need(c.hangup.then.name);
     });
     if (n.type === 'scene' && !n.call && !n.app && !n.ring && cs.length === 1 && !cs[0].tap && !cs[0].open) err(`${d.id}.${id} 이야기 화면의 하나뿐인 선택지는 버튼으로 두지 않는다 (tap 또는 open)`);
     if (n.remoteEnd && !(cs.length === 1 && cs[0].hangup)) err(`${d.id}.${id} remoteEnd 는 hangup 이 있는 선택지 하나가 필요하다`);
@@ -173,10 +175,13 @@ for (const f of eps) {
           seenChain.add(c.to);
           let steps = 1, cur = c.to, ok = true;
           while (true) {
-            const cn = N[cur]; if (!cn || cn.choices?.length !== 1 || !(cn.choices[0].tap || cn.ring)) { ok = false; break; }
-            const nxt = cn.choices[0].to; if (N[nxt]?.type === 'fail') break; steps++; cur = nxt;
+            const cn = N[cur];
+            // 수신 화면은 거절 쪽을 따라간다(받기를 같이 둘 수 있다). 그 밖의 단계는 눌러 넘기는 선택지 하나.
+            const step = cn?.ring ? cn.choices?.[cn.ring.d] : cn?.choices?.length === 1 && cn.choices[0].tap ? cn.choices[0] : null;
+            if (!step) { ok = false; break; }
+            const nxt = step.to; if (N[nxt]?.type === 'fail') break; steps++; cur = nxt;
           }
-          if (!ok) err(`${d.id} 연쇄 ${c.to}: 단계마다 눌러 넘기는 선택지 하나(수신 화면은 버튼 하나)만 둔다`);
+          if (!ok) err(`${d.id} 연쇄 ${c.to}: 단계마다 눌러 넘기는 선택지 하나만 둔다(수신 화면은 거절 선택지 필수)`);
           if (steps < 2 || steps > 3) err(`${d.id} 연쇄 ${c.to}: ${steps}단계 (2~3단계여야 함)`);
         }
       }

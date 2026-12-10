@@ -74,10 +74,10 @@
 #game.pov .say .words::before{content:'“'}
 #game.pov .say .words::after{content:'”'}
 #game.pov .l .who{color:#7d838a;text-align:left;margin-bottom:2px}
-#game.pov .fail{background:#3b1b1a;border-radius:16px;font-family:inherit;font-size:1em;padding:16px;border-left:0}
-#game.pov .fail b{color:#f28b82}
-#game.pov .fail .wipe{display:block;height:4px;border-radius:2px;margin-top:14px;background:linear-gradient(#f28b82,#f28b82) left/0 100% no-repeat #5a2a28;animation:wipe 4s linear forwards}
-@keyframes wipe{to{background-size:100% 100%}}
+/* 실패 화면: 석 달 뒤 */
+#game.pov .l.later{margin-top:2.4em}
+#log .ncard{margin:.4em 0 1.6em;animation:in .6s}
+#game.pov .l.lost{font-size:1.25em;color:#f28b82}
 #game.pov #choices{padding:10px 30px 22px;max-height:46%}
 #game.pov .ch{background:transparent;border:1px solid #5f6368;color:#cfd2d6}
 

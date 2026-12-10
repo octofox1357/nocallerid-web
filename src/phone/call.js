@@ -5,6 +5,7 @@ import { icon } from './icons.js';
 import { playQueue, playing, stop as stopVoice } from '../audio/audio.js';
 import { createCallTimer } from './clock.js';
 import { showRing, showHangup } from './overlays.js';
+import { card } from './notify.js';
 
 export function createCallScreen(ctx) {
   const { game } = ctx;
@@ -98,10 +99,13 @@ export function createCallScreen(ctx) {
   });
 
   function fail(n) {
-    const d = el('div', 'fail l');
-    // 실패는 설명하지 않는다: 폰이 지워지는 것으로 끝난다
-    d.append(el('b', '', t('fail.label')), el('br'), document.createTextNode(t('fail.wiped')), el('i', 'wipe'));
-    log.append(d);
+    // 실패는 하린을 놓치는 것이다: 무엇을 잃었는지, 석 달 뒤에 온 문자, 그 결과
+    log.append(
+      el('p', 'l narr', t(n.lost)),
+      el('p', 'l caption later', t('fail.later')),
+      card('sms', t('fail.mom'), t('fail.from')),
+      el('p', 'l narr lost', t('fail.title')),
+    );
     buttons([{ label: t('fail.back'), pick: () => ctx.go(game.goBack()) }]);
   }
   function episodeEnd(n) {
@@ -148,7 +152,7 @@ export function createCallScreen(ctx) {
     const choices = game.visibleChoices(n);
     if (n.ring) {
       lines(n);
-      showRing(n, choices, i => choiceItem(choices.find(c => c.i === i)).pick(), game.linesOf(n));
+      showRing(n, choices, i => choiceItem(choices.find(c => c.i === i)).pick(), game.linesOf(n), game.phone === 'temp' && !!game.s.flags.vibrate);
       speak(n);
       return;
     }

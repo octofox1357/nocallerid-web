@@ -1,5 +1,5 @@
 // 문자 앱: 대화 목록과 대화창. 답장 선택지가 아래에 붙는다. 보내기 안내는 첫 번째는 ui.js 의 띠, 그 뒤로는 대화창의 작은 글.
-import { $, el } from '../phone/dom.js';
+import { $, el, backButton } from '../phone/dom.js';
 import { avatar } from '../phone/avatar.js';
 import { t } from '../i18n/i18n.js';
 import { day, hm } from '../phone/clock.js';
@@ -29,7 +29,7 @@ export function messagesApp(ctx) {
   }
 
   function conversation(w, th) {
-    const back = el('button', 'back', t('sms.back'));
+    const back = backButton(t('sms.back'));
     back.onclick = () => { if (leaving()) { ctx.leave('sms'); return; } state.thread = null; render(); };
     const head = el('div', 'thead');
     head.append(back, el('p', 'threadname', t(th.name)));

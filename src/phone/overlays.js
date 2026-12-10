@@ -39,14 +39,13 @@ export function showHangup(h, next) {
   sfx('callEnd');
   buzz(30);
   ov.classList.add('on');
-  // then: 이어서 보여 줄 화면 (예: 다시 걸었지만 연결 안 됨)
-  ov.onclick = () => { ov.classList.remove('on'); if (h.then) showHangup(h.then, next); else next(); };
+  ov.onclick = () => { ov.classList.remove('on'); next(); };
 }
 
 export const hideRing = () => { $('incoming').classList.remove('on'); $('side').onclick = null; $('device').classList.remove('ringing'); };
 
 // n.ring 의 a(받기)·d(거절)·m(무음)은 선택지 번호다. onPick 에 그 번호를 넘긴다.
-export function showRing(n, choices, onPick, lines = n.lines || []) {
+export function showRing(n, choices, onPick, lines = n.lines || [], vibrate = false) {
   const r = n.ring;
   const pick = i => { if (!choices.some(c => c.i === i)) return; hideRing(); stopRing(); onPick(i); };
   const above = lines.filter(l => l.kind !== 'say');
@@ -69,5 +68,5 @@ export function showRing(n, choices, onPick, lines = n.lines || []) {
   $('side').onclick = r.m == null ? null : () => pick(r.m);
   $('device').classList.toggle('ringing', r.m != null);
   $('incoming').classList.add('on');
-  ring();
+  ring(vibrate);
 }

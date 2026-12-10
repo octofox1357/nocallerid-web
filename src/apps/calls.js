@@ -1,5 +1,5 @@
 // 전화 앱: 최근 기록과 녹취.
-import { $, el } from '../phone/dom.js';
+import { $, el, backButton } from '../phone/dom.js';
 import { icon } from '../phone/icons.js';
 import { avatar } from '../phone/avatar.js';
 import { t } from '../i18n/i18n.js';
@@ -56,7 +56,7 @@ export function callsApp(ctx) {
     });
   }
   function detail(w, c) {
-    const back = el('button', 'back', t('calls.back'));
+    const back = backButton(t('calls.back'));
     back.onclick = close;
     const head = el('div', 'who-head');
     const info = el('div', 'grow');

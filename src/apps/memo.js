@@ -1,5 +1,5 @@
 // 메모 앱: 목록과 내용.
-import { $, el } from '../phone/dom.js';
+import { $, el, backButton } from '../phone/dom.js';
 import { icon } from '../phone/icons.js';
 import { t } from '../i18n/i18n.js';
 import { day, dayTime } from '../phone/clock.js';
@@ -14,7 +14,7 @@ export function memoApp(ctx) {
     const w = $('memo').querySelector('.body');
     const list = game.list('memo'), open = list.find(m => m.id === state.memo);
     if (open) {
-      const back = el('button', 'back', t('memo.back'));
+      const back = backButton(t('memo.back'));
       back.onclick = close;
       const paper = el('div', 'paper');
       paper.append(el('h4', '', t(open.k)), el('small', '', dayTime(open.at)), el('p', '', t(open.body)));

@@ -1,5 +1,5 @@
 // 사진 앱: 최근 항목과 최근 삭제된 항목. 날짜·장소는 크게 열어야 보인다(촬영일이 비밀번호 단서).
-import { $, el } from '../phone/dom.js';
+import { $, el, backButton } from '../phone/dom.js';
 import { icon } from '../phone/icons.js';
 import { t } from '../i18n/i18n.js';
 import { dateLabel, hm } from '../phone/clock.js';
@@ -37,7 +37,7 @@ export function photosApp(ctx) {
     const w = $('photos').querySelector('.body');
     const all = game.list('photos'), deleted = all.filter(p => p.deleted);
     if (state.album === 'deleted') {
-      const back = el('button', 'back', t('photos.back'));
+      const back = backButton(t('photos.back'));
       back.onclick = () => { state.album = null; render(); };
       w.replaceChildren(back, grid(deleted));
       return;

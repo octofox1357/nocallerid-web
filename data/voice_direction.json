@@ -31,11 +31,6 @@
   "tags": "[calm] [casual]",
   "fx": "clone"
  },
- "ep1_fv_0d": {
-  "v": "harin",
-  "tags": "[calm] [quiet]",
-  "fx": "clone"
- },
  "ep1_p1_0c": {
   "v": "man",
   "tags": "[friendly] [calm]",
@@ -46,7 +41,7 @@
   "tags": "[friendly] [casual]",
   "fx": "line_noise"
  },
- "ep1_p2_4d": {
+ "ep1_p2_4e": {
   "v": "man",
   "tags": "[friendly] [calm]",
   "fx": "line_noise"
@@ -71,7 +66,7 @@
   "tags": "[quiet] [cold]",
   "fx": "door"
  },
- "ep1_vme_0": {
+ "ep1_vme_1": {
   "v": "doyun",
   "tags": "[tired] [sighs]",
   "fx": "none"
@@ -86,11 +81,6 @@
   "tags": "[friendly] [casual]",
   "fx": "line_noise"
  },
- "ep1_p1h_1": {
-  "v": "man",
-  "tags": "[friendly] [casual]",
-  "fx": "line_noise"
- },
  "ep1_p2s_1": {
   "v": "man",
   "tags": "[friendly] [evasive]",
@@ -99,16 +89,6 @@
  "ep1_doorverify_1": {
   "v": "man",
   "tags": "[casual] [evasive]",
-  "fx": "line_noise"
- },
- "ep1_fvt_1": {
-  "v": "harin",
-  "tags": "[calm] [quiet]",
-  "fx": "clone"
- },
- "ep1_doorcall_1p": {
-  "v": "man",
-  "tags": "[casual] [annoyed]",
   "fx": "line_noise"
  },
  "ep2_call_0": {
@@ -330,5 +310,50 @@
   "v": "harin",
   "fx": "none",
   "tags": "[tired] [quiet]"
+ },
+ "ep1_fv_0e": {
+  "v": "harin",
+  "tags": "[calm] [quiet]",
+  "fx": "clone"
+ },
+ "ep1_fvt_1b": {
+  "v": "harin",
+  "tags": "[calm] [quiet]",
+  "fx": "clone"
+ },
+ "ep1_p1h_1b": {
+  "v": "man",
+  "tags": "[friendly] [casual]",
+  "fx": "line_noise"
+ },
+ "ep1_loud_a": {
+  "v": "man",
+  "tags": "[friendly] [calm]",
+  "fx": "line_noise"
+ },
+ "ep1_loud_b": {
+  "v": "man",
+  "tags": "[quiet] [cold]",
+  "fx": "door"
+ },
+ "ep1_take_0": {
+  "v": "man",
+  "tags": "[quiet] [cold]",
+  "fx": "none"
+ },
+ "ep1_in_none": {
+  "v": "man",
+  "tags": "[whispers]",
+  "fx": "none"
+ },
+ "ep1_in_leave": {
+  "v": "man",
+  "tags": "[annoyed] [quiet]",
+  "fx": "none"
+ },
+ "ep1_in_siren": {
+  "v": "man",
+  "tags": "[angry] [whispers]",
+  "fx": "none"
  }
 }

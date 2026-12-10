@@ -15,6 +15,7 @@
 - 장면의 `post: [{thread,k,need?}]` 는 처음 들어갈 때 그 대화에 상대의 말을 쌓는다(`need` 의 플래그가 다 있을 때만). 문자의 `after` 는 그 장면을 본 뒤에 보인다.
 - `type: "explore"`: 폰을 자유롭게 보는 장면. 나가는 방법은 셋 중 하나다.
   - `until: {vmail, other, any, read?}` + `to`: 음성 메시지와 다른 항목을 그만큼 열거나, 무엇이든 any 개를 열면 넘어간다. `read` 의 대화는 그 전에 꼭 열어 봐야 한다. 보던 화면과 소리는 그대로다.
+  - `until: {more: n, leave?: 앱}` + `to`: 이 장면에서 항목을 n개 연 뒤(다시 열어도 센다) **홈으로 나올 때** 넘어간다. `leave` 앱에서 나와도 넘어간다. 타이머 없이 "잠시 뒤"를 만드는 방법이다. `alt: [{need, to}]` 는 조건이 맞으면 `to` 대신 간다.
   - `ask: {thread, accept[], to, yes, no[{ids|app,k}], other, hints[], f}`: 상대가 증거를 묻는다. 통화 항목 ID 는 `rec_<녹취 id>`.
   - 선택지 `reply`(대화창 답장) 또는 `code`(번호 입력).
 - 선택지 `open: "*"` 는 따로 적지 않은 모든 앱이다. `except` 에 적은 앱은 빼서, 눌러도 장면이 넘어가지 않고 그냥 열린다.
@@ -50,9 +51,11 @@
 - 장면 줄·녹취 줄은 `need`/`not`(플래그 배열)으로 조건부로 보인다. 읽는 곳은 `game.linesOf(n)` 하나뿐이다(대사·cue·녹취·벨 화면). 플래그는 어떤 선택지의 `f` 로 세워져야 한다(validate.mjs 가 검사). 실패로 되돌아가면 지워지는 구간으로 들어가는 선택지의 `f` 는 함께 지워진다. `episodeEnd` 의 `tally: [{k, seen:<장면 id>} | {k, watch:[영상 id…]}]` 는 끝 화면에 "눈썰미 N / M" 결산을 그린다(저장하는 값 없음: `s.seen`, `s.watched` 에서 계산).
 - 보존: 폰 항목과 대화 속 문자의 `gone`(그 장면을 본 뒤 사라짐, 배열 가능)에 `keep: <플래그>` 를 달면 그 플래그가 있을 때(폰 밖으로 보내 둔 것) 사라지지 않는다. 사서함 항목의 `dead: true` 는 지워진 메시지의 자리표시(재생·보내기 없음, 안 읽은 수에도 안 센다). `ask.routes` 항목에도 `need`/`not` 이 된다. routes 가 `any` 로 끝나지 않으면 맞지 않는 보내기는 `no`/`other`/`hints` 로 되묻는다(`ask.other` 필요). 결산 항목은 `{k, flag}` 도 된다. 알림 `notify` 도 `need`/`not`. 장면 `stopped`(HomeEye 의 "녹화 꺼짐" 안내를 바꾸는 문구 키)와 `episodeEnd.nextLabel`(다음 화 버튼 문구 키).
 - 장면 줄 kind 는 아래 "줄 종류" 다섯 가지뿐이다. 선택지 {k,to,once?,need?,f?,open?,toggle?,code?,reply?,say?,hangup?}. 선택지에 정답·실패 암시 문구 금지(validate.mjs 가 검사).
-- 실패 연쇄: 2~3 단계 scene(눌러 넘김, 수신 화면은 버튼 하나) → type=fail(back). 실패 화면은 폰이 초기화되는 모습뿐이고 이유를 설명하지 않는다. 무엇을 골라도 같은 결과인 선택지는 어디에도 두지 않는다.
+- 실패 연쇄: 2~3 단계 scene(눌러 넘김, 수신 화면은 거절·받기) → type=fail(back). 실패 화면은 무엇을 잃었는지(`lost` 문구) → "3개월 뒤" → 어머니의 문자 → "하린은 찾지 못했다". 무엇을 골라도 같은 결과인 선택지는 어디에도 두지 않는다.
 - 통화 녹취: 장면의 rec {id, contact, head, lines[], missed}. lines[] 는 {k, who?}: who 는 me(나) 또는 peer(상대), 말이 아닌 줄은 생략. 녹취는 저장하지 않고 방문한 장면에서 계산하므로(rec.contact 는 발신 표시 이름일 뿐, 연락처 목록은 phone.json 뿐) 장면 ID 는 에피소드끼리 겹치면 안 된다.
 - 음성: assets/voice/ko/<v>.mp3. 감정 지시 data/voice_direction.json, 화자-보이스 data/voice_cast.json.
+- 설정 앱의 소리 모드(벨소리/진동)는 언제든 바꿀 수 있고 `flags.vibrate` 에 남는다. 임시 폰의 수신 화면은 진동이면 벨소리 대신 진동음을 낸다.
+- 장면의 `heart: 1|2|3`: 심장 소리가 반복되고 화면 가장자리가 붉게 뛴다(숫자가 클수록 빠르다). 값이 없는 장면에서 멎는다.
 - 시간제한 없음: 코드에 타이머 금지(validate.mjs 검사). setInterval 은 src/phone/clock.js(시계·통화 시간)와 src/audio/audio.js(벨 진동)만 예외.
 - tools: validate.mjs(규칙 검사 + docs/LINES.md 생성), walkthrough.mjs(tools/winning_paths.json 정답 경로 재생), gen_voice.py(Mac에서 실행), convert_textgame.mjs(일회용 변환기; 이후 data/ep1.json 은 직접 수정본이라 다시 돌리지 말 것).
 - 미리보기: file:// 로 열 때 fetch 가 막히므로 로컬 서버(python3 tools/serve.py) 또는 호스팅 필요.

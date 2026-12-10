@@ -73,13 +73,32 @@ def drawer():
     return slide + 0.5 * knock
 
 
-def wheels():
-    x = t(2.4)
-    roll = lowpass(rng.standard_normal(len(x)), 500) * 3
-    for at in np.arange(0.15, 2.2, 0.17):           # 마루 틈마다 덜컥
+def vibrate():
+    out = np.zeros(int(SR * 2.0))
+    x = t(0.4)
+    env = np.clip(np.minimum(x / 0.02, (0.4 - x) / 0.03), 0, 1)
+    for at in (0.0, 0.6):                           # 웅- 웅-, 나무에 닿아 덜덜
+        motor = lowpass(np.sign(np.sin(2 * np.pi * 150 * x)) * (0.7 + 0.3 * np.sin(2 * np.pi * 31 * x)), 900)
+        rattle = lowpass(rng.standard_normal(len(x)), 2500)
         i = int(SR * at)
-        roll[i:i + 900] += rng.standard_normal(900) * np.exp(-np.arange(900) / 160) * 0.8
-    return roll * np.sin(np.pi * x / x[-1]) ** 0.6
+        out[i:i + len(x)] += (motor + 0.8 * rattle) * env
+    return out
+
+
+def siren():
+    x = t(3.0)
+    tone = np.sin(2 * np.pi * np.cumsum(np.where(x % 1.0 < 0.5, 770, 960)) / SR)
+    return lowpass(tone, 900) * np.linspace(0.15, 1.0, len(x))     # 멀리서 가까워진다
+
+
+def heart(period):
+    out = np.zeros(int(SR * period))
+    x = t(0.16)
+    for at, amp in ((0.0, 1.0), (min(0.22, period * 0.3), 0.7)):    # 쿵-쿵
+        thud = (np.sin(2 * np.pi * 58 * x) + 0.45 * np.sin(2 * np.pi * 116 * x)) * np.exp(-24 * x)
+        i = int(SR * at)
+        out[i:i + len(x)] += amp * thud
+    return out
 
 
 def save(name, x, peak):
@@ -97,4 +116,8 @@ if __name__ == '__main__':
     save('ironDoor', iron_door(), 0.5)
     save('breath', breath(), 0.6)
     save('drawer', drawer(), 0.5)
-    save('wheels', wheels(), 0.5)
+    save('vibrate', vibrate(), 0.6)
+    save('siren', siren(), 0.4)
+    save('heart1', heart(1.1), 0.6)
+    save('heart2', heart(0.8), 0.75)
+    save('heart3', heart(0.55), 0.9)

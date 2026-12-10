@@ -1,7 +1,7 @@
 // 화면 조립: 모듈을 연결하고, 장면 이동(go)과 다시 시작(restart)을 맡는다.
 import { $ } from './dom.js';
 import { t } from '../i18n/i18n.js';
-import { stop as stopVoice, stopRing } from '../audio/audio.js';
+import { stop as stopVoice, stopRing, heartbeat } from '../audio/audio.js';
 import { renderStatus } from './statusbar.js';
 import { showBanner } from './notify.js';
 import { icon } from './icons.js';
@@ -26,8 +26,7 @@ export function mountUI(game, store) {
   const sceneView = () => ctx.state.node?.app?.id || (game.waitsAtHome(ctx.state.node) ? 'home' : 'game');
   // 그 화면에서 나가는 것이 이야기 진행이면 처리하고 true
   function leave(view) {
-    if (view !== ctx.state.node?.app?.id) return false;
-    const next = game.leaveApp();
+    const next = game.leaveApp(view);
     if (next) { router.show('game'); go(next); }
     return !!next;
   }
@@ -96,6 +95,8 @@ export function mountUI(game, store) {
     $('phone').dataset.phone = game.phoneOf(n);
     if (!quiet) stopVoice();
     stopRing();
+    heartbeat(n.heart || 0);
+    $('phone').dataset.heart = n.heart || '';    // 화면 가장자리도 같은 빠르기로 뛴다
     hideSheet();
     if (!(n.call && ctx.state.node?.call)) call.clear();   // 통화만 이어서 쌓는다
     if (!quiet) ctx.state.openCall = null;
