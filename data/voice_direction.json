@@ -11,10 +11,10 @@
   "fx": "clone",
   "long_tags": ""
  },
- "ep1_vorder_0": {
-  "v": "caller",
+ "ep1_vorder_1": {
+  "v": "man",
   "tags": "[casual]",
-  "fx": "none"
+  "fx": "line_noise"
  },
  "ep1_p1_2c": {
   "v": "man",

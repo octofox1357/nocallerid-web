@@ -21,7 +21,7 @@ for (const [name, p] of Object.entries(phones)) {
   p.apps.forEach(a => { if (!APP_IDS.has(a)) err(`phone.${name} 없는 앱: ${a}`); });
   p.contacts.forEach(c => pneed('contact.' + c));
   (p.vmail || []).forEach(m => {
-    addItem(m.id, 'vmail'); pneed(m.k); pneed(m.from);
+    addItem(m.id, 'vmail'); pneed(m.k); pneed(m.from); if (m.bg) pneed(m.bg);
     if (!dict['who.' + m.who]) err(`phone ${m.id} 화자 이름 없음: ${m.who}`);
     if (m.who === 'me' && m.v && m.id !== 'vm_me') err(`phone ${m.id} '나'(도윤) 음성은 vm_me 사서함에만 허용`);
   });

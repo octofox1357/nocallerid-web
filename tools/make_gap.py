@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
-"""2화 끝 사서함(ep2_gap_0): post_all.py 가 만든 목소리 위에 다리를 건너는 열차 소리를 깔아 6초로 만든다.
-사용: python3 tools/post_all.py ep2_gap_0 && python3 tools/make_gap.py   (numpy, ffmpeg 필요)
-목소리는 회선 잡음이 없다(fx none): 흉내 낸 목소리와 구별되는 단서."""
-import subprocess, wave
+"""사서함 두 개에 다리를 건너는 열차 소리를 깐다: post_all.py 가 만든 목소리 위에 섞는다. 같은 소리라서 "같은 곳"이라는 단서가 된다.
+사용: python3 tools/post_all.py <ID> && python3 tools/make_gap.py <ID>   (numpy, ffmpeg 필요. ID 생략 시 ep2_gap_0)
+ep2_gap_0 의 목소리는 회선 잡음이 없다(fx none): 흉내 낸 목소리와 구별되는 단서."""
+import subprocess, sys, wave
 from pathlib import Path
 import numpy as np
 
 SR = 44100
 ROOT = Path(__file__).resolve().parent.parent
-VOICE = ROOT / 'assets/voice/ko/ep2_gap_0.mp3'
-TOTAL, AT = 6.0, 1.9          # 전체 길이, 목소리가 시작하는 초
+# 전체 길이, 목소리가 시작하는 초, 목소리·열차 크기, 열차가 가장 가까운 지점(전체 길이에 대한 비율)
+MIX = {
+    'ep2_gap_0':    dict(total=6.0, at=1.9, voice=1.4, train=1.0,  peak=0.5),
+    'ep1_vorder_1': dict(total=9.0, at=0.5, voice=1.2, train=0.35, peak=0.82),   # 말하는 동안은 작게, 말이 끝난 뒤에 열차가 또렷해진다
+}
+ID = sys.argv[1] if len(sys.argv) > 1 else 'ep2_gap_0'
+M = MIX[ID]
+VOICE = ROOT / f'assets/voice/ko/{ID}.mp3'
+TOTAL, AT = M['total'], M['at']
 rng = np.random.default_rng(23)
 
 
@@ -30,7 +37,8 @@ def decode(path):
 
 def train(n):
     x = np.arange(n) / SR
-    env = np.sin(np.pi * np.clip(x / TOTAL, 0, 1)) ** 2                    # 멀리서 다가왔다 멀어진다
+    pos = np.clip(x / TOTAL, 0, 1) ** (np.log(0.5) / np.log(M['peak']))
+    env = np.sin(np.pi * pos) ** 2                                           # 멀리서 다가왔다 멀어진다
     rumble = lowpass(rng.standard_normal(n), 140) * 9 * env
     clack = np.zeros(n)
     beat = 0.0
@@ -46,11 +54,11 @@ def train(n):
 n = int(SR * TOTAL)
 if float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(VOICE)],
                         capture_output=True, text=True).stdout) > TOTAL - 1:
-    raise SystemExit('이미 섞인 파일이다: 먼저 python3 tools/post_all.py ep2_gap_0 을 돌린다')
+    raise SystemExit(f'이미 섞인 파일이다: 먼저 python3 tools/post_all.py {ID} 을 돌린다')
 voice = decode(VOICE)
-out = train(n)
+out = train(n) * M['train']
 start = int(SR * AT)
-out[start:start + len(voice)] += voice[:n - start] * 1.4
+out[start:start + len(voice)] += voice[:n - start] * M['voice']
 out /= max(1.0, np.abs(out).max() * 1.1)
 tmp = ROOT / 'build_gap.wav'
 with wave.open(str(tmp), 'wb') as w:

@@ -19,11 +19,12 @@
   "vmail": [
    {
     "id": "vm_order",
-    "from": "ph.vm.unknown",
+    "from": "ph.num.repair",
     "at": "2026-10-24T19:12",
     "k": "ph.vm_order",
     "who": "man",
-    "v": "ep1_vorder_0"
+    "v": "ep1_vorder_1",
+    "bg": "ph.vm.train"
    },
    {
     "id": "vm_me",
@@ -48,6 +49,7 @@
     "k": "ph.vm_gap",
     "who": "woman",
     "v": "ep2_gap_0",
+    "bg": "ph.vm.train",
     "after": "e2_gap",
     "gone": "e3_wipe",
     "keep": "kept_vm"

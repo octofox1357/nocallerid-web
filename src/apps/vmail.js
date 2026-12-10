@@ -15,13 +15,15 @@ export function vmailApp(ctx) {
     const box = el('div', 'vm');
     const heard = () => !!m.dead || !!game.s.opened[m.id];   // dead: 지워진 메시지의 자리표시
     const text = el('p', '', t(m.k));
-    text.hidden = !heard();
+    const lines = m.bg ? [text, el('p', 'vm-bg', t(m.bg))] : [text];   // bg: 말 말고 들리는 소리. 소리를 꺼 놓아도 단서를 놓치지 않게
+    const show = on => lines.forEach(p => { p.hidden = !on; });
+    show(heard());
     const who = el('b', '', t(m.from));
     who.append(el('small', '', dayTime(m.at)));
     box.append(who);
     if (!heard()) box.classList.add('new');
     const reveal = () => {
-      text.hidden = false;
+      show(true);
       box.classList.remove('new');
       ctx.opened(m.id);
     };
@@ -31,7 +33,7 @@ export function vmailApp(ctx) {
     if (!m.v) {
       const read = el('button', 'mb', t('vmail.read'));
       read.onclick = () => { read.remove(); if (m.sfx) playQueue([{ sfx: m.sfx }]); reveal(); };
-      box.append(...(heard() ? [] : [read]), text);
+      box.append(...(heard() ? [] : [read]), ...lines);
       return { box };
     }
     const button = el('button', 'vm-play');
@@ -41,7 +43,7 @@ export function vmailApp(ctx) {
     track.append(bar);
     const head = el('div', 'vm-head');
     head.append(button, track, time);
-    box.append(head, text);
+    box.append(head, ...lines);
     const probe = new Audio(`assets/voice/${lang}/${m.v}.mp3`);
     probe.preload = 'metadata';
     probe.onloadedmetadata = () => { time.textContent = clock(probe.duration); };
