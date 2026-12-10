@@ -4,6 +4,7 @@ import { t } from '../i18n/i18n.js';
 import { hm, dateLabel } from '../phone/clock.js';
 import { icon } from '../phone/icons.js';
 import { unread } from '../phone/notify.js';
+import { sfx, buzz } from '../audio/sfx.js';
 
 // 어떤 앱이 깔려 있는지는 data/phone.json, 색과 자리는 여기.
 const LOOK = {
@@ -43,8 +44,24 @@ export function homeApp(ctx) {
     b.onclick = () => open(a);
     return b;
   }
+  // 벨소리가 위험한 장면(soundTile)에서는 홈에서 바로 진동으로 바꾼다. 바꾸면 설정에서 나온 것처럼 다음 일이 온다.
+  function soundTile() {
+    const tile = $('soundtile');
+    tile.style.display = state.node.soundTile && !game.s.flags.vibrate ? '' : 'none';
+    const text = el('span');
+    text.append(el('b', '', t('home.sound.ring')), el('small', '', t('home.sound.tap')));
+    tile.replaceChildren(icon('bell', 'ic'), text);
+    tile.onclick = () => {
+      game.setVibrate(true);
+      ctx.store.save(game.s);
+      sfx('vibrate');
+      buzz([200, 100, 200]);
+      ctx.leave(state.node.until.leave);
+    };
+  }
   function render() {
     if (!state.node) return;
+    soundTile();
     $('wt').textContent = hm(state.node.time);
     $('wd').textContent = `${dateLabel(state.node.time)} · ${t('phone.' + game.phone)}`;
     $('search').replaceChildren(icon('search'), el('span', '', t('home.search')));

@@ -120,5 +120,7 @@
  "fail.title": "하린은 찾지 못했다.",
  "set.mode": "소리 모드",
  "set.mode.ring": "벨소리",
- "set.mode.vibrate": "진동"
+ "set.mode.vibrate": "진동",
+ "home.sound.ring": "벨소리 켜짐",
+ "home.sound.tap": "눌러서 진동으로"
 }

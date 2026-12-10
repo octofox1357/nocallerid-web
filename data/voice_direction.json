@@ -355,5 +355,50 @@
   "v": "man",
   "tags": "[angry] [whispers]",
   "fx": "none"
+ },
+ "ep1_doorear_0": {
+  "v": "man",
+  "tags": "[friendly] [casual]",
+  "fx": "door"
+ },
+ "ep1_doorid_1": {
+  "v": "man",
+  "tags": "[friendly] [casual]",
+  "fx": "line_noise"
+ },
+ "ep1_doorverify_2": {
+  "v": "man",
+  "tags": "[friendly] [calm]",
+  "fx": "line_noise"
+ },
+ "ep1_loud_c": {
+  "v": "man",
+  "tags": "[friendly] [calm]",
+  "fx": "line_noise"
+ },
+ "ep1_loud_d": {
+  "v": "man",
+  "tags": "[friendly] [calm]",
+  "fx": "door"
+ },
+ "ep1_take_1": {
+  "v": "man",
+  "tags": "[friendly] [calm]",
+  "fx": "none"
+ },
+ "ep1_stairs_0": {
+  "v": "man",
+  "tags": "[friendly] [casual]",
+  "fx": "none"
+ },
+ "ep1_found_0": {
+  "v": "man",
+  "tags": "[surprised] [friendly]",
+  "fx": "none"
+ },
+ "ep1_found_1": {
+  "v": "man",
+  "tags": "[surprised] [friendly]",
+  "fx": "door"
  }
 }

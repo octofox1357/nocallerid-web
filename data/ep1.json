@@ -556,6 +556,7 @@
      "to": "doorring"
     }
    ],
+   "soundTile": true,
    "time": "2026-11-14T16:45",
    "batt": 21,
    "charging": true
@@ -574,13 +575,11 @@
   },
   "f5": {
    "type": "scene",
-   "heart": 2,
    "time": "2026-11-14T16:46",
    "batt": 21
   },
   "f5_1": {
    "type": "scene",
-   "heart": 3,
    "time": "2026-11-14T16:46",
    "batt": 21
   },
@@ -593,13 +592,11 @@
   },
   "f6": {
    "type": "scene",
-   "heart": 2,
    "time": "2026-11-14T16:46",
    "batt": 21
   },
   "f6_1": {
    "type": "scene",
-   "heart": 3,
    "time": "2026-11-14T16:46",
    "batt": 21
   },
@@ -767,13 +764,11 @@
   },
   "f7": {
    "type": "scene",
-   "heart": 2,
    "time": "2026-11-14T16:48",
    "batt": 21
   },
   "f7_1": {
    "type": "scene",
-   "heart": 3,
    "time": "2026-11-14T16:48",
    "batt": 21
   },
@@ -798,7 +793,6 @@
   },
   "f8_1": {
    "type": "scene",
-   "heart": 3,
    "time": "2026-11-14T16:50",
    "batt": 21
   },
@@ -849,8 +843,7 @@
   "f3_1": {
    "type": "scene",
    "time": "2026-11-14T16:53",
-   "batt": 20,
-   "heart": 3
+   "batt": 20
   },
   "f3_f": {
    "type": "fail",
@@ -874,8 +867,7 @@
   "f4_1": {
    "type": "scene",
    "time": "2026-11-14T16:53",
-   "batt": 20,
-   "heart": 3
+   "batt": 20
   },
   "f4_f": {
    "type": "fail",
@@ -898,7 +890,6 @@
   },
   "f9_1": {
    "type": "scene",
-   "heart": 3,
    "time": "2026-11-14T16:54",
    "batt": 20
   },
@@ -1194,7 +1185,7 @@
      "seen": "p1h"
     },
     {
-     "k": "ep1.t.knob",
+     "k": "ep1.t.ear",
      "seen": "doorear"
     },
     {
