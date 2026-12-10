@@ -35,10 +35,11 @@ export function settingsApp(ctx) {
     const n = state.node;
     if (!n) return;
     const choices = n.app?.id === 'settings' ? game.visibleChoices(n) : [];
+    const status = game.statusOf(n), mine = game.onStage();   // mine: 장면이 벌어지는 폰을 들고 있다
     const toggle = key => {
       const free = !!n.app?.free?.includes(key);
-      const done = isDone(n, key) || (free && !!state.flips[key]);
-      const on = key === 'air' ? done : !done && !(key === 'data' && isDone(n, 'air'));
+      const done = isDone(status, key) || (free && !!state.flips[key]);
+      const on = key === 'air' ? done : !done && !(key === 'data' && isDone(status, 'air'));
       const r = row(ICONS[key], t('setting.' + key), t(on ? 'setting.on' : 'setting.off'));
       r.classList.add('sw');
       if (on) r.classList.add('on');
@@ -55,8 +56,9 @@ export function settingsApp(ctx) {
     sound.append(el('i'));
     sound.onclick = () => { setSound(!soundOn()); render(); };
     // 소리 모드: 진동이면 전화가 와도 벨소리가 나지 않는다
-    const vibrate = !!game.s.flags.vibrate;
+    const vibrate = mine && !!game.s.flags.vibrate;
     const mode = row('bell', t('set.mode'), t(vibrate ? 'set.mode.vibrate' : 'set.mode.ring'));
+    mode.disabled = !mine;                  // 내 폰의 벨소리는 이야기에 나오지 않는다
     mode.onclick = () => {
       game.setVibrate(!vibrate);
       ctx.store.save(game.s);
@@ -71,7 +73,11 @@ export function settingsApp(ctx) {
       restart.onclick = ctx.restart;
     };
     // 이 폰이 밖으로 남긴 기록: 상대가 볼 수 있는 것은 이것뿐이다 (글로 경고하지 않고 기록만 보여 준다)
-    const conn = game.list('conn').map(c => row(c.icon || 'info', t(c.k), hm(c.at)));
+    const sent = game.phone === 'temp' ? (game.s.dialed || []).filter(d => d.phone === 'temp') : [];
+    const conn = [
+      ...game.list('conn').map(c => ({ icon: c.icon || 'info', text: t(c.k), at: c.at })),
+      ...sent.map(d => ({ icon: 'outgoing', text: t('set.conn.call', { name: t(d.name) }), at: d.time })),
+    ].sort((a, b) => a.at.localeCompare(b.at)).map(c => row(c.icon, c.text, hm(c.at)));
     conn.forEach(r => { r.disabled = true; });
     w.append(
       ...group('set.group.net', toggle('wifi'), toggle('air'), toggle('data')),

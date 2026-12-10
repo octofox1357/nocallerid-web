@@ -34,6 +34,7 @@ const P = {
   data: '<path d="M8 20V5M8 5L4.500 8.500M8 5l3.500 3.500M16 4v15M16 19l-3.500-3.500M16 19l3.500-3.500"/>',
   trash: '<path d="M4 7h16M9 7V4.500h6V7M6.500 7l1 13h9l1-13"/>',
   chevron: '<path d="M9.500 5.500L16 12l-6.500 6.500"/>',
+  switch: '<path d="M4 8.500h14L14.500 5M20 15.500H6L9.500 19"/>',
 };
 
 export function icon(name, cls = '') {

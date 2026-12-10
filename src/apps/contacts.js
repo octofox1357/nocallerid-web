@@ -3,7 +3,7 @@ import { $, el } from '../phone/dom.js';
 import { t } from '../i18n/i18n.js';
 import { avatar } from '../phone/avatar.js';
 import { icon } from '../phone/icons.js';
-import { phoneTabs } from './calls.js';
+import { phoneTabs, dialButton } from './calls.js';
 
 export function contactsApp(ctx) {
   const { game, store, state } = ctx;
@@ -18,6 +18,7 @@ export function contactsApp(ctx) {
     text.append(document.createTextNode(t('contact.' + id)), ...(game.s.notes[id] ? [icon('memo', 'note-i')] : []), el('br'), el('small', '', calls || t('contacts.nocalls')));
     h.className = 'row';
     h.append(avatar(t('contact.' + id)), text);
+    if (game.canDial()) h.append(dialButton(ctx, id, 'contact.' + id));
     const body = el('div');
     const sync = () => { body.style.display = state.openContact === id ? 'block' : 'none'; };
     const memo = el('textarea');

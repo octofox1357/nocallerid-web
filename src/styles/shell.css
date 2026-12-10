@@ -18,6 +18,10 @@ body:has(#game.on) #sb{color:#fff}
 #widget{padding:34px 26px 4px}
 #soundtile{align-self:center;display:flex;align-items:center;gap:12px;margin-top:16px;border:0;border-radius:28px;background:rgba(32,33,36,.92);color:#fff;padding:10px 22px 10px 16px;text-align:left;animation:pulse 1.4s infinite;cursor:pointer}
 #soundtile .ic{width:30px;height:30px;color:#fdd663}
+#switch{align-self:center;display:flex;align-items:center;gap:8px;margin-top:14px;min-height:40px;border:0;border-radius:22px;background:rgba(255,255,255,.85);color:#202124;padding:8px 18px 8px 14px;font-size:14px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:pointer}
+#switch .svg{width:18px;height:18px}
+#switch em{font-style:normal;min-width:18px;height:18px;border-radius:10px;background:var(--red);color:#fff;font-size:11px;line-height:18px;padding:0 4px}
+#switch.hot{animation:pulse 1.4s infinite}
 #soundtile b,#soundtile small{display:block;line-height:1.35}
 #soundtile b{font-size:14px}
 #soundtile small{font-size:11.5px;color:#bdc1c6}

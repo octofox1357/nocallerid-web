@@ -35,7 +35,9 @@ export function photosApp(ctx) {
     closeBox();
     $('photos').querySelector('.bar b').textContent = t('app.photos');
     const w = $('photos').querySelector('.body');
-    const all = game.list('photos'), deleted = all.filter(p => p.deleted);
+    const all = game.list('photos');
+    // 플레이 중에 지워진 사진(trashed)은 맨 앞에: 알림을 누르면 바로 보여야 한다
+    const deleted = all.filter(p => p.deleted).sort((a, b) => !!b.trashed - !!a.trashed);
     if (state.album === 'deleted') {
       const back = backButton(t('photos.back'));
       back.onclick = () => { state.album = null; render(); };

@@ -38,7 +38,7 @@ export function homeApp(ctx) {
     const u = unread(game);
     const badge = { calls: u.missed, vmail: u.vmail, sms: u.sms }[a.id];
     if (badge) b.append(el('span', 'badge', badge));
-    const targets = state.node ? game.openTargets(state.node) : [];
+    const targets = state.node && game.onStage() ? game.openTargets(state.node) : [];
     const unfinished = !targets.length && state.node?.app?.id === a.id;   // 할 일이 남은 앱에서 나와 있다
     if (unfinished || (targets.length === 1 && targets[0] === a.id) || nudge === a.id) b.classList.add('hot');
     b.onclick = () => open(a);
@@ -47,7 +47,7 @@ export function homeApp(ctx) {
   // 벨소리가 위험한 장면(soundTile)에서는 홈에서 바로 진동으로 바꾼다. 바꾸면 설정에서 나온 것처럼 다음 일이 온다.
   function soundTile() {
     const tile = $('soundtile');
-    tile.style.display = state.node.soundTile && !game.s.flags.vibrate ? '' : 'none';
+    tile.style.display = state.node.soundTile && !game.s.flags.vibrate && game.onStage() ? '' : 'none';
     const text = el('span');
     text.append(el('b', '', t('home.sound.ring')), el('small', '', t('home.sound.tap')));
     tile.replaceChildren(icon('bell', 'ic'), text);
@@ -59,8 +59,22 @@ export function homeApp(ctx) {
       ctx.leave(state.node.until.leave);
     };
   }
+  // 폰 바꿔 들기. 다른 폰에 온 문자 수가 붙고, 장면이 그 폰의 것을 기다리면 깜박인다.
+  function switcher() {
+    const b = $('switch');
+    b.style.display = game.canSwitch() ? '' : 'none';
+    if (!game.canSwitch()) return;
+    const other = game.phone === 'temp' ? 'doyun' : 'temp';
+    const unreadThere = game.unreadOn(other);
+    b.replaceChildren(icon('switch'), el('span', '', t('home.switch.' + other)), ...(unreadThere ? [el('em', '', unreadThere)] : []));
+    b.classList.toggle('hot', game.waitsOn() === other);
+    b.onclick = () => ctx.switchPhone(other);
+  }
+  // 눈짓은 할 일이 있는 폰을 들었을 때만
+  const here = () => (game.waitsOn() ? game.waitsOn() === game.phone : game.onStage());
   function render() {
     if (!state.node) return;
+    switcher();
     soundTile();
     $('wt').textContent = hm(state.node.time);
     $('wd').textContent = `${dateLabel(state.node.time)} · ${t('phone.' + game.phone)}`;
@@ -72,7 +86,7 @@ export function homeApp(ctx) {
     $('grid').innerHTML = '';
     $('dock').innerHTML = '';
     const list = game.list('apps').map(id => ({ id, ...LOOK[id] })).filter(a => !a.after || game.s.seen[a.after]);
-    const nudge = lost();
+    const nudge = here() ? lost() : null;
     list.forEach(a => $(a.dock ? 'dock' : 'grid').append(appButton(a, nudge)));
   }
   return { render };

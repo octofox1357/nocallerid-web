@@ -44,6 +44,9 @@ button.rc{display:flex;width:100%;border:0;font:inherit;text-align:left}
 .miss .dir{color:var(--red)}
 .avatar{flex:none;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;font-weight:500;font-size:17px}
 .ct h4.row{align-items:center;line-height:1.35}
+.dialbtn{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:#e6f4ea;color:#188038;cursor:pointer}
+.dialbtn .svg{width:20px;height:20px}
+.thead .dialbtn{position:absolute;right:16px;top:0;width:38px;height:38px}
 .ct .note-i{width:14px;height:14px;margin-left:6px;vertical-align:-2px;color:var(--mut)}
 .who-head{display:flex;align-items:center;gap:14px;padding:4px 8px 12px;margin-bottom:6px;border-bottom:1px solid var(--line)}
 .who-head .avatar{width:48px;height:48px;font-size:20px}
@@ -179,6 +182,8 @@ button.rc{display:flex;width:100%;border:0;font:inherit;text-align:left}
 .clip b{align-self:end}
 .clip small{align-self:start;color:var(--mut)}
 .clip.seen b{color:var(--mut);font-weight:400}
+.clip{position:relative}
+.clip.new::after{content:'';position:absolute;top:16px;right:18px;width:9px;height:9px;border-radius:50%;background:#d93025}
 .clip.playing{grid-template-columns:1fr;background:#000;color:#fff}
 .clip.playing .clip-screen{grid-row:auto;max-height:62vh;margin:0 auto;height:min(62vh,440px)}
 .clip.playing b,.clip.playing small{display:none}

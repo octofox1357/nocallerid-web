@@ -5,6 +5,7 @@ import { t } from '../i18n/i18n.js';
 import { day, hm } from '../phone/clock.js';
 import { sendable, attachment } from '../phone/share.js';
 import { keys } from './homeeye.js';
+import { dialButton } from './calls.js';
 import { buzz } from '../audio/sfx.js';
 
 export function messagesApp(ctx) {
@@ -33,6 +34,7 @@ export function messagesApp(ctx) {
     back.onclick = () => { if (leaving()) { ctx.leave('sms'); return; } state.thread = null; render(); };
     const head = el('div', 'thead');
     head.append(back, el('p', 'threadname', t(th.name)));
+    if (game.canDial()) head.append(dialButton(ctx, th.dial || th.id, th.name));
     w.append(head);
     let date = '';
     th.msgs.forEach(m => {

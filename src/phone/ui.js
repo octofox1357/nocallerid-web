@@ -7,7 +7,7 @@ import { showBanner } from './notify.js';
 import { icon } from './icons.js';
 import { createRouter } from './router.js';
 import { createCallScreen } from './call.js';
-import { setupLock, hideLock, hideRing } from './overlays.js';
+import { setupLock, hideLock, hideRing, showHangup } from './overlays.js';
 import { homeApp } from '../apps/home.js';
 import { callsApp } from '../apps/calls.js';
 import { contactsApp } from '../apps/contacts.js';
@@ -27,8 +27,12 @@ export function mountUI(game, store) {
   // 그 화면에서 나가는 것이 이야기 진행이면 처리하고 true
   function leave(view) {
     const next = game.leaveApp(view);
-    if (next) { router.show('game'); go(next); }
-    return !!next;
+    if (!next) return false;
+    router.show('game');
+    go(next);
+    // 다음 장면도 HomeEye 의 것이라도, 나가겠다고 누른 사람을 영상 앱으로 되돌려 보내지 않는다
+    if (view === 'homeeye' && next.app?.id === view) router.show('home');
+    return true;
   }
   // 처음으로 증거를 보내야 할 때: 어느 앱에서든 아래에 길게 누르기 안내가 붙는다. 한 번 보내면 사라진다.
   function coach() {
@@ -42,7 +46,7 @@ export function mountUI(game, store) {
   // 모듈끼리는 ctx 로만 주고받는다. state 는 저장하지 않는 화면 상태.
   const ctx = {
     game, store,
-    state: { node: null, openCall: null, openContact: null, thread: null, memo: null, album: null, flips: {} },
+    state: { node: null, openCall: null, openContact: null, thread: null, memo: null, album: null, flips: {}, dialFrom: null },
     show: router.show,
     view: router.current,
     sceneView,
@@ -58,6 +62,26 @@ export function mountUI(game, store) {
       else renderStatus(game, ctx.state.node, ctx.state.flips);
     },
     reply(i) { go(game.reply(i), { quiet: true }); },
+    // 먼저 건다. 받으면 통화 화면, 아니면 끊김 화면을 보여 주고 제자리.
+    dial(who, name) {
+      const from = router.current(), made = game.dial(who, name);
+      if (!made) return;
+      store.save(game.s);
+      if (made.fail) { showHangup({ name, label: made.fail }, () => router.show(from)); return; }
+      ctx.state.dialFrom = from;
+      router.show('game');
+      go(made.node);
+    },
+    // 다른 폰을 집어 든다. 보던 것은 그 폰의 것이라 모두 접는다.
+    switchPhone(phone) {
+      game.pickUp(phone);
+      Object.assign(ctx.state, { openCall: null, openContact: null, thread: null, memo: null, album: null });
+      $('phone').dataset.phone = game.phone;
+      $('banner').replaceChildren();
+      renderStatus(game, ctx.state.node, ctx.state.flips);
+      sfx('unlock');
+      router.show('home');
+    },
     send(id) {
       ctx.state.thread = game.asking().thread;
       sfx('notification');
@@ -83,16 +107,21 @@ export function mountUI(game, store) {
 
   // 알림을 누르면 그 앱이 열린다. 이야기 화면에 있는 동안에는 문자만 열어 볼 수 있다.
   function openNotice(n) {
+    if (n.notify.phone && n.notify.phone !== game.phone) ctx.switchPhone(n.notify.phone);
     const next = game.openApp(n.notify.app);
     if (next) { router.show('game'); go(next); return; }
     if (sceneView() === 'game' && !n.notify.thread) return;
     ctx.state.thread = n.notify.thread || null;
+    if (n.notify.album) ctx.state.album = n.notify.album;
     router.show(n.notify.app);
   }
 
   // quiet: 폰을 보고 있는 중에 이야기가 넘어간 것. 재생 중인 소리와 보던 화면을 건드리지 않는다.
   function go(n, { quiet } = {}) {
-    $('phone').dataset.phone = game.phoneOf(n);
+    // 전화를 끊고 돌아온 것은 새 장면이 아니다: 폰을 바꾸지 않고 알림도 다시 띄우지 않는다
+    const resumed = game.resumed;
+    game.resumed = false;
+    $('phone').dataset.phone = resumed ? game.phone : game.phoneOf(n);
     if (!quiet) stopVoice();
     stopRing();
     heartbeat(n.heart || 0);
@@ -112,6 +141,7 @@ export function mountUI(game, store) {
     panel.render(n);
     call.render(n, quiet);
     coach();
+    if (resumed) { router.show(ctx.state.dialFrom || 'home'); return; }   // 전화를 걸었던 화면으로
     // 화면을 바꾼 뒤에 띄운다. 앱을 보는 중이면 화면을 계속 가리지 않는다.
     showBanner(game.noticeOf(n), () => openNotice(n), ['home', 'game'].includes(router.current()));
   }
@@ -145,7 +175,7 @@ export function mountUI(game, store) {
   function begin() {
     sfx('unlock');
     hideLock();
-    go(game.s.node ? game.node() : game.start());
+    go(game.s.node ? game.here() : game.start());     // 통화 중에 닫았으면 그 통화부터
     const hash = location.hash.slice(1);
     if (hash.startsWith('n:')) go(game.enterAny(hash.slice(2)));
     else if (router.has(hash)) router.show(hash);

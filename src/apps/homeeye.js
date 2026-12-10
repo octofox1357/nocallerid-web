@@ -21,7 +21,8 @@ export function homeEyeApp(ctx) {
 
   // 저장 영상 카드. 누르면 그 자리에서 재생한다. 카메라 이름과 시각은 앱이 영상 위에 그린다.
   function clipCard(c, online) {
-    const card = el('button', 'clip' + (game.s.watched?.[c.id] ? ' seen' : ''));
+    // 안 튼 영상에는 점이 붙는다 (볼 수 있을 때만)
+    const card = el('button', 'clip' + (game.s.watched?.[c.id] ? ' seen' : online ? ' new' : ''));
     const screen = el('span', 'clip-screen');
     const poster = el('img');
     poster.src = `assets/video/${c.id}.jpg`;
@@ -34,14 +35,17 @@ export function homeEyeApp(ctx) {
       if (card.classList.contains('playing')) return;
       const video = el('video');
       Object.assign(video, { src: `assets/video/${c.id}.mp4`, poster: poster.src, muted: true, playsInline: true });
+      game.markClip(c.id);                           // 틀기만 해도 본 것이다
+      ctx.store.save(game.s);
+      card.classList.remove('new');
+      card.classList.add('seen');
       const done = () => {
         card.classList.remove('playing');
-        if (ctx.view() !== 'homeeye') return;       // 보다가 나갔으면 안 본 것
-        card.classList.add('seen');
-        const next = game.watchClip(c.id);
-        ctx.store.save(game.s);
-        if (next) ctx.go(next);                      // 마지막 영상은 끝 장면을 둔 채 넘어간다
-        else screen.replaceChildren(poster);
+        // 보다가 나갔거나 다른 영상이 아직 돌고 있으면 여기서는 넘어가지 않는다 (나갈 때 넘어간다)
+        const busy = ctx.view() !== 'homeeye' || $('homeeye').querySelector('.clip.playing');
+        const next = !busy && game.watchDone();
+        if (next) { ctx.go(next); return; }          // 마지막 영상은 끝 장면을 둔 채 넘어간다
+        screen.replaceChildren(poster);
       };
       video.onended = done;
       video.onerror = done;                          // 재생할 수 없어도 막히지 않는다

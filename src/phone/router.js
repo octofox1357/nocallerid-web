@@ -18,7 +18,8 @@ export function createRouter(sceneView, leave, onShow) {
   };
   const goHome = () => { if (!leave(current)) show('home'); };
   $('nh').onclick = goHome;
-  $('nr').onclick = () => show(sceneView());
+  // 장면이 홈에서 벌어지면 '최근'도 홈으로 나가는 것이다 (읽고 나와야 넘어가는 장면이 멈추지 않게)
+  $('nr').onclick = () => (sceneView() === 'home' ? goHome() : show(sceneView()));
   $('nb').onclick = () => {
     if (views[current].back?.()) return;
     if (current === 'home') show(sceneView());

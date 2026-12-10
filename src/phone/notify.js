@@ -30,7 +30,7 @@ export function showBanner(notify, onTap, mayStay = true) {
   const box = $('banner');
   box.replaceChildren();
   if (!notify) return;
-  const c = card(notify.app, t(notify.text), t('notify.now'));
+  const c = card(notify.app, t(notify.text), t(notify.phone ? 'notify.on.' + notify.phone : 'notify.now'));   // 다른 폰에 온 알림은 어느 폰인지 적는다
   c.onclick = () => { c.remove(); onTap?.(); };
   if (notify.pin || (notify.stay && mayStay)) c.classList.add('stay');
   else c.addEventListener('animationend', () => c.remove());

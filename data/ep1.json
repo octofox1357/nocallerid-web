@@ -280,8 +280,23 @@
   },
   "lull2": {
    "type": "explore",
+   "post": [
+    {
+     "thread": "d_team",
+     "k": "ep1.team.msg"
+    }
+   ],
+   "notify": {
+    "app": "sms",
+    "thread": "d_team",
+    "text": "ep1.team.notice",
+    "phone": "doyun",
+    "stay": true,
+    "pin": true
+   },
    "until": {
-    "more": 2
+    "item": "d_team",
+    "hold": true
    },
    "to": "call1",
    "time": "2026-11-14T16:18",
@@ -559,7 +574,8 @@
    "soundTile": true,
    "time": "2026-11-14T16:45",
    "batt": 21,
-   "charging": true
+   "charging": true,
+   "busy": true
   },
   "doorloud": {
    "type": "scene",

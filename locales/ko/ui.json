@@ -122,5 +122,17 @@
  "set.mode.ring": "벨소리",
  "set.mode.vibrate": "진동",
  "home.sound.ring": "벨소리 켜짐",
- "home.sound.tap": "눌러서 진동으로"
+ "home.sound.tap": "눌러서 진동으로",
+ "home.switch.doyun": "내 폰 들기",
+ "home.switch.temp": "하린 폰 들기",
+ "notify.on.doyun": "내 폰",
+ "notify.on.temp": "하린 폰",
+ "dial.call": "전화 걸기",
+ "dial.noanswer": "받지 않음",
+ "dial.air": "비행기 모드라 걸 수 없음",
+ "dial.pocket": "주머니 속 내 폰이 울린다",
+ "dial.inhand": "손에 든 임시 폰이 울린다",
+ "calls.outgoing": "발신",
+ "set.conn.call": "{name}에 전화함",
+ "ring.shop": "010-0417-2093"
 }

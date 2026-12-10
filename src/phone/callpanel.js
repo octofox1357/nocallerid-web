@@ -28,6 +28,7 @@ export function createCallPanel(ctx) {
   // (통화를 끝내며 다른 일을 하는 선택지, 예: 문 열기, 를 끊기 버튼이 대신 고르면 안 된다)
   end.onclick = () => {
     const n = ctx.state.node;
+    if (ctx.game.s.dial) { showHangup({ name: n.peer }, () => ctx.go(ctx.game.hangUp())); return; }   // 내가 건 전화는 언제든 끊는다
     const cs = n?.call ? ctx.game.visibleChoices(n) : [];
     if (cs.length && cs.every(c => c.hangup && c.to === cs[0].to)) {
       showHangup(cs[0].hangup, () => ctx.go(ctx.game.choose(cs[0].i)));

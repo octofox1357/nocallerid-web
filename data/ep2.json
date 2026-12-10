@@ -195,6 +195,60 @@
    "air": true,
    "wifi": true
   },
+  "e2_team": {
+   "type": "scene",
+   "phone": "doyun",
+   "batt": 64,
+   "ring": {
+    "name": "contact.team",
+    "a": 0,
+    "d": 1,
+    "m": null
+   },
+   "time": "2026-11-14T18:48"
+  },
+  "e2_team_call": {
+   "type": "scene",
+   "phone": "doyun",
+   "batt": 64,
+   "call": true,
+   "peer": "contact.team",
+   "time": "2026-11-14T18:49"
+  },
+  "e2_team_no": {
+   "type": "scene",
+   "phone": "doyun",
+   "batt": 64,
+   "call": true,
+   "peer": "contact.team",
+   "remoteEnd": true,
+   "time": "2026-11-14T18:50"
+  },
+  "e2_team_why": {
+   "type": "scene",
+   "phone": "doyun",
+   "batt": 64,
+   "call": true,
+   "peer": "contact.team",
+   "remoteEnd": true,
+   "time": "2026-11-14T18:50"
+  },
+  "e2_team_dec": {
+   "type": "scene",
+   "phone": "doyun",
+   "batt": 64,
+   "app": {
+    "id": "sms",
+    "thread": "d_team"
+   },
+   "post": [
+    {
+     "thread": "d_team",
+     "k": "ep2.team.dec"
+    }
+   ],
+   "time": "2026-11-14T18:52"
+  },
   "e2_ring": {
    "type": "scene",
    "ring": {
@@ -235,6 +289,13 @@
      {
       "k": "ep2.call.r0",
       "who": "peer"
+     },
+     {
+      "k": "ep2.call.r1",
+      "who": "peer",
+      "need": [
+       "called_temp"
+      ]
      }
     ],
     "contact": "pol",
@@ -344,7 +405,101 @@
      "k": "ep2.price.msg"
     }
    ],
+   "notify": {
+    "app": "photos",
+    "text": "ep2.price.photo",
+    "album": "deleted",
+    "stay": true,
+    "pin": true
+   },
    "time": "2026-11-14T20:03",
+   "batt": 15,
+   "noloc": true,
+   "air": true,
+   "wifi": true
+  },
+  "e2_shop": {
+   "type": "scene",
+   "ring": {
+    "name": "ring.shop",
+    "a": 0,
+    "d": 1,
+    "m": null
+   },
+   "time": "2026-11-14T20:20",
+   "batt": 15,
+   "noloc": true,
+   "air": true,
+   "wifi": true
+  },
+  "e2_shop_call": {
+   "type": "scene",
+   "call": true,
+   "peer": "ring.shop",
+   "batt": 15,
+   "noloc": true,
+   "air": true,
+   "wifi": true,
+   "time": "2026-11-14T20:20",
+   "rec": {
+    "id": "c6",
+    "contact": "repair",
+    "number": "010-0417-2093",
+    "head": "ep2.shop.head",
+    "lines": [
+     {
+      "k": "ep2.shop.r0",
+      "who": "peer"
+     }
+    ]
+   }
+  },
+  "e2_shop_tom": {
+   "type": "scene",
+   "call": true,
+   "peer": "ring.shop",
+   "batt": 15,
+   "noloc": true,
+   "air": true,
+   "wifi": true,
+   "remoteEnd": true,
+   "time": "2026-11-14T20:21"
+  },
+  "e2_shop_gone": {
+   "type": "scene",
+   "call": true,
+   "peer": "ring.shop",
+   "batt": 15,
+   "noloc": true,
+   "air": true,
+   "wifi": true,
+   "remoteEnd": true,
+   "time": "2026-11-14T20:21"
+  },
+  "e2_shop_cop": {
+   "type": "scene",
+   "call": true,
+   "peer": "ring.shop",
+   "batt": 15,
+   "noloc": true,
+   "air": true,
+   "wifi": true,
+   "remoteEnd": true,
+   "time": "2026-11-14T20:21"
+  },
+  "e2_shop_dec": {
+   "type": "scene",
+   "app": {
+    "id": "sms",
+    "thread": "repair"
+   },
+   "post": [
+    {
+     "thread": "repair",
+     "k": "ep2.shop.dec"
+    }
+   ],
+   "time": "2026-11-14T20:25",
    "batt": 15,
    "noloc": true,
    "air": true,
@@ -356,6 +511,12 @@
     "item": "vm_gap"
    },
    "to": "e2_end",
+   "post": [
+    {
+     "thread": "d_cop",
+     "k": "ep2.cop.msg"
+    }
+   ],
    "notify": {
     "app": "vmail",
     "text": "ep2.gap.notice",

@@ -17,9 +17,11 @@ const phones = readJSON('data/phone.json');
 const items = {}, threadIds = new Set(), phoneKeys = new Set();
 const pneed = k => { phoneKeys.add(k); if (dict[k] === undefined) err(`phone 문구 키 없음: ${k}`); };
 const addItem = (id, app) => { if (items[id]) err(`phone 항목 ID 중복: ${id}`); items[id] = app; };
+// vibrate 는 설정 앱의 소리 모드가, called_temp 는 하린의 폰으로 먼저 거는 것이 세운다
+const allFlags = new Set(['vibrate', 'called_temp']), flagUses = [];
 for (const [name, p] of Object.entries(phones)) {
   p.apps.forEach(a => { if (!APP_IDS.has(a)) err(`phone.${name} 없는 앱: ${a}`); });
-  p.contacts.forEach(c => pneed('contact.' + c));
+  p.contacts.forEach(c => pneed('contact.' + (c.id || c)));
   (p.vmail || []).forEach(m => {
     addItem(m.id, 'vmail'); pneed(m.k); pneed(m.from); if (m.bg) pneed(m.bg);
     if (!dict['who.' + m.who]) err(`phone ${m.id} 화자 이름 없음: ${m.who}`);
@@ -34,13 +36,12 @@ for (const [name, p] of Object.entries(phones)) {
   (p.calls || []).forEach(x => { addItem(x.id, 'calls'); pneed(x.head); pneed(x.contact ? 'contact.' + x.contact : x.name); });
   (p.conn || []).forEach(x => { addItem(x.id, 'conn'); pneed(x.k); });
   (p.threads || []).forEach(th => {
-    addItem(th.id, 'sms'); threadIds.add(th.id); pneed(th.name);
+    addItem(th.id, 'sms'); threadIds.add(th.id); pneed(th.name); if (th.sets) allFlags.add(th.sets);
     th.msgs.forEach(m => { addItem(m.id, 'sms'); pneed(m.k); });
   });
 }
 
 const allIds = new Set(eps.flatMap(f => Object.keys(loadEp(f.replace('.json', '')).nodes)));   // 결산은 앞 화의 장면도 가리킨다
-const allFlags = new Set(['vibrate']), flagUses = [];     // vibrate 는 설정 앱의 소리 모드가 세운다
 const owner = {};
 for (const f of eps) {
   const d = loadEp(f.replace('.json', ''));
@@ -188,13 +189,60 @@ for (const f of eps) {
     }
   }
 }
+// ───── 먼저 거는 전화 (data/dial.json + story/ko/dial.ink) ─────
+const dialing = loadEp('dial');
+const dialed = new Set(), dq = Object.values(dialing.book).flat().map(e => e.to).filter(Boolean);
+while (dq.length) {
+  const id = dq.shift(); if (dialed.has(id)) continue; dialed.add(id);
+  if (!dialing.nodes[id]) { err(`dial 없는 장면 참조: ${id}`); continue; }
+  (dialing.nodes[id].choices || []).forEach(c => dq.push(c.to));
+}
+for (const [id, n] of Object.entries(dialing.nodes)) {
+  const at = `dial.${id}`;
+  if (!dialed.has(id)) err(`${at} 어떤 전화로도 닿지 않는 장면`);
+  if (n.type === 'return') continue;
+  if (!n.call || dict[n.peer] === undefined) err(`${at} 전화 장면에는 call 과 peer(문구 key)가 필요하다`);
+  ['time', 'batt', 'app', 'ring', 'until', 'ask', 'rec', 'post'].forEach(k => { if (n[k] !== undefined) err(`${at} 전화 장면에는 ${k} 를 두지 않는다`); });
+  const cs = n.choices || [];
+  if (n.remoteEnd && !(cs.length === 1 && cs[0].hangup && cs[0].auto)) err(`${at} remoteEnd 는 auto·hangup 선택지 하나가 필요하다`);
+  cs.forEach(c => {
+    if (BANNED.test(dict[c.k] || '')) err(`${at} 선택지에 정답·실패 암시 문구: ${dict[c.k]}`);
+    if (dialing.nodes[c.to]?.type === 'return' && !c.hangup) err(`${at} 끊는 선택지에는 hangup 이 필요하다`);
+    if (c.hangup && dict[c.hangup.name] === undefined) err(`${at} 끊김 화면 이름 문구 없음: ${c.hangup.name}`);
+    [].concat(c.f || []).forEach(f => allFlags.add(f));
+    [...(c.need || []), ...(c.not || [])].forEach(f => flagUses.push([at, f]));
+  });
+  (n.lines || []).forEach(l => {
+    if (!KINDS.has(l.kind)) err(`${at} 없는 줄 종류: ${l.kind}`);
+    if (l.kind === 'say' && !dict['who.' + l.who]) err(`${at} 화자 이름 없음: ${l.who}`);
+    if (l.who === 'me' && l.v) err(`${at} '나'(도윤)의 대사에는 음성을 넣지 않는다`);
+    [...(l.need || []), ...(l.not || [])].forEach(f => flagUses.push([at, f]));
+  });
+}
+// 어느 장면에서든 조건 없는 선택만 골라서 끊는 데까지 갈 수 있어야 한다
+const canEnd = new Set(Object.keys(dialing.nodes).filter(id => dialing.nodes[id].type === 'return'));
+for (let size = -1; size !== canEnd.size;) {
+  size = canEnd.size;
+  Object.entries(dialing.nodes).forEach(([id, n]) => { if ((n.choices || []).some(c => !c.need && !c.not && canEnd.has(c.to))) canEnd.add(id); });
+}
+Object.keys(dialing.nodes).forEach(id => { if (!canEnd.has(id)) err(`dial.${id} 에서 끊는 데까지 갈 수 없다`); });
+for (const [who, entries] of Object.entries(dialing.book)) {
+  if (dict['contact.' + who] === undefined && !threadIds.has(who)) err(`dial.book 없는 상대: ${who}`);
+  entries.forEach(e => {
+    if (e.to ? !dialing.nodes[e.to] : dict[e.fail] === undefined) err(`dial.book.${who} to(장면) 또는 fail(문구)이 필요하다`);
+    [e.after, e.before].filter(Boolean).forEach(id => { if (!allIds.has(id)) err(`dial.book.${who} 없는 장면: ${id}`); });
+    [...(e.need || []), ...(e.not || [])].forEach(f => flagUses.push([`dial.book.${who}`, f]));
+  });
+}
+Object.values(phones).flatMap(p => p.threads || []).forEach(th => { if (th.dial && !dialing.book[th.dial]) err(`phone ${th.id} 없는 전화 상대: ${th.dial}`); });
+
 Object.keys(readJSON('locales/ko/phone.json')).forEach(k => { if (!phoneKeys.has(k)) warn(`phone 안 쓰는 문구: ${k}`); });
 // 플래그는 어느 화에서든 세워져야 읽을 수 있고, 폰 항목의 after/gone 은 있는 장면을 가리켜야 한다
 flagUses.forEach(([at, f]) => { if (!allFlags.has(f)) err(`${at} 없는 플래그: ${f}`); });
 for (const [name, p] of Object.entries(phones)) {
   const all = Object.values(p).filter(Array.isArray).flat().filter(x => x && typeof x === 'object');
   [...all, ...all.flatMap(x => x.msgs || [])].forEach(x => {     // 대화 속 문자도 after/gone/keep 을 가진다
-    [x.after, ...[].concat(x.gone || [])].filter(Boolean).forEach(id => { if (!allIds.has(id)) err(`phone.${name} ${x.id} 없는 장면: ${id}`); });
+    [x.after, x.trashed, ...[].concat(x.gone || [])].filter(Boolean).forEach(id => { if (!allIds.has(id)) err(`phone.${name} ${x.id} 없는 장면: ${id}`); });
     [...(x.need || []), ...(x.not || []), ...(x.keep ? [x.keep] : [])].forEach(f => { if (!allFlags.has(f)) err(`phone.${name} ${x.id} 없는 플래그: ${f}`); });
     if (x.keep && !x.gone) err(`phone.${name} ${x.id} keep 은 gone 과 함께`);
   });

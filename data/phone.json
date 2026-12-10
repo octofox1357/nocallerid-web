@@ -14,7 +14,8 @@
   "contacts": [
    "gom",
    "mom",
-   "team"
+   "team",
+   "cop"
   ],
   "vmail": [
    {
@@ -95,10 +96,8 @@
     "img": "cake",
     "at": "2026-05-17T20:02",
     "k": "ph.place.cake",
-    "gone": [
-     "e2_price",
-     "e3_wipe"
-    ]
+    "trashed": "e2_price",
+    "gone": "e3_wipe"
    },
    {
     "id": "ph_hotteok",
@@ -194,7 +193,8 @@
       "at": "2026-11-14T16:59",
       "after": "mute"
      }
-    ]
+    ],
+    "dial": "cop"
    },
    {
     "id": "gom",
@@ -335,7 +335,8 @@
       "gone": "e3_wipe",
       "keep": "kept_repair"
      }
-    ]
+    ],
+    "sets": "knows_repair"
    },
    {
     "id": "air",
@@ -370,7 +371,8 @@
       "k": "ph.msg_team_1",
       "at": "2026-10-06T10:12"
      }
-    ]
+    ],
+    "sets": "knows_team_msg"
    },
    {
     "id": "parcel",
@@ -439,6 +441,12 @@
     ]
    },
    {
+    "id": "cn_trash",
+    "k": "ph.conn.trash",
+    "at": "2026-11-14T20:03",
+    "after": "e2_price"
+   },
+   {
     "id": "cn_vm",
     "k": "ph.conn.heard",
     "at": "2026-11-14T21:07",
@@ -474,8 +482,23 @@
    "settings",
    "photos"
   ],
+  "status": {
+   "batt": 64
+  },
   "contacts": [
-   "harin"
+   "harin",
+   "hmom",
+   "cop",
+   {
+    "id": "team",
+    "after": "lull2"
+   },
+   {
+    "id": "repair",
+    "need": [
+     "knows_repair"
+    ]
+   }
   ],
   "threads": [
    {
@@ -546,16 +569,25 @@
       "at": "2026-10-04T22:12",
       "after": "chat0"
      }
-    ]
+    ],
+    "dial": "harin"
    },
    {
     "id": "d_hmom",
     "name": "contact.hmom",
-    "msgs": []
+    "msgs": [],
+    "dial": "hmom"
    },
    {
     "id": "d_cop",
     "name": "contact.cop",
+    "msgs": [],
+    "dial": "cop"
+   },
+   {
+    "id": "d_team",
+    "name": "contact.team",
+    "dial": "team",
     "msgs": []
    },
    {

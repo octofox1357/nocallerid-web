@@ -6,6 +6,15 @@ import { t } from '../i18n/i18n.js';
 import { hm, dateLabel } from '../phone/clock.js';
 import { sendable, callName } from '../phone/share.js';
 
+// 연락처와 대화창의 전화 걸기 버튼. 걸 수 있는 때에는 누구에게나 똑같이 붙는다.
+export function dialButton(ctx, who, name) {
+  const b = el('button', 'dialbtn');
+  b.setAttribute('aria-label', `${t(name)} ${t('dial.call')}`);
+  b.append(icon('calls'));
+  b.onclick = e => { e.stopPropagation(); ctx.dial(who, name); };
+  return b;
+}
+
 // 전화·연락처 화면 아래의 탭
 export function phoneTabs(ctx, current) {
   const nav = el('div', 'tabs');
@@ -22,8 +31,12 @@ export function phoneTabs(ctx, current) {
 export function callsApp(ctx) {
   const { game, state } = ctx;
   const close = () => { state.openCall = null; render(); };
-  // 원래 있던 기록 + 이번에 한 통화(녹취). 최근 것이 위.
+  // 이 폰에서 내가 건 전화. 같은 시각이면 나중에 건 것이 위.
+  const dialed = () => (game.s.dialed || []).filter(d => d.phone === game.phone)
+    .map((d, i) => ({ id: 'out_' + i, name: d.name, at: d.time, out: true, head: 'calls.outgoing', dialed: true })).reverse();
+  // 원래 있던 기록 + 이번에 한 통화(녹취·발신). 최근 것이 위.
   const all = () => [
+    ...dialed(),
     ...game.list('calls').filter(c => !c.after || game.s.seen[c.after]),
     ...(game.phone === 'temp' ? Object.keys(game.recs).map(id => ({ id: 'rec_' + id, ...game.recs[id] })) : []),
   ].sort((a, b) => b.at.localeCompare(a.at));
@@ -36,7 +49,7 @@ export function callsApp(ctx) {
     text.append(el('h4', '', callName(c)), sub);
     d.append(avatar(callName(c)), text, el('time', '', hm(c.at)));
     d.onclick = () => { state.openCall = c.id; render(); ctx.opened(c.id); };
-    return sendable(ctx, d, c.id);
+    return c.dialed ? d : sendable(ctx, d, c.id);      // 내가 건 기록은 증거가 아니다
   }
 
   function render() {
@@ -64,7 +77,7 @@ export function callsApp(ctx) {
       el('p', 'hint', [c.number, `${dateLabel(c.at)} ${hm(c.at)}`].filter(Boolean).join(' · ')),
       el('p', 'hint', c.head ? t(c.head) : ''));
     head.append(avatar(callName(c)), info);
-    w.append(back, sendable(ctx, head, c.id));
+    w.append(back, c.dialed ? head : sendable(ctx, head, c.id));
     (c.lines || []).forEach(({ k, who }) => {
       const e = el('span', 'rl');
       if (who) {

@@ -11,14 +11,15 @@ export function renderStatus(game, n, flips) {
   if (u.missed) left.append(icon('missed'));
   if (u.vmail) left.append(icon('vmail'));
   const right = el('span', 'sb-r');
-  if (!n.noloc) right.append(icon('pin'));
-  if (n.air) right.append(...(n.wifi ? [icon('wifi')] : []), icon('plane'));   // 비행기 모드에서도 와이파이만 다시 켤 수 있다
+  const v = game.statusOf(n);          // 지금 손에 든 폰의 값
+  if (!v.noloc) right.append(icon('pin'));
+  if (v.air) right.append(...(v.wifi ? [icon('wifi')] : []), icon('plane'));   // 비행기 모드에서도 와이파이만 다시 켤 수 있다
   else right.append(...(flips?.wifi ? [] : [icon('wifi')]), icon('signal'));
-  const batt = el('span', 'batt' + (n.batt <= 15 ? ' low' : ''));
+  const batt = el('span', 'batt' + (v.batt <= 15 ? ' low' : ''));
   const fill = el('i');
-  fill.style.width = `${n.batt}%`;
+  fill.style.width = `${v.batt}%`;
   batt.append(fill);
-  right.append(el('em', '', `${n.batt}%`), batt);
-  if (n.charging) right.append(icon('bolt'));
+  right.append(el('em', '', `${v.batt}%`), batt);
+  if (v.charging) right.append(icon('bolt'));
   $('sb').replaceChildren(left, right);
 }

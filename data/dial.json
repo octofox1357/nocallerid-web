@@ -1,0 +1,305 @@
+{
+ "id": "dial",
+ "book": {
+  "mom": [
+   {
+    "phone": "temp",
+    "after": "ask1",
+    "not": [
+     "heard_mom_t"
+    ],
+    "to": "dl_mom_t"
+   }
+  ],
+  "hmom": [
+   {
+    "phone": "doyun",
+    "after": "boot",
+    "not": [
+     "heard_mom_e2"
+    ],
+    "to": "dl_mom_e2"
+   },
+   {
+    "phone": "doyun",
+    "after": "told1",
+    "before": "boot",
+    "not": [
+     "heard_mom_cake"
+    ],
+    "to": "dl_mom_cake"
+   },
+   {
+    "phone": "doyun",
+    "after": "ask1",
+    "before": "told1",
+    "not": [
+     "heard_mom_d"
+    ],
+    "to": "dl_mom_d"
+   }
+  ],
+  "team": [
+   {
+    "phone": "temp",
+    "not": [
+     "heard_team_t"
+    ],
+    "to": "dl_team_t"
+   },
+   {
+    "phone": "doyun",
+    "after": "e2_team",
+    "not": [
+     "heard_team_busy"
+    ],
+    "to": "dl_team_busy"
+   },
+   {
+    "phone": "doyun",
+    "before": "e2_team",
+    "not": [
+     "heard_team_d"
+    ],
+    "to": "dl_team_d"
+   }
+  ],
+  "repair": [
+   {
+    "phone": "temp",
+    "not": [
+     "heard_shop_t"
+    ],
+    "to": "dl_shop_t"
+   },
+   {
+    "phone": "doyun",
+    "not": [
+     "heard_shop_d"
+    ],
+    "to": "dl_shop_d"
+   }
+  ],
+  "cop": [
+   {
+    "phone": "doyun",
+    "after": "e2_gap",
+    "not": [
+     "heard_cop_e2"
+    ],
+    "to": "dl_cop_e2"
+   },
+   {
+    "phone": "temp",
+    "before": "e2_gap",
+    "not": [
+     "heard_cop"
+    ],
+    "to": "dl_cop_t"
+   },
+   {
+    "phone": "doyun",
+    "before": "e2_gap",
+    "not": [
+     "heard_cop"
+    ],
+    "to": "dl_cop_d"
+   }
+  ],
+  "gom": [
+   {
+    "phone": "temp",
+    "fail": "dial.pocket"
+   }
+  ],
+  "harin": [
+   {
+    "phone": "doyun",
+    "before": "set_air",
+    "fail": "dial.inhand"
+   }
+  ]
+ },
+ "nodes": {
+  "dl_mom_t": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.mom"
+  },
+  "dl_mom_t2": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.mom"
+  },
+  "dl_mom_t3": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.mom"
+  },
+  "dl_mom_d": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.hmom"
+  },
+  "dl_mom_d2": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.hmom"
+  },
+  "dl_mom_cake": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.hmom"
+  },
+  "dl_mom_e2": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.hmom"
+  },
+  "dl_mom_e2b": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.hmom"
+  },
+  "dl_team_t": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.team"
+  },
+  "dl_team_t2": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.team"
+  },
+  "dl_team_t3": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.team",
+   "remoteEnd": true
+  },
+  "dl_team_d": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.team"
+  },
+  "dl_team_d2": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.team"
+  },
+  "dl_team_mail": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.team"
+  },
+  "dl_team_text": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.team",
+   "remoteEnd": true
+  },
+  "dl_team_later": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.team",
+   "remoteEnd": true
+  },
+  "dl_team_busy": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.team",
+   "remoteEnd": true
+  },
+  "dl_shop_t": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.repair"
+  },
+  "dl_shop_t2": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.repair"
+  },
+  "dl_shop_t3": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.repair",
+   "remoteEnd": true
+  },
+  "dl_shop_d": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.repair"
+  },
+  "dl_shop_d2": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.repair"
+  },
+  "dl_shop_num": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.repair"
+  },
+  "dl_shop_fine": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.repair"
+  },
+  "dl_shop_gone": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.repair"
+  },
+  "dl_cop_t": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.cop"
+  },
+  "dl_cop_d": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.cop"
+  },
+  "dl_cop_d2": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.cop"
+  },
+  "dl_cop_adult": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.cop"
+  },
+  "dl_cop_sep": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.cop"
+  },
+  "dl_cop_kim": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.cop",
+   "remoteEnd": true
+  },
+  "dl_cop_e2": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.cop"
+  },
+  "dl_cop_e2a": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.cop"
+  },
+  "dl_cop_e2b": {
+   "type": "scene",
+   "call": true,
+   "peer": "contact.cop",
+   "remoteEnd": true
+  },
+  "dl_end": {
+   "type": "return"
+  }
+ }
+}

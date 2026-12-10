@@ -22,7 +22,7 @@ man: …없네. # voice: ep1_in_none
 ```
 
 - `=== 이름 ===` 장면 하나.
-- 그냥 쓴 줄은 지문. `man: …` 처럼 쓰면 그 사람의 대사(`man`, `woman`, `harin`, `mom`, `cop`, `me`).
+- 그냥 쓴 줄은 지문. `man: …` 처럼 쓰면 그 사람의 대사(`man`, `woman`, `harin`, `mom`, `cop`, `me`, `team`, `officer`, `shop`). 이름은 `locales/ko/names.json` 의 `who.<이름>`.
 - `+ [선택지 문구] -> 다음장면`. **태그는 대괄호 안에** 쓴다.
 - 선택지가 없는 장면은 `-> DONE` 으로 끝낸다.
 - `//` 는 주석.
@@ -52,7 +52,7 @@ man: …없네. # voice: ep1_in_none
 | `# open: settings` `# except: sms, calls` | 그 앱을 누르면 |
 | `# toggle: loc` | 설정 스위치를 누르면 |
 | `# code: 1121` `# thread: p112` | 번호를 맞게 치면 |
-| `# watch` | 영상을 다 보면 |
+| `# watch` | 영상을 다 틀면 |
 | `# hangup: ring.police` `# dur: 0:19` `# label: hangup.declined` | 통화 종료 화면 |
 
 ## 새 장면
@@ -60,6 +60,16 @@ man: …없네. # voice: ep1_in_none
 1. ink 에 `=== 이름 ===` 을 쓰고 어느 선택지에서 `-> 이름` 으로 잇는다.
 2. `data/epN.json` 의 `nodes` 에 같은 이름으로 `{ "type": "scene", "time": "2026-11-14T16:55", "batt": 20 }` 를 넣는다.
 3. `node tools/validate.mjs && node tools/walkthrough.mjs`
+
+## 도윤이 먼저 거는 전화 (`story/ko/dial.ink`)
+
+본편과 같은 문법이다. 다른 점만:
+
+- 장면은 `data/dial.json` 의 `nodes` 에 `{ "type": "scene", "call": true, "peer": "contact.team" }` 로 둔다. 시각·배터리·알림은 쓰지 않는다(걸 때의 것이 그대로다).
+- 누구에게 언제 걸면 어느 장면인지는 같은 파일의 `book` 에 쓴다.
+- 통화를 끝내는 선택지는 `-> dl_end` 이고 `# hangup:` 이 필요하다. `# f: heard_…` 를 달고 `book` 항목의 `not` 에 같은 플래그를 적으면 두 번째부터는 받지 않는다.
+- 모든 통화는 조건 없는 선택지만으로도 끝낼 수 있어야 한다(validate.mjs 가 검사).
+- 도윤의 줄(`me`)에는 `# voice` 를 달지 않는다. 다른 사람의 목소리는 아직 안 만들었다.
 
 ## 쓰지 않는 ink 기능
 
